@@ -67,18 +67,51 @@ chop_source() {
     failures+=("gnatchop $source did not write:$missing")
 }
 
+# Chops all sources of one directory and extension with ONE gnatchop run (one process per file took most of the build:
+# about 310 runs for the runtime, the jsinterop stubs and ada-dependencies). gnatchop handles the files in the given
+# order like the one file runs did, and every file it lists must have been written. When the run fails or misses a
+# file, each source is chopped alone again with chop_source (same retries and failure records as before).
+# ADA_CHOP_BATCH=false chops one file per run as before.
+chop_batch() {
+    local output_dir="$1"
+    shift
+    local listing
+    local file
+    local missing=""
+    if [ "${ADA_CHOP_BATCH:-true}" != "false" ] && listing="$(cd "$chop_dir" && gnatchop -w -r "$ada_standard" "$@" "$output_dir" 2>&1)"; then
+        while IFS= read -r file; do
+            file="${file#"${file%%[![:space:]]*}"}"
+            [ -z "$file" ] && continue
+            case "$file" in
+                [A-Za-z]:*) file="$(cygpath -u "$file")" ;;
+            esac
+            [ -f "$file" ] || missing="$missing $file"
+        done < <(printf '%s\n' "$listing" | grep -E '^[[:space:]]+[^[:space:]]')
+        [ -z "$missing" ] && return
+        echo "gnatchop batch did not write:$missing (chopping one file at a time)" >&2
+    elif [ "${ADA_CHOP_BATCH:-true}" != "false" ]; then
+        echo "gnatchop batch failed (chopping one file at a time)" >&2
+    fi
+    for file in "$@"; do
+        chop_source "$output_dir" "$file"
+    done
+}
+
 chop_sources() {
     local output_dir="$1"
     local input_dir="$2"
     local extension
     local source
+    local sources
     for extension in adb ads; do
+        sources=()
         while IFS= read -r -d '' source; do
             if ! grep -qvE '^[[:space:]]*(--.*)?$' "$source"; then
                 continue
             fi
-            chop_source "$output_dir" "$source"
+            sources+=("$source")
         done < <(find "$input_dir" -type f -name "*.$extension" -print0 | sort -z)
+        [ "${#sources[@]}" -gt 0 ] && chop_batch "$output_dir" "${sources[@]}"
     done
 }
 
@@ -108,33 +141,52 @@ while IFS= read -r -d '' spec; do
     done
 done < <(find "$split_dir" "$dependency_split_dir" -type f -name '*.ads' -print0)
 
-# Compile the body when it exists otherwise the spec
-objects=()
-compile_unit() {
-    local source="$1"
-    local base
-    base="$(basename "${source%.*}")"
-    if (cd "$compiled_dir" && gcc -c "$ada_standard" "${compiler_flags[@]}" -I"$split_dir" -I"$dependency_split_dir" "$source"); then
-        objects+=("$compiled_dir/$base.o")
-    else
-        failures+=("compile $source")
-    fi
-}
-
+# Compile the body when it exists otherwise the spec. The units only read the split specs, so they are compiled in
+# parallel (ADA_COMPILE_JOBS, default the processor count up to 8; 1 compiles one at a time). Each compile's messages are
+# kept and shown in the unit order afterwards, and objects/failures are recorded in that order, as the serial loop did.
+units=()
 while IFS= read -r -d '' spec; do
     body="${spec%.ads}.adb"
     if [ -f "$body" ]; then
-        compile_unit "$body"
+        units+=("$body")
     else
-        compile_unit "$spec"
+        units+=("$spec")
     fi
 done < <(find "$split_dir" -type f -name '*.ads' -print0 | sort -z)
 
 while IFS= read -r -d '' body; do
     if [ ! -f "${body%.adb}.ads" ]; then
-        compile_unit "$body"
+        units+=("$body")
     fi
 done < <(find "$split_dir" -type f -name '*.adb' -print0 | sort -z)
+
+compile_jobs="${ADA_COMPILE_JOBS:-$(nproc 2> /dev/null || echo 1)}"
+[ "$compile_jobs" -gt 8 ] 2> /dev/null && compile_jobs=8
+[ "$compile_jobs" -ge 1 ] 2> /dev/null || compile_jobs=1
+compile_log_dir="$object_dir/compile-logs"
+rm -rf "$compile_log_dir"
+mkdir -p "$compile_log_dir"
+running=0
+for index in "${!units[@]}"; do
+    (cd "$compiled_dir" && gcc -c "$ada_standard" "${compiler_flags[@]}" -I"$split_dir" -I"$dependency_split_dir" "${units[$index]}" > "$compile_log_dir/$index.log" 2>&1; echo $? > "$compile_log_dir/$index.status") &
+    running=$((running + 1))
+    if [ "$running" -ge "$compile_jobs" ]; then
+        wait -n 2> /dev/null || wait
+        running=$((running - 1))
+    fi
+done
+wait
+
+objects=()
+for index in "${!units[@]}"; do
+    source="${units[$index]}"
+    cat "$compile_log_dir/$index.log" >&2
+    if [ "$(cat "$compile_log_dir/$index.status" 2> /dev/null)" = "0" ]; then
+        objects+=("$compiled_dir/$(basename "${source%.*}").o")
+    else
+        failures+=("compile $source")
+    fi
+done
 
 rm -f "$archive"
 if [ "${#objects[@]}" -gt 0 ]; then

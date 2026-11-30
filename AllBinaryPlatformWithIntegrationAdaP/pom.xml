@@ -38,16 +38,16 @@
 <!--        <module>../j2me/games/platform/j2se/AllBinaryOnJ2SEBasePlatformJavaLibraryAdaM</module>-->
         <module>../j2me/games/platform/j2se/AllBinaryOnJ2SEPlatformJavaLibraryAdaM</module>
         
-        <!--<module>../j2me/FullScreenJavaLibraryAdaM</module>-->
+        <module>../j2me/FullScreenJavaLibraryAdaM</module>
 
-        <!--<module>../j2me/SWTToJ2MELibraryAdaM</module>-->
+        <module>../j2me/SWTToJ2MELibraryAdaM</module>
         
         <module>../j2me/media/graphics/ImageCacheOpenGLESJavaLibraryAdaM</module>
         <module>../graphics/opengl/Min3dForNullJavaLibraryAdaM</module>
         <module>../graphics/opengl/OpenGLESFileConfigurationJavaLibraryAdaM</module>
         <module>../graphics/opengl/OpenGLESJavaLibraryAdaM</module>
         <module>../j2me/media/graphics/animation/vector/SVGToAllBinaryJavaLibraryAdaM</module>
-        <!--<module>../j2me/media/graphics/animation/image/ImageSwtJ2SEJavaLibraryAdaM</module>-->
+        <module>../j2me/media/graphics/animation/image/ImageSwtJ2SEJavaLibraryAdaM</module>
 
         <module>../j2me/media/graphics/layer/AllBinaryTiledLayerJavaLibraryAdaM</module>        
         <module>../j2me/media/graphics/geography/map/GeographicMapLibraryAdaM</module>
@@ -58,10 +58,10 @@
 
         <module>../j2me/games/GameJ2MEOptionalLibraryPOAdaM</module>
 
-        <module>../j2me/media/graphics/geography/map/GraphP</module>
-        <module>../j2me/games/strategy/rts/RTSGameJavaLibraryP</module>
+        <module>../j2me/media/graphics/geography/map/GraphAdaP</module>
+        <module>../j2me/games/strategy/rts/RTSGameJavaLibraryAdaP</module>
         
-        <module>../j2me/android/AllBinaryPlatformAndroidLibraryPOAdaM</module>
+        <!--<module>../j2me/android/AllBinaryPlatformAndroidLibraryPOAdaM</module>-->
 
     </modules>
 
