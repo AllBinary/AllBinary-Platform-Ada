@@ -63,7 +63,7 @@
         <module>../../../../work/j2me/media/graphics/FormJSEJavaLibraryAdaM</module>
         -->
 
-        <!--<module>../../media/sound/J2SEMediaMIDPMinimalJavaLibraryAdaM</module>-->
+        <module>../../media/sound/J2SEMediaMIDPMinimalJavaLibraryAdaM</module>
 <!--        <module>../../media/sound/NotDeviceSpecificMIDP2JavaLibraryAdaM</module>-->
         <!--<module>../../media/sound/MediaMIDP2ForHTMLJavaLibraryAdaM</module>-->
 
