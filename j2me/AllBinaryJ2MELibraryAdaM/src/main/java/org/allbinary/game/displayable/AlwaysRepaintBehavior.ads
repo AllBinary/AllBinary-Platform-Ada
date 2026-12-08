@@ -41,24 +41,13 @@ with Ada.Numerics.Long_Elementary_Functions;
 with Ada.Tags;
 with Ada.Text_IO;
 with AllBinary_Java; use AllBinary_Java;
-limited with javax.microedition.lcdui.Canvas_Package;
-with javax.microedition.lcdui.Canvas_Package_References;
+with javax.microedition.lcdui.Canvas_Package; use javax.microedition.lcdui.Canvas_Package;
 with org.allbinary.game.displayable.RepaintBehavior_Package; use org.allbinary.game.displayable.RepaintBehavior_Package;
 
 package org.allbinary.game.displayable.AlwaysRepaintBehavior_Package is
 
    package Canvas_Package renames Standard.javax.microedition.lcdui.Canvas_Package;
    package Reference_Types is
-   subtype Canvas_Access is javax.microedition.lcdui.Canvas_Package_References.Canvas_Access;
-   use type Canvas_Access;
-   subtype Canvas_Access_Array is javax.microedition.lcdui.Canvas_Package_References.Canvas_Access_Array;
-   use type Canvas_Access_Array;
-   subtype Canvas_Access_Array_Access is javax.microedition.lcdui.Canvas_Package_References.Canvas_Access_Array_Access;
-   use type Canvas_Access_Array_Access;
-   subtype Canvas_Access_Array_Access_Array is javax.microedition.lcdui.Canvas_Package_References.Canvas_Access_Array_Access_Array;
-   use type Canvas_Access_Array_Access_Array;
-   subtype Canvas_Access_Array_Access_Array_Access is javax.microedition.lcdui.Canvas_Package_References.Canvas_Access_Array_Access_Array_Access;
-   use type Canvas_Access_Array_Access_Array_Access;
    end Reference_Types;
    use Reference_Types;
 

@@ -18,10 +18,6 @@ with org.allbinary.util.ABHashtable_Package; use org.allbinary.util.ABHashtable_
 with org.allbinary.util.ABHashtable_Package_References;
 with org.allbinary.util.BasicArrayList_Package; use org.allbinary.util.BasicArrayList_Package;
 with org.allbinary.util.BasicArrayList_Package_References;
-with org.allbinary.util.ABStack_Package;
-with org.allbinary.util.ABVector_Package;
-with org.allbinary.util.ArrayUtil_Package;
-with org.allbinary.logic.math.MathUtil_Package;
 
 package body org.allbinary.game.configuration.feature.InGameFeatureChoiceGroups_Package is
 
@@ -88,9 +84,12 @@ package body org.allbinary.game.configuration.feature.InGameFeatureChoiceGroups_
    end add;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.game.configuration.feature.InGameFeatureChoiceGroups_Package");
    gameFeatureChoiceGroupsExclusive := InGameFeatureChoiceGroups_Package.Create;
    gameFeatureChoiceGroupsMultiple := InGameFeatureChoiceGroups_Package.Create;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.game.configuration.feature.InGameFeatureChoiceGroups_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.game.configuration.feature.InGameFeatureChoiceGroups_Package;
 

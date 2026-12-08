@@ -60,15 +60,15 @@ package org.allbinary.game.configuration.feature.GameFeatureUtil_Package is
    package BasicArrayList_Package renames Standard.org.allbinary.util.BasicArrayList_Package;
    package EnumerationUtil_Package renames Standard.org.allbinary.util.EnumerationUtil_Package;
    package Reference_Types is
-   subtype ChoiceGroup_Access is javax.microedition.lcdui.ChoiceGroup_Package_References.ChoiceGroup_Access;
+   subtype ChoiceGroup_Access is Standard.javax.microedition.lcdui.ChoiceGroup_Package_References.ChoiceGroup_Access;
    use type ChoiceGroup_Access;
-   subtype ChoiceGroup_Access_Array is javax.microedition.lcdui.ChoiceGroup_Package_References.ChoiceGroup_Access_Array;
+   subtype ChoiceGroup_Access_Array is Standard.javax.microedition.lcdui.ChoiceGroup_Package_References.ChoiceGroup_Access_Array;
    use type ChoiceGroup_Access_Array;
-   subtype ChoiceGroup_Access_Array_Access is javax.microedition.lcdui.ChoiceGroup_Package_References.ChoiceGroup_Access_Array_Access;
+   subtype ChoiceGroup_Access_Array_Access is Standard.javax.microedition.lcdui.ChoiceGroup_Package_References.ChoiceGroup_Access_Array_Access;
    use type ChoiceGroup_Access_Array_Access;
-   subtype ChoiceGroup_Access_Array_Access_Array is javax.microedition.lcdui.ChoiceGroup_Package_References.ChoiceGroup_Access_Array_Access_Array;
+   subtype ChoiceGroup_Access_Array_Access_Array is Standard.javax.microedition.lcdui.ChoiceGroup_Package_References.ChoiceGroup_Access_Array_Access_Array;
    use type ChoiceGroup_Access_Array_Access_Array;
-   subtype ChoiceGroup_Access_Array_Access_Array_Access is javax.microedition.lcdui.ChoiceGroup_Package_References.ChoiceGroup_Access_Array_Access_Array_Access;
+   subtype ChoiceGroup_Access_Array_Access_Array_Access is Standard.javax.microedition.lcdui.ChoiceGroup_Package_References.ChoiceGroup_Access_Array_Access_Array_Access;
    use type ChoiceGroup_Access_Array_Access_Array_Access;
    subtype LogUtil_Access is org.allbinary.logic.communication.log.LogUtil_Package_References.LogUtil_Access;
    use type LogUtil_Access;

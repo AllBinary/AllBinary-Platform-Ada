@@ -51,9 +51,12 @@ package body org.allbinary.graphics.RectangleFactory_Package is
 
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.graphics.RectangleFactory_Package");
    SINGLETON := Rectangle_Package.Create (PointFactory_Package.getInstance.ZERO_ZERO, 0, 0);
    ARRAY_OF_ARRAYS := new Rectangle_Access_Array_Access_Array'(0 .. (0) - 1 => new Rectangle_Access_Array'(0 .. (0) - 1 => null));
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.graphics.RectangleFactory_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.graphics.RectangleFactory_Package;
 

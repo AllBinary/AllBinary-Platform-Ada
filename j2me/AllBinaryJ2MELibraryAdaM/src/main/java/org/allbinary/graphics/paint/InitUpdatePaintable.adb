@@ -14,9 +14,7 @@
 
 
 with org.allbinary.graphics.color.BasicColor_Package;
-with javax.microedition.lcdui.Font_Package;
 with javax.microedition.lcdui.Graphics_Package;
-with javax.microedition.lcdui.Image_Package;
 with org.allbinary.init.InitInterface_Package;
 with org.allbinary.graphics.paint.PaintableInterface_Package;
 with org.allbinary.init.UpdateInterface_Package;

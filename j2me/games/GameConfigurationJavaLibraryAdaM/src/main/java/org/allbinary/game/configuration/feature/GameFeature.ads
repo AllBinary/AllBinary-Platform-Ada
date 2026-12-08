@@ -69,6 +69,8 @@ package org.allbinary.game.configuration.feature.GameFeature_Package is
 
    procedure Initialize (This : in out GameFeature'Class; name : Unbounded_String);
    function Create (name : Unbounded_String) return GameFeature_Access;
+   function getInstance (name : Unbounded_String) return Feature_Access renames Feature_Package.getInstance;
+   procedure getInstance (name : Unbounded_String) renames Feature_Package.getInstance;
 
 end org.allbinary.game.configuration.feature.GameFeature_Package;
 

@@ -37,27 +37,17 @@ with org.allbinary.game.configuration.feature.TouchFeatureFactory_Package; use o
 with org.allbinary.game.configuration.feature.MainFeatureFactory_Package; use org.allbinary.game.configuration.feature.MainFeatureFactory_Package;
 with org.allbinary.util.ABHashtable_Package;
 with org.allbinary.logic.util.event.AllBinaryEventObject_Package;
-with org.allbinary.util.ArrayUtil_Package;
 with org.allbinary.util.BasicArrayListS_Package;
 with org.allbinary.logic.util.event.handler.BasicEventHandler_Package;
-with org.allbinary.logic.java.character_Id.CharacterSet_Package;
-with org.allbinary.string_Id.CommonSeps_Package;
 with org.allbinary.logic.util.event.EventListenerInterface_Package;
-with org.allbinary.logic.util.event.EventStrings_Package;
-with org.allbinary.logic.java.exception_Id.ExceptionUtil_Package;
 with org.allbinary.game.configuration.feature.Feature_Package;
 with org.allbinary.game.configuration.feature.GameFeature_Package;
 with org.allbinary.game.configuration.feature.GameFeatureFactory_Package;
 with org.allbinary.game.configuration.feature.InputFeature_Package;
 with org.allbinary.game.configuration.feature.InputFeatureFactory_Package;
-with org.allbinary.logic.communication.log.Log_Package;
-with org.allbinary.logic.communication.log.LogFormatUtil_Package;
 with org.allbinary.game.configuration.feature.MainFeatureFactory_Package;
-with org.allbinary.logic.math.MathUtil_Package;
 with org.allbinary.game.configuration.feature.SensorFeature_Package;
 with org.allbinary.game.configuration.feature.SensorFeatureFactory_Package;
-with org.allbinary.logic.string_Id.StringUtil_Package;
-with org.allbinary.time.TimeStampUtil_Package;
 with org.allbinary.game.configuration.feature.TouchFeature_Package;
 with org.allbinary.game.configuration.feature.TouchFeatureFactory_Package;
 
@@ -265,8 +255,11 @@ package body org.allbinary.game.configuration.feature.Features_Package is
    end isFeature;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.game.configuration.feature.Features_Package");
    SINGLETON := NullUtil_Package.getInstance.NULL_OBJECT;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.game.configuration.feature.Features_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.game.configuration.feature.Features_Package;
 

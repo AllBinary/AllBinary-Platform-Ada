@@ -51,15 +51,15 @@ package org.allbinary.midlet.MidletExitProcessorFactory_Package is
    package MIDlet_Package renames Standard.javax.microedition.midlet.MIDlet_Package;
    package Processor_Package renames Standard.org.allbinary.canvas.Processor_Package;
    package Reference_Types is
-   subtype MIDlet_Access is javax.microedition.midlet.MIDlet_Package_References.MIDlet_Access;
+   subtype MIDlet_Access is Standard.javax.microedition.midlet.MIDlet_Package_References.MIDlet_Access;
    use type MIDlet_Access;
-   subtype MIDlet_Access_Array is javax.microedition.midlet.MIDlet_Package_References.MIDlet_Access_Array;
+   subtype MIDlet_Access_Array is Standard.javax.microedition.midlet.MIDlet_Package_References.MIDlet_Access_Array;
    use type MIDlet_Access_Array;
-   subtype MIDlet_Access_Array_Access is javax.microedition.midlet.MIDlet_Package_References.MIDlet_Access_Array_Access;
+   subtype MIDlet_Access_Array_Access is Standard.javax.microedition.midlet.MIDlet_Package_References.MIDlet_Access_Array_Access;
    use type MIDlet_Access_Array_Access;
-   subtype MIDlet_Access_Array_Access_Array is javax.microedition.midlet.MIDlet_Package_References.MIDlet_Access_Array_Access_Array;
+   subtype MIDlet_Access_Array_Access_Array is Standard.javax.microedition.midlet.MIDlet_Package_References.MIDlet_Access_Array_Access_Array;
    use type MIDlet_Access_Array_Access_Array;
-   subtype MIDlet_Access_Array_Access_Array_Access is javax.microedition.midlet.MIDlet_Package_References.MIDlet_Access_Array_Access_Array_Access;
+   subtype MIDlet_Access_Array_Access_Array_Access is Standard.javax.microedition.midlet.MIDlet_Package_References.MIDlet_Access_Array_Access_Array_Access;
    use type MIDlet_Access_Array_Access_Array_Access;
    subtype Processor_Access is org.allbinary.canvas.Processor_Package_References.Processor_Access;
    use type Processor_Access;

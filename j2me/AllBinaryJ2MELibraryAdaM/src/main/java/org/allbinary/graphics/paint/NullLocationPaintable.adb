@@ -13,9 +13,7 @@
 --  Generated Code Do Not Modify
 
 
-with javax.microedition.lcdui.Font_Package;
 with javax.microedition.lcdui.Graphics_Package;
-with javax.microedition.lcdui.Image_Package;
 with org.allbinary.graphics.paint.LocationPaintableInterface_Package;
 
 package body org.allbinary.graphics.paint.NullLocationPaintable_Package is
@@ -45,8 +43,11 @@ package body org.allbinary.graphics.paint.NullLocationPaintable_Package is
    end getInstance;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.graphics.paint.NullLocationPaintable_Package");
    instanceC := NullLocationPaintable_Package.Create;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.graphics.paint.NullLocationPaintable_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.graphics.paint.NullLocationPaintable_Package;
 

@@ -62,8 +62,11 @@ package body org.allbinary.graphics.RendererStateFactory_Package is
    end isSurfaceChanged;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.graphics.RendererStateFactory_Package");
    instance := RendererStateFactory_Package.Create;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.graphics.RendererStateFactory_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.graphics.RendererStateFactory_Package;
 

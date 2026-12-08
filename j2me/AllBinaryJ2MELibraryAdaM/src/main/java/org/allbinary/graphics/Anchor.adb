@@ -14,8 +14,6 @@
 
 
 with javax.microedition.lcdui.Graphics_Package; use javax.microedition.lcdui.Graphics_Package;
-with javax.microedition.lcdui.Font_Package;
-with javax.microedition.lcdui.Image_Package;
 
 package body org.allbinary.graphics.Anchor_Package is
 
@@ -39,8 +37,11 @@ package body org.allbinary.graphics.Anchor_Package is
 
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.graphics.Anchor_Package");
    TOP_LEFT := Java_And (Graphics_Package.TOP, Graphics_Package.LEFT);
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.graphics.Anchor_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.graphics.Anchor_Package;
 

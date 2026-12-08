@@ -51,15 +51,15 @@ package org.allbinary.game.configuration.GameConfigurationTextInput_Package is
    package TextField_Package renames Standard.javax.microedition.lcdui.TextField_Package;
    package ABHashtable_Package renames Standard.org.allbinary.util.ABHashtable_Package;
    package Reference_Types is
-   subtype TextField_Access is javax.microedition.lcdui.TextField_Package_References.TextField_Access;
+   subtype TextField_Access is Standard.javax.microedition.lcdui.TextField_Package_References.TextField_Access;
    use type TextField_Access;
-   subtype TextField_Access_Array is javax.microedition.lcdui.TextField_Package_References.TextField_Access_Array;
+   subtype TextField_Access_Array is Standard.javax.microedition.lcdui.TextField_Package_References.TextField_Access_Array;
    use type TextField_Access_Array;
-   subtype TextField_Access_Array_Access is javax.microedition.lcdui.TextField_Package_References.TextField_Access_Array_Access;
+   subtype TextField_Access_Array_Access is Standard.javax.microedition.lcdui.TextField_Package_References.TextField_Access_Array_Access;
    use type TextField_Access_Array_Access;
-   subtype TextField_Access_Array_Access_Array is javax.microedition.lcdui.TextField_Package_References.TextField_Access_Array_Access_Array;
+   subtype TextField_Access_Array_Access_Array is Standard.javax.microedition.lcdui.TextField_Package_References.TextField_Access_Array_Access_Array;
    use type TextField_Access_Array_Access_Array;
-   subtype TextField_Access_Array_Access_Array_Access is javax.microedition.lcdui.TextField_Package_References.TextField_Access_Array_Access_Array_Access;
+   subtype TextField_Access_Array_Access_Array_Access is Standard.javax.microedition.lcdui.TextField_Package_References.TextField_Access_Array_Access_Array_Access;
    use type TextField_Access_Array_Access_Array_Access;
    subtype ABHashtable_Access is org.allbinary.util.ABHashtable_Package_References.ABHashtable_Access;
    use type ABHashtable_Access;

@@ -51,8 +51,11 @@ package body org.allbinary.emulator.InitEmulatorFactory_Package is
    end isInitEmulator;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.emulator.InitEmulatorFactory_Package");
    instance := InitEmulatorFactory_Package.Create;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.emulator.InitEmulatorFactory_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.emulator.InitEmulatorFactory_Package;
 

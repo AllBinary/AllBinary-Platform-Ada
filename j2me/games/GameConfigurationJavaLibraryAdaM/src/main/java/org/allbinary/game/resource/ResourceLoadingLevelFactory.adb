@@ -67,7 +67,7 @@ package body org.allbinary.game.resource.ResourceLoadingLevelFactory_Package is
                 return This.RESOURCE_LOADING_LEVEL_ARRAY (index).getName;
             end if;
         end loop;
-        return To_Unbounded_String (Java_Image (level));
+        return To_Unbounded_String (Java_Image (Integer (level)));
    end getLevelString;
 
    procedure getLevelString (This : in out ResourceLoadingLevelFactory; level : Integer) is
@@ -78,8 +78,11 @@ package body org.allbinary.game.resource.ResourceLoadingLevelFactory_Package is
    end getLevelString;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.game.resource.ResourceLoadingLevelFactory_Package");
    instance := ResourceLoadingLevelFactory_Package.Create;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.game.resource.ResourceLoadingLevelFactory_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.game.resource.ResourceLoadingLevelFactory_Package;
 

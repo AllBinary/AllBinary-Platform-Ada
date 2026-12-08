@@ -94,8 +94,11 @@ package body org.allbinary.graphics.CustomGPoint_Package is
    end getInstance3;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.graphics.CustomGPoint_Package");
    NULL_CUSTOM_POINT := CustomGPoint_Package.Create (0, 0, 0);
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.graphics.CustomGPoint_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.graphics.CustomGPoint_Package;
 

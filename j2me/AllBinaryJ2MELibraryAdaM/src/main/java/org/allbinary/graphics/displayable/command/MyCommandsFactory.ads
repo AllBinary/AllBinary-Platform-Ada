@@ -48,15 +48,15 @@ package org.allbinary.graphics.displayable.command.MyCommandsFactory_Package is
 
    package Command_Package renames Standard.javax.microedition.lcdui.Command_Package;
    package Reference_Types is
-   subtype Command_Access is javax.microedition.lcdui.Command_Package_References.Command_Access;
+   subtype Command_Access is Standard.javax.microedition.lcdui.Command_Package_References.Command_Access;
    use type Command_Access;
-   subtype Command_Access_Array is javax.microedition.lcdui.Command_Package_References.Command_Access_Array;
+   subtype Command_Access_Array is Standard.javax.microedition.lcdui.Command_Package_References.Command_Access_Array;
    use type Command_Access_Array;
-   subtype Command_Access_Array_Access is javax.microedition.lcdui.Command_Package_References.Command_Access_Array_Access;
+   subtype Command_Access_Array_Access is Standard.javax.microedition.lcdui.Command_Package_References.Command_Access_Array_Access;
    use type Command_Access_Array_Access;
-   subtype Command_Access_Array_Access_Array is javax.microedition.lcdui.Command_Package_References.Command_Access_Array_Access_Array;
+   subtype Command_Access_Array_Access_Array is Standard.javax.microedition.lcdui.Command_Package_References.Command_Access_Array_Access_Array;
    use type Command_Access_Array_Access_Array;
-   subtype Command_Access_Array_Access_Array_Access is javax.microedition.lcdui.Command_Package_References.Command_Access_Array_Access_Array_Access;
+   subtype Command_Access_Array_Access_Array_Access is Standard.javax.microedition.lcdui.Command_Package_References.Command_Access_Array_Access_Array_Access;
    use type Command_Access_Array_Access_Array_Access;
    end Reference_Types;
    use Reference_Types;

@@ -49,8 +49,11 @@ package body org.allbinary.media.ScaleProperties_Package is
    end toString;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.media.ScaleProperties_Package");
    instance := ScaleProperties_Package.Create;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.media.ScaleProperties_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.media.ScaleProperties_Package;
 

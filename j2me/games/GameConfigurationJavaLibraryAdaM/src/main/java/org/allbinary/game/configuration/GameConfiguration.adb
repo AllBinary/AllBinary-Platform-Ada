@@ -22,21 +22,10 @@ with org.allbinary.logic.string_Id.StringUtil_Package; use org.allbinary.logic.s
 with org.allbinary.game.configuration.GameConfigurationSingleton_Package; use org.allbinary.game.configuration.GameConfigurationSingleton_Package;
 with org.allbinary.util.ABHashtable_Package;
 with org.allbinary.logic.util.event.AllBinaryEventObject_Package;
-with org.allbinary.util.ArrayUtil_Package;
 with org.allbinary.util.BasicArrayList_Package;
 with org.allbinary.logic.util.event.handler.BasicEventHandler_Package;
-with org.allbinary.string_Id.CommonSeps_Package;
-with org.allbinary.string_Id.CommonStrings_Package;
 with org.allbinary.logic.util.event.EventListenerInterface_Package;
-with org.allbinary.logic.util.event.EventStrings_Package;
-with org.allbinary.logic.java.exception_Id.ExceptionUtil_Package;
 with org.allbinary.game.configuration.GameConfigurationSingleton_Package;
-with org.allbinary.logic.communication.log.Log_Package;
-with org.allbinary.logic.communication.log.LogFormatUtil_Package;
-with org.allbinary.logic.communication.log.LogUtil_Package;
-with org.allbinary.logic.math.MathUtil_Package;
-with org.allbinary.logic.NullUtil_Package;
-with org.allbinary.time.TimeStampUtil_Package;
 
 package body org.allbinary.game.configuration.GameConfiguration_Package is
 
@@ -168,8 +157,11 @@ package body org.allbinary.game.configuration.GameConfiguration_Package is
    end isModifiable;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.game.configuration.GameConfiguration_Package");
    MIN_VALUE := Integer'First;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.game.configuration.GameConfiguration_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.game.configuration.GameConfiguration_Package;
 

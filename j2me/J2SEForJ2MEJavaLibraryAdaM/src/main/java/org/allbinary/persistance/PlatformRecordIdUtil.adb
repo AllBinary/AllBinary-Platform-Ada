@@ -17,12 +17,6 @@ with org.allbinary.logic.string_Id.StringMaker_Package; use org.allbinary.logic.
 with org.allbinary.logic.system.security.licensing.AbeClientInformationInterface_Package; use org.allbinary.logic.system.security.licensing.AbeClientInformationInterface_Package;
 with org.allbinary.logic.system.security.licensing.AbeClientInformationInterface_Package_References;
 with org.allbinary.string_Id.CommonSeps_Package; use org.allbinary.string_Id.CommonSeps_Package;
-with org.allbinary.util.ABHashtable_Package;
-with org.allbinary.util.ArrayUtil_Package;
-with org.allbinary.util.BasicArrayList_Package;
-with org.allbinary.logic.java.character_Id.CharacterSet_Package;
-with org.allbinary.logic.system.os.GenericOperatingSystem_Package;
-with org.allbinary.logic.math.MathUtil_Package;
 
 package body org.allbinary.persistance.PlatformRecordIdUtil_Package is
 
@@ -76,8 +70,11 @@ package body org.allbinary.persistance.PlatformRecordIdUtil_Package is
    end getRecordId;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.persistance.PlatformRecordIdUtil_Package");
    instance := PlatformRecordIdUtil_Package.Create;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.persistance.PlatformRecordIdUtil_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.persistance.PlatformRecordIdUtil_Package;
 

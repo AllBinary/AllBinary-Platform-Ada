@@ -73,15 +73,15 @@ package org.allbinary.graphics.displayable.DisplayInfoSingleton_Package is
    package CommonStrings_Package renames Standard.org.allbinary.string_Id.CommonStrings_Package;
    package BasicArrayList_Package renames Standard.org.allbinary.util.BasicArrayList_Package;
    package Reference_Types is
-   subtype Displayable_Access is javax.microedition.lcdui.Displayable_Package_References.Displayable_Access;
+   subtype Displayable_Access is Standard.javax.microedition.lcdui.Displayable_Package_References.Displayable_Access;
    use type Displayable_Access;
-   subtype Displayable_Access_Array is javax.microedition.lcdui.Displayable_Package_References.Displayable_Access_Array;
+   subtype Displayable_Access_Array is Standard.javax.microedition.lcdui.Displayable_Package_References.Displayable_Access_Array;
    use type Displayable_Access_Array;
-   subtype Displayable_Access_Array_Access is javax.microedition.lcdui.Displayable_Package_References.Displayable_Access_Array_Access;
+   subtype Displayable_Access_Array_Access is Standard.javax.microedition.lcdui.Displayable_Package_References.Displayable_Access_Array_Access;
    use type Displayable_Access_Array_Access;
-   subtype Displayable_Access_Array_Access_Array is javax.microedition.lcdui.Displayable_Package_References.Displayable_Access_Array_Access_Array;
+   subtype Displayable_Access_Array_Access_Array is Standard.javax.microedition.lcdui.Displayable_Package_References.Displayable_Access_Array_Access_Array;
    use type Displayable_Access_Array_Access_Array;
-   subtype Displayable_Access_Array_Access_Array_Access is javax.microedition.lcdui.Displayable_Package_References.Displayable_Access_Array_Access_Array_Access;
+   subtype Displayable_Access_Array_Access_Array_Access is Standard.javax.microedition.lcdui.Displayable_Package_References.Displayable_Access_Array_Access_Array_Access;
    use type Displayable_Access_Array_Access_Array_Access;
    subtype DisplayChangeEvent_Access is org.allbinary.graphics.displayable.event.DisplayChangeEvent_Package_References.DisplayChangeEvent_Access;
    use type DisplayChangeEvent_Access;

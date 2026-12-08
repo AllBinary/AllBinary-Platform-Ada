@@ -35,8 +35,11 @@ package body org.allbinary.midlet.MidletIcon_Package is
 
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.midlet.MidletIcon_Package");
    RESOURCE := To_Unbounded_String ("icon");
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.midlet.MidletIcon_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.midlet.MidletIcon_Package;
 

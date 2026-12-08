@@ -70,6 +70,8 @@ package org.allbinary.graphics.opengles.OpenGLFeature_Package is
 
    procedure Initialize (This : in out OpenGLFeature'Class; name : Unbounded_String);
    function Create (name : Unbounded_String) return OpenGLFeature_Access;
+   function getInstance (name : Unbounded_String) return Feature_Access renames Feature_Package.getInstance;
+   procedure getInstance (name : Unbounded_String) renames Feature_Package.getInstance;
 
 end org.allbinary.graphics.opengles.OpenGLFeature_Package;
 

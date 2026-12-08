@@ -15,16 +15,10 @@
 
 with org.allbinary.device.OpenGLESGraphicsFactory_Package; use org.allbinary.device.OpenGLESGraphicsFactory_Package;
 with org.allbinary.device.OpenGLESGraphicsFactory_Package_References;
-with org.allbinary.string_Id.CommonStrings_Package;
-with javax.microedition.lcdui.Font_Package;
-with org.allbinary.graphics.font.FontDebugBase_Package;
 with javax.microedition.khronos.opengles.GL_Package;
-with javax.microedition.khronos.opengles.GL10_Package;
 with javax.microedition.lcdui.Graphics_Package;
-with javax.microedition.lcdui.Image_Package;
 with org.allbinary.device.OpenGLESGraphics_Package;
 with org.allbinary.device.OpenGLESGraphicsFactory_Package;
-with org.allbinary.logic.string_Id.StringMaker_Package;
 
 package body org.allbinary.device.OpenGLESGraphicsCompositeFactory_Package is
 
@@ -74,8 +68,11 @@ package body org.allbinary.device.OpenGLESGraphicsCompositeFactory_Package is
    end get;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.device.OpenGLESGraphicsCompositeFactory_Package");
    instance := OpenGLESGraphicsCompositeFactory_Package.Create;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.device.OpenGLESGraphicsCompositeFactory_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.device.OpenGLESGraphicsCompositeFactory_Package;
 

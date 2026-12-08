@@ -21,12 +21,8 @@ with org.allbinary.util.BasicArrayList_Package_References;
 with org.allbinary.util.BasicArrayListD_Package; use org.allbinary.util.BasicArrayListD_Package;
 with org.allbinary.game.configuration.GameConfiguration_Package; use org.allbinary.game.configuration.GameConfiguration_Package;
 with org.allbinary.game.configuration.GameConfiguration_Package_References;
-with org.allbinary.util.ABStack_Package;
-with org.allbinary.util.ABVector_Package;
-with org.allbinary.util.ArrayUtil_Package;
 with org.allbinary.util.BasicArrayListS_Package;
 with org.allbinary.game.configuration.GameConfiguration_Package;
-with org.allbinary.logic.math.MathUtil_Package;
 
 package body org.allbinary.game.configuration.GameConfigurationSingleton_Package is
 
@@ -118,8 +114,11 @@ package body org.allbinary.game.configuration.GameConfigurationSingleton_Package
    end getInstanceByName;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.game.configuration.GameConfigurationSingleton_Package");
    SINGLETON := GameConfigurationSingleton_Package.Create;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.game.configuration.GameConfigurationSingleton_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.game.configuration.GameConfigurationSingleton_Package;
 

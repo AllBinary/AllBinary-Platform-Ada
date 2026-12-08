@@ -69,6 +69,8 @@ package org.allbinary.game.configuration.feature.GraphicsFeature_Package is
 
    procedure Initialize (This : in out GraphicsFeature'Class; name : Unbounded_String);
    function Create (name : Unbounded_String) return GraphicsFeature_Access;
+   function getInstance (name : Unbounded_String) return Feature_Access renames Feature_Package.getInstance;
+   procedure getInstance (name : Unbounded_String) renames Feature_Package.getInstance;
 
 end org.allbinary.game.configuration.feature.GraphicsFeature_Package;
 

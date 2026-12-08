@@ -16,9 +16,7 @@
 with org.allbinary.graphics.paint.StatePaintable_Package; use org.allbinary.graphics.paint.StatePaintable_Package;
 with org.allbinary.graphics.paint.StatePaintable_Package_References;
 with org.allbinary.graphics.color.BasicColor_Package;
-with javax.microedition.lcdui.Font_Package;
 with javax.microedition.lcdui.Graphics_Package;
-with javax.microedition.lcdui.Image_Package;
 with org.allbinary.graphics.paint.Paintable_Package;
 with org.allbinary.graphics.paint.PaintableInterface_Package;
 with org.allbinary.graphics.displayable.StateControlledInterface_Package;
@@ -60,8 +58,11 @@ package body org.allbinary.graphics.paint.StatePaintableFactory_Package is
    end getInstance;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.graphics.paint.StatePaintableFactory_Package");
    instance := StatePaintable_Package.Create;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.graphics.paint.StatePaintableFactory_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.graphics.paint.StatePaintableFactory_Package;
 
