@@ -83,8 +83,11 @@ package body org.allbinary.game.input.analog.AnalogLocationInput_Package is
    end setLeftTrigger;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.game.input.analog.AnalogLocationInput_Package");
    NULL_ANALOG_LOCATION_INPUT := AnalogLocationInput_Package.Create (-(1));
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.game.input.analog.AnalogLocationInput_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.game.input.analog.AnalogLocationInput_Package;
 

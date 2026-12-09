@@ -22,13 +22,7 @@ with org.allbinary.string_Id.CommonStrings_Package; use org.allbinary.string_Id.
 with org.allbinary.string_Id.CommonStrings_Package_References;
 with org.allbinary.game.input.Input_Package; use org.allbinary.game.input.Input_Package;
 with org.allbinary.game.input.Input_Package_References;
-with org.allbinary.string_Id.CommonSeps_Package;
-with org.allbinary.logic.java.exception_Id.ExceptionUtil_Package;
 with org.allbinary.game.input.Input_Package;
-with org.allbinary.logic.communication.log.Log_Package;
-with org.allbinary.logic.communication.log.LogFormatUtil_Package;
-with org.allbinary.logic.string_Id.StringUtil_Package;
-with org.allbinary.time.TimeStampUtil_Package;
 
 package body org.allbinary.game.input.InputFactory_Package is
 
@@ -131,8 +125,11 @@ package body org.allbinary.game.input.InputFactory_Package is
    end getInstanceById;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.game.input.InputFactory_Package");
    instance := NullUtil_Package.getInstance.NULL_OBJECT;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.game.input.InputFactory_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.game.input.InputFactory_Package;
 

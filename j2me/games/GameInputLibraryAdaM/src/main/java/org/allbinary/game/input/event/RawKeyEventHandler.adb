@@ -23,17 +23,8 @@ with org.allbinary.util.BasicArrayList_Package_References;
 with org.allbinary.util.BasicArrayListD_Package; use org.allbinary.util.BasicArrayListD_Package;
 with org.allbinary.game.input.event.RawKeyEventListener_Package; use org.allbinary.game.input.event.RawKeyEventListener_Package;
 with org.allbinary.game.input.event.RawKeyEventListener_Package_References;
-with org.allbinary.util.ArrayUtil_Package;
 with org.allbinary.util.BasicArrayListS_Package;
-with org.allbinary.string_Id.CommonSeps_Package;
-with org.allbinary.logic.java.exception_Id.ExceptionUtil_Package;
-with org.allbinary.logic.communication.log.Log_Package;
-with org.allbinary.logic.communication.log.LogFormatUtil_Package;
-with org.allbinary.logic.math.MathUtil_Package;
-with org.allbinary.logic.NullUtil_Package;
 with org.allbinary.game.input.event.RawKeyEventListener_Package;
-with org.allbinary.logic.string_Id.StringUtil_Package;
-with org.allbinary.time.TimeStampUtil_Package;
 
 package body org.allbinary.game.input.event.RawKeyEventHandler_Package is
 
@@ -119,29 +110,29 @@ package body org.allbinary.game.input.event.RawKeyEventHandler_Package is
    procedure addListenerSingleThreaded (This : in out RawKeyEventHandler; eventListenerInterface_Param : access RawKeyEventListener_Package.RawKeyEventListener'Class) is
       eventListenerInterface : constant RawKeyEventListener_Access := RawKeyEventListener_Access (eventListenerInterface_Param);
    begin
-        if not (This.eventListenerInterfaceList.contains (Java_Object_Access (eventListenerInterface))) then
-            This.eventListenerInterfaceList.add (Java_Object_Access (eventListenerInterface));
+        if not (This.eventListenerInterfaceList.contains (RawKeyEventListener_Package.Java_Object_Access_From_RawKeyEventListener (eventListenerInterface))) then
+            This.eventListenerInterfaceList.add (RawKeyEventListener_Package.Java_Object_Access_From_RawKeyEventListener (eventListenerInterface));
         end if;
    end addListenerSingleThreaded;
 
    procedure addListener (This : in out RawKeyEventHandler; eventListenerInterface_Param : access RawKeyEventListener_Package.RawKeyEventListener'Class) is
       eventListenerInterface : constant RawKeyEventListener_Access := RawKeyEventListener_Access (eventListenerInterface_Param);
    begin
-        if not (This.eventListenerInterfaceList.contains (Java_Object_Access (eventListenerInterface))) then
-            This.eventListenerInterfaceList.add (Java_Object_Access (eventListenerInterface));
+        if not (This.eventListenerInterfaceList.contains (RawKeyEventListener_Package.Java_Object_Access_From_RawKeyEventListener (eventListenerInterface))) then
+            This.eventListenerInterfaceList.add (RawKeyEventListener_Package.Java_Object_Access_From_RawKeyEventListener (eventListenerInterface));
         end if;
    end addListener;
 
    procedure removeListenerSingleThreaded (This : in out RawKeyEventHandler; eventListenerInterface_Param : access RawKeyEventListener_Package.RawKeyEventListener'Class) is
       eventListenerInterface : constant RawKeyEventListener_Access := RawKeyEventListener_Access (eventListenerInterface_Param);
    begin
-        This.eventListenerInterfaceList.remove (Java_Object_Access (eventListenerInterface));
+        This.eventListenerInterfaceList.remove (RawKeyEventListener_Package.Java_Object_Access_From_RawKeyEventListener (eventListenerInterface));
    end removeListenerSingleThreaded;
 
    procedure removeListener (This : in out RawKeyEventHandler; eventListenerInterface_Param : access RawKeyEventListener_Package.RawKeyEventListener'Class) is
       eventListenerInterface : constant RawKeyEventListener_Access := RawKeyEventListener_Access (eventListenerInterface_Param);
    begin
-        This.eventListenerInterfaceList.remove (Java_Object_Access (eventListenerInterface));
+        This.eventListenerInterfaceList.remove (RawKeyEventListener_Package.Java_Object_Access_From_RawKeyEventListener (eventListenerInterface));
    end removeListener;
 
    --  throws Exception
@@ -212,10 +203,13 @@ package body org.allbinary.game.input.event.RawKeyEventHandler_Package is
    end toString;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.game.input.event.RawKeyEventHandler_Package");
    instance := RawKeyEventHandler_Package.Create;
    TOTAL_LISTENERS := To_Unbounded_String ("Total Listeners: ");
    LISTENER_LABEL := To_Unbounded_String (" Listener: ");
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.game.input.event.RawKeyEventHandler_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.game.input.event.RawKeyEventHandler_Package;
 

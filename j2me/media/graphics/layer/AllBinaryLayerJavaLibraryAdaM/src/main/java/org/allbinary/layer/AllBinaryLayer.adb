@@ -14,7 +14,6 @@
 
 
 with javax.microedition.lcdui.Graphics_Package; use javax.microedition.lcdui.Graphics_Package;
-with javax.microedition.lcdui.Graphics_Package_References;
 with org.allbinary.game.identification.BasicGroupFactory_Package; use org.allbinary.game.identification.BasicGroupFactory_Package;
 with org.allbinary.game.identification.Group_Package; use org.allbinary.game.identification.Group_Package;
 with org.allbinary.game.identification.Group_Package_References;
@@ -25,7 +24,6 @@ with org.allbinary.graphics.RectangleFactory_Package; use org.allbinary.graphics
 with org.allbinary.graphics.opengles.OpenGLFeatureUtil_Package; use org.allbinary.graphics.opengles.OpenGLFeatureUtil_Package;
 with org.allbinary.TsUtil_Package; use org.allbinary.TsUtil_Package;
 with org.allbinary.logic.string_Id.StringMaker_Package; use org.allbinary.logic.string_Id.StringMaker_Package;
-with org.allbinary.logic.string_Id.StringMaker_Package_References;
 with org.allbinary.logic.string_Id.StringUtil_Package; use org.allbinary.logic.string_Id.StringUtil_Package;
 with org.allbinary.math.PositionStrings_Package; use org.allbinary.math.PositionStrings_Package;
 with org.allbinary.string_Id.CommonLabels_Package; use org.allbinary.string_Id.CommonLabels_Package;
@@ -34,63 +32,12 @@ with org.allbinary.view.ViewPositionBase_Package; use org.allbinary.view.ViewPos
 with org.allbinary.view.ViewPositionBase_Package_References;
 with org.allbinary.view.event.ViewPositionEvent_Package; use org.allbinary.view.event.ViewPositionEvent_Package;
 with org.allbinary.view.event.ViewPositionEvent_Package_References;
-with javax.microedition.lcdui.Alert_Package;
-with javax.microedition.lcdui.AlertType_Package;
-with org.microemu.device.ui.AlertUI_Package;
 with org.allbinary.logic.util.event.AllBinaryEventObject_Package;
-with javax.microedition.lcdui.BaseDisplay_Package;
-with javax.microedition.lcdui.Canvas_Package;
-with org.microemu.device.ui.CanvasUI_Package;
-with javax.microedition.lcdui.ChoiceGroup_Package;
-with javax.microedition.lcdui.ChoiceItem_Package;
-with javax.microedition.lcdui.Command_Package;
-with javax.microedition.lcdui.CommandListener_Package;
-with org.microemu.device.ui.CommandUI_Package;
-with org.microemu.device.Device_Package;
-with org.microemu.device.DeviceDisplay_Package;
-with javax.microedition.lcdui.Display_Package;
-with javax.microedition.lcdui.DisplayAccessor_Package;
-with javax.microedition.lcdui.Displayable_Package;
-with org.microemu.device.ui.DisplayableUI_Package;
-with javax.microedition.lcdui.Event_Package;
-with org.microemu.device.ui.EventDispatcher_Package;
-with org.allbinary.logic.java.exception_Id.ExceptionUtil_Package;
-with javax.microedition.lcdui.Font_Package;
-with org.microemu.device.FontManager_Package;
-with javax.microedition.lcdui.Form_Package;
-with org.microemu.device.ui.FormUI_Package;
-with javax.microedition.lcdui.Gauge_Package;
 with org.allbinary.game.identification.GroupInterfaceCompositeInterface_Package;
-with javax.microedition.lcdui.Image_Package;
-with javax.microedition.lcdui.ImageStringItem_Package;
-with org.microemu.device.InputMethod_Package;
-with org.microemu.device.InputMethodEvent_Package;
-with org.microemu.device.InputMethodListener_Package;
-with javax.microedition.lcdui.Item_Package;
-with javax.microedition.lcdui.ItemCommandListener_Package;
-with javax.microedition.lcdui.ItemStateListener_Package;
-with javax.microedition.lcdui.List_Package;
-with org.microemu.device.ui.ListUI_Package;
-with org.allbinary.logic.communication.log.Log_Package;
-with org.allbinary.logic.communication.log.LogFormatUtil_Package;
 with org.allbinary.logic.communication.log.LogUtil_Package;
-with javax.microedition.midlet.MIDlet_Package;
-with org.microemu.device.MutableImage_Package;
 with org.allbinary.layer.NamedInterface_Package;
-with org.allbinary.logic.NullUtil_Package;
-with org.microemu.device.ui.PaintEvent_Package;
 with org.allbinary.graphics.paint.PaintableInterface_Package;
-with org.microemu.device.ui.PointerEvent_Package;
 with org.allbinary.layer.PositionInterface_Package;
-with javax.microedition.lcdui.Screen_Package;
-with javax.microedition.lcdui.StringComponent_Package;
-with org.allbinary.thread.SynchObject_Package;
-with javax.microedition.lcdui.TextBox_Package;
-with org.microemu.device.ui.TextBoxUI_Package;
-with javax.microedition.lcdui.TextField_Package;
-with javax.microedition.lcdui.Ticker_Package;
-with org.allbinary.time.TimeStampUtil_Package;
-with org.microemu.device.ui.UIFactory_Package;
 
 package body org.allbinary.layer.AllBinaryLayer_Package is
 
@@ -103,16 +50,6 @@ package body org.allbinary.layer.AllBinaryLayer_Package is
    package PositionStrings_Package renames Standard.org.allbinary.math.PositionStrings_Package;
    package CommonLabels_Package renames Standard.org.allbinary.string_Id.CommonLabels_Package;
    package CommonSeps_Package renames Standard.org.allbinary.string_Id.CommonSeps_Package;
-   subtype Graphics_Access is javax.microedition.lcdui.Graphics_Package_References.Graphics_Access;
-   function "=" (Left, Right : Graphics_Access) return Boolean renames javax.microedition.lcdui.Graphics_Package_References."=";
-   subtype Graphics_Access_Array is javax.microedition.lcdui.Graphics_Package_References.Graphics_Access_Array;
-   function "=" (Left, Right : Graphics_Access_Array) return Boolean renames javax.microedition.lcdui.Graphics_Package_References."=";
-   subtype Graphics_Access_Array_Access is javax.microedition.lcdui.Graphics_Package_References.Graphics_Access_Array_Access;
-   function "=" (Left, Right : Graphics_Access_Array_Access) return Boolean renames javax.microedition.lcdui.Graphics_Package_References."=";
-   subtype Graphics_Access_Array_Access_Array is javax.microedition.lcdui.Graphics_Package_References.Graphics_Access_Array_Access_Array;
-   function "=" (Left, Right : Graphics_Access_Array_Access_Array) return Boolean renames javax.microedition.lcdui.Graphics_Package_References."=";
-   subtype Graphics_Access_Array_Access_Array_Access is javax.microedition.lcdui.Graphics_Package_References.Graphics_Access_Array_Access_Array_Access;
-   function "=" (Left, Right : Graphics_Access_Array_Access_Array_Access) return Boolean renames javax.microedition.lcdui.Graphics_Package_References."=";
    subtype Group_Access is org.allbinary.game.identification.Group_Package_References.Group_Access;
    function "=" (Left, Right : Group_Access) return Boolean renames org.allbinary.game.identification.Group_Package_References."=";
    subtype Group_Access_Array is org.allbinary.game.identification.Group_Package_References.Group_Access_Array;
@@ -133,16 +70,6 @@ package body org.allbinary.layer.AllBinaryLayer_Package is
    function "=" (Left, Right : Rectangle_Access_Array_Access_Array) return Boolean renames org.allbinary.graphics.Rectangle_Package_References."=";
    subtype Rectangle_Access_Array_Access_Array_Access is org.allbinary.graphics.Rectangle_Package_References.Rectangle_Access_Array_Access_Array_Access;
    function "=" (Left, Right : Rectangle_Access_Array_Access_Array_Access) return Boolean renames org.allbinary.graphics.Rectangle_Package_References."=";
-   subtype StringMaker_Access is org.allbinary.logic.string_Id.StringMaker_Package_References.StringMaker_Access;
-   function "=" (Left, Right : StringMaker_Access) return Boolean renames org.allbinary.logic.string_Id.StringMaker_Package_References."=";
-   subtype StringMaker_Access_Array is org.allbinary.logic.string_Id.StringMaker_Package_References.StringMaker_Access_Array;
-   function "=" (Left, Right : StringMaker_Access_Array) return Boolean renames org.allbinary.logic.string_Id.StringMaker_Package_References."=";
-   subtype StringMaker_Access_Array_Access is org.allbinary.logic.string_Id.StringMaker_Package_References.StringMaker_Access_Array_Access;
-   function "=" (Left, Right : StringMaker_Access_Array_Access) return Boolean renames org.allbinary.logic.string_Id.StringMaker_Package_References."=";
-   subtype StringMaker_Access_Array_Access_Array is org.allbinary.logic.string_Id.StringMaker_Package_References.StringMaker_Access_Array_Access_Array;
-   function "=" (Left, Right : StringMaker_Access_Array_Access_Array) return Boolean renames org.allbinary.logic.string_Id.StringMaker_Package_References."=";
-   subtype StringMaker_Access_Array_Access_Array_Access is org.allbinary.logic.string_Id.StringMaker_Package_References.StringMaker_Access_Array_Access_Array_Access;
-   function "=" (Left, Right : StringMaker_Access_Array_Access_Array_Access) return Boolean renames org.allbinary.logic.string_Id.StringMaker_Package_References."=";
    subtype ViewPositionBase_Access is org.allbinary.view.ViewPositionBase_Package_References.ViewPositionBase_Access;
    function "=" (Left, Right : ViewPositionBase_Access) return Boolean renames org.allbinary.view.ViewPositionBase_Package_References."=";
    subtype ViewPositionBase_Access_Array is org.allbinary.view.ViewPositionBase_Package_References.ViewPositionBase_Access_Array;
@@ -399,9 +326,12 @@ package body org.allbinary.layer.AllBinaryLayer_Package is
    end toString;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.layer.AllBinaryLayer_Package");
    NULL_ALLBINARY_LAYER := AllBinaryLayer_Package.Create (StringUtil_Package.getInstance.EMPTY_STRING, RectangleFactory_Package.SINGLETON, ViewPositionBase_Package.NULL_VIEW_POSITION);
    TYPE_Id := To_Unbounded_String ("Type: ");
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.layer.AllBinaryLayer_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.layer.AllBinaryLayer_Package;
 

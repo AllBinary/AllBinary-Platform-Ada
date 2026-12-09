@@ -125,8 +125,11 @@ package body org.allbinary.game.input.event.GameKeyEvent_Package is
    end init;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.game.input.event.GameKeyEvent_Package");
    NONE := GameKeyEvent_Package.Create (NullUtil_Package.getInstance.NULL_OBJECT, -(1), -(1), -(1), -(1), False);
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.game.input.event.GameKeyEvent_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.game.input.event.GameKeyEvent_Package;
 

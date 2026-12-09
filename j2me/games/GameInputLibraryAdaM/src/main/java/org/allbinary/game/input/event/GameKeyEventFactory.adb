@@ -24,15 +24,8 @@ with org.allbinary.logic.communication.log.LogUtil_Package_References;
 with org.allbinary.game.input.event.GameKeyEvent_Package; use org.allbinary.game.input.event.GameKeyEvent_Package;
 with org.allbinary.game.input.event.GameKeyEvent_Package_References;
 with org.allbinary.logic.util.event.AllBinaryEventObject_Package;
-with org.allbinary.string_Id.CommonSeps_Package;
 with org.allbinary.string_Id.CommonStrings_Package;
-with org.allbinary.logic.java.exception_Id.ExceptionUtil_Package;
 with org.allbinary.game.input.event.GameKeyEvent_Package;
-with org.allbinary.logic.communication.log.Log_Package;
-with org.allbinary.logic.communication.log.LogFormatUtil_Package;
-with org.allbinary.logic.string_Id.StringMaker_Package;
-with org.allbinary.logic.string_Id.StringUtil_Package;
-with org.allbinary.time.TimeStampUtil_Package;
 
 package body org.allbinary.game.input.event.GameKeyEventFactory_Package is
 
@@ -161,8 +154,11 @@ package body org.allbinary.game.input.event.GameKeyEventFactory_Package is
    end getInstanceForInput;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.game.input.event.GameKeyEventFactory_Package");
    instance := NullUtil_Package.getInstance.NULL_OBJECT;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.game.input.event.GameKeyEventFactory_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.game.input.event.GameKeyEventFactory_Package;
 

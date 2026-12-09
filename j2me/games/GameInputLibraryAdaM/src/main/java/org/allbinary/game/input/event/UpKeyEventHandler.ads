@@ -43,8 +43,7 @@ with Ada.Text_IO;
 with AllBinary_Java; use AllBinary_Java;
 limited with org.allbinary.game.input.LocalPlayerInputIdFactory_Package;
 with org.allbinary.game.input.LocalPlayerInputIdFactory_Package_References;
-limited with org.allbinary.logic.util.event.EventListenerInterface_Package;
-with org.allbinary.logic.util.event.EventListenerInterface_Package_References;
+with org.allbinary.logic.util.event.EventListenerInterface_Package; use org.allbinary.logic.util.event.EventListenerInterface_Package;
 with org.allbinary.game.input.event.UpKeyEventHandlerBase_Package; use org.allbinary.game.input.event.UpKeyEventHandlerBase_Package;
 
 package org.allbinary.game.input.event.UpKeyEventHandler_Package is
@@ -62,16 +61,6 @@ package org.allbinary.game.input.event.UpKeyEventHandler_Package is
    use type LocalPlayerInputIdFactory_Access_Array_Access_Array;
    subtype LocalPlayerInputIdFactory_Access_Array_Access_Array_Access is org.allbinary.game.input.LocalPlayerInputIdFactory_Package_References.LocalPlayerInputIdFactory_Access_Array_Access_Array_Access;
    use type LocalPlayerInputIdFactory_Access_Array_Access_Array_Access;
-   subtype EventListenerInterface_Access is org.allbinary.logic.util.event.EventListenerInterface_Package_References.EventListenerInterface_Access;
-   use type EventListenerInterface_Access;
-   subtype EventListenerInterface_Access_Array is org.allbinary.logic.util.event.EventListenerInterface_Package_References.EventListenerInterface_Access_Array;
-   use type EventListenerInterface_Access_Array;
-   subtype EventListenerInterface_Access_Array_Access is org.allbinary.logic.util.event.EventListenerInterface_Package_References.EventListenerInterface_Access_Array_Access;
-   use type EventListenerInterface_Access_Array_Access;
-   subtype EventListenerInterface_Access_Array_Access_Array is org.allbinary.logic.util.event.EventListenerInterface_Package_References.EventListenerInterface_Access_Array_Access_Array;
-   use type EventListenerInterface_Access_Array_Access_Array;
-   subtype EventListenerInterface_Access_Array_Access_Array_Access is org.allbinary.logic.util.event.EventListenerInterface_Package_References.EventListenerInterface_Access_Array_Access_Array_Access;
-   use type EventListenerInterface_Access_Array_Access_Array_Access;
    end Reference_Types;
    use Reference_Types;
 

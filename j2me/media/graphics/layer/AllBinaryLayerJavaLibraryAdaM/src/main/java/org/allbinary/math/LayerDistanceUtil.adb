@@ -20,26 +20,17 @@ with org.allbinary.layer.AllBinaryLayer_Package_References;
 with org.allbinary.logic.math.MathUtil_Package; use org.allbinary.logic.math.MathUtil_Package;
 with org.allbinary.logic.math.MathUtil_Package_References;
 with org.allbinary.logic.util.event.AllBinaryEventObject_Package;
-with org.allbinary.string_Id.CommonSeps_Package;
-with org.allbinary.logic.java.exception_Id.ExceptionUtil_Package;
-with javax.microedition.lcdui.Font_Package;
 with javax.microedition.lcdui.Graphics_Package;
 with org.allbinary.game.identification.Group_Package;
 with org.allbinary.game.identification.GroupInterfaceCompositeInterface_Package;
-with javax.microedition.lcdui.Image_Package;
 with org.allbinary.layer.Layer_Package;
 with org.allbinary.layer.LayerInterface_Package;
-with org.allbinary.logic.communication.log.Log_Package;
-with org.allbinary.logic.communication.log.LogFormatUtil_Package;
 with org.allbinary.logic.communication.log.LogUtil_Package;
 with org.allbinary.layer.NamedInterface_Package;
-with org.allbinary.logic.NullUtil_Package;
 with org.allbinary.graphics.paint.PaintableInterface_Package;
 with org.allbinary.layer.PositionInterface_Package;
 with org.allbinary.graphics.Rectangle_Package;
 with org.allbinary.logic.string_Id.StringMaker_Package;
-with org.allbinary.logic.string_Id.StringUtil_Package;
-with org.allbinary.time.TimeStampUtil_Package;
 with org.allbinary.view.ViewPositionBase_Package;
 with org.allbinary.view.event.ViewPositionEvent_Package;
 
@@ -156,8 +147,11 @@ package body org.allbinary.math.LayerDistanceUtil_Package is
    end getDistanceAt;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.math.LayerDistanceUtil_Package");
    instance := LayerDistanceUtil_Package.Create;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.math.LayerDistanceUtil_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.math.LayerDistanceUtil_Package;
 

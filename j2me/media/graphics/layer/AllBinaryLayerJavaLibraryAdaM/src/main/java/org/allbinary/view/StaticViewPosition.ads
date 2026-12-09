@@ -72,6 +72,7 @@ package org.allbinary.view.StaticViewPosition_Package is
    function getX (This : in out StaticViewPosition) return Integer;
    function getY (This : in out StaticViewPosition) return Integer;
    function getZ (This : in out StaticViewPosition) return Integer;
+   function getInstanceD return ViewPosition_Access renames ViewPosition_Package.getInstanceD;
 
 end org.allbinary.view.StaticViewPosition_Package;
 

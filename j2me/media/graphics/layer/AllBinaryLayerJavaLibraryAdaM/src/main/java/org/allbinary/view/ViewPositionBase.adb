@@ -62,8 +62,11 @@ package body org.allbinary.view.ViewPositionBase_Package is
    end setAllbinaryLayer;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.view.ViewPositionBase_Package");
    NULL_VIEW_POSITION := ViewPositionBase_Package.Create (0, 0, 0);
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.view.ViewPositionBase_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.view.ViewPositionBase_Package;
 

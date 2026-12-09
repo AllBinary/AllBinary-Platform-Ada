@@ -7,11 +7,9 @@ with org.allbinary.util.BasicArrayListD_Package; use org.allbinary.util.BasicArr
 with org.allbinary.game.input.analog.AnalogLocationInput_Package; use org.allbinary.game.input.analog.AnalogLocationInput_Package;
 with org.allbinary.game.input.analog.AnalogLocationInput_Package_References;
 with org.allbinary.game.input.analog.AnalogLocationInput_Package;
-with org.allbinary.util.ArrayUtil_Package;
 with org.allbinary.util.BasicArrayListS_Package;
 with org.allbinary.graphics.CustomGPoint_Package;
 with org.allbinary.graphics.GPoint_Package;
-with org.allbinary.logic.math.MathUtil_Package;
 with org.allbinary.game.input.analog.AnalogLocationInput_Package_References;
 
 package body org.allbinary.game.input.analog.AnalogLocationInputFactory_Package is
@@ -93,8 +91,11 @@ package body org.allbinary.game.input.analog.AnalogLocationInputFactory_Package 
    end getInstanceForPlayer;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.game.input.analog.AnalogLocationInputFactory_Package");
    instance := AnalogLocationInputFactory_Package.Create;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.game.input.analog.AnalogLocationInputFactory_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.game.input.analog.AnalogLocationInputFactory_Package;
 

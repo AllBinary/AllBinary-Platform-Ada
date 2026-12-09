@@ -44,8 +44,11 @@ package body org.allbinary.game.input.GameKey_Package is
    end toString;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.game.input.GameKey_Package");
    NULL_GAME_KEY := GameKey_Package.Create (-(1), StringUtil_Package.getInstance.NULL_STRING);
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.game.input.GameKey_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.game.input.GameKey_Package;
 
