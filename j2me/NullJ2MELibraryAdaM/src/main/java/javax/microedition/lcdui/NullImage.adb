@@ -15,8 +15,6 @@
 
 with javax.microedition.lcdui.Image_Package; use javax.microedition.lcdui.Image_Package;
 with javax.microedition.lcdui.Image_Package_References;
-with javax.microedition.lcdui.Font_Package;
-with javax.microedition.lcdui.Graphics_Package;
 with javax.microedition.lcdui.Image_Package;
 
 package body javax.microedition.lcdui.NullImage_Package is
@@ -50,9 +48,12 @@ package body javax.microedition.lcdui.NullImage_Package is
 
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("javax.microedition.lcdui.NullImage_Package");
    NULL_IMAGE_ARRAY := new Image_Access_Array'(0 .. (0) - 1 => null);
    NULL_IMAGE := Image_Package.Create;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("javax.microedition.lcdui.NullImage_Package", Java_Static_Initializer_Error);
 
 end javax.microedition.lcdui.NullImage_Package;
 

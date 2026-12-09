@@ -14,10 +14,6 @@
 
 
 with javax.microedition.rms.RecordStore_Package; use javax.microedition.rms.RecordStore_Package;
-with javax.microedition.rms.RecordComparator_Package;
-with javax.microedition.rms.RecordEnumeration_Package;
-with javax.microedition.rms.RecordFilter_Package;
-with javax.microedition.rms.RecordListener_Package;
 
 package body org.allbinary.game.configuration.persistance.NullRecordStore_Package is
 
@@ -41,8 +37,11 @@ package body org.allbinary.game.configuration.persistance.NullRecordStore_Packag
 
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.game.configuration.persistance.NullRecordStore_Package");
    NULL_RECORD_STORE := NullRecordStore_Package.Create;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.game.configuration.persistance.NullRecordStore_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.game.configuration.persistance.NullRecordStore_Package;
 

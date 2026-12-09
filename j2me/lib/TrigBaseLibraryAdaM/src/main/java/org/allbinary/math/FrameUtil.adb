@@ -19,16 +19,8 @@ with jsinterop.annotations.JsConstructor_Package; use jsinterop.annotations.JsCo
 with org.allbinary.math.AngleFactory_Package; use org.allbinary.math.AngleFactory_Package;
 with org.allbinary.math.Angle_Package;
 with org.allbinary.math.AngleFactory_Package;
-with org.allbinary.string_Id.CommonSeps_Package;
-with org.allbinary.logic.java.exception_Id.ExceptionUtil_Package;
-with org.allbinary.logic.communication.log.Log_Package;
-with org.allbinary.logic.communication.log.LogFormatUtil_Package;
 with org.allbinary.logic.communication.log.LogUtil_Package;
 with org.allbinary.math.NamedAngle_Package;
-with org.allbinary.logic.NullUtil_Package;
-with org.allbinary.logic.string_Id.StringMaker_Package;
-with org.allbinary.logic.string_Id.StringUtil_Package;
-with org.allbinary.time.TimeStampUtil_Package;
 
 package body org.allbinary.math.FrameUtil_Package is
 
@@ -113,8 +105,11 @@ package body org.allbinary.math.FrameUtil_Package is
    end adjustAngleToFrameAngle;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.math.FrameUtil_Package");
    instance := FrameUtil_Package.Create;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.math.FrameUtil_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.math.FrameUtil_Package;
 

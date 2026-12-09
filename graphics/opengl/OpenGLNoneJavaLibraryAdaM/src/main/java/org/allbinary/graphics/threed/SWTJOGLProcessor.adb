@@ -23,26 +23,26 @@ with org.allbinary.graphics.threed.RatioProcessor_Package;
 
 package body org.allbinary.graphics.threed.SWTJOGLProcessor_Package is
 
-   subtype Font_Access is javax.microedition.lcdui.Font_Package_References.Font_Access;
-   function "=" (Left, Right : Font_Access) return Boolean renames javax.microedition.lcdui.Font_Package_References."=";
-   subtype Font_Access_Array is javax.microedition.lcdui.Font_Package_References.Font_Access_Array;
-   function "=" (Left, Right : Font_Access_Array) return Boolean renames javax.microedition.lcdui.Font_Package_References."=";
-   subtype Font_Access_Array_Access is javax.microedition.lcdui.Font_Package_References.Font_Access_Array_Access;
-   function "=" (Left, Right : Font_Access_Array_Access) return Boolean renames javax.microedition.lcdui.Font_Package_References."=";
-   subtype Font_Access_Array_Access_Array is javax.microedition.lcdui.Font_Package_References.Font_Access_Array_Access_Array;
-   function "=" (Left, Right : Font_Access_Array_Access_Array) return Boolean renames javax.microedition.lcdui.Font_Package_References."=";
-   subtype Font_Access_Array_Access_Array_Access is javax.microedition.lcdui.Font_Package_References.Font_Access_Array_Access_Array_Access;
-   function "=" (Left, Right : Font_Access_Array_Access_Array_Access) return Boolean renames javax.microedition.lcdui.Font_Package_References."=";
-   subtype MIDlet_Access is javax.microedition.midlet.MIDlet_Package_References.MIDlet_Access;
-   function "=" (Left, Right : MIDlet_Access) return Boolean renames javax.microedition.midlet.MIDlet_Package_References."=";
-   subtype MIDlet_Access_Array is javax.microedition.midlet.MIDlet_Package_References.MIDlet_Access_Array;
-   function "=" (Left, Right : MIDlet_Access_Array) return Boolean renames javax.microedition.midlet.MIDlet_Package_References."=";
-   subtype MIDlet_Access_Array_Access is javax.microedition.midlet.MIDlet_Package_References.MIDlet_Access_Array_Access;
-   function "=" (Left, Right : MIDlet_Access_Array_Access) return Boolean renames javax.microedition.midlet.MIDlet_Package_References."=";
-   subtype MIDlet_Access_Array_Access_Array is javax.microedition.midlet.MIDlet_Package_References.MIDlet_Access_Array_Access_Array;
-   function "=" (Left, Right : MIDlet_Access_Array_Access_Array) return Boolean renames javax.microedition.midlet.MIDlet_Package_References."=";
-   subtype MIDlet_Access_Array_Access_Array_Access is javax.microedition.midlet.MIDlet_Package_References.MIDlet_Access_Array_Access_Array_Access;
-   function "=" (Left, Right : MIDlet_Access_Array_Access_Array_Access) return Boolean renames javax.microedition.midlet.MIDlet_Package_References."=";
+   subtype Font_Access is Standard.javax.microedition.lcdui.Font_Package_References.Font_Access;
+   function "=" (Left, Right : Font_Access) return Boolean renames Standard.javax.microedition.lcdui.Font_Package_References."=";
+   subtype Font_Access_Array is Standard.javax.microedition.lcdui.Font_Package_References.Font_Access_Array;
+   function "=" (Left, Right : Font_Access_Array) return Boolean renames Standard.javax.microedition.lcdui.Font_Package_References."=";
+   subtype Font_Access_Array_Access is Standard.javax.microedition.lcdui.Font_Package_References.Font_Access_Array_Access;
+   function "=" (Left, Right : Font_Access_Array_Access) return Boolean renames Standard.javax.microedition.lcdui.Font_Package_References."=";
+   subtype Font_Access_Array_Access_Array is Standard.javax.microedition.lcdui.Font_Package_References.Font_Access_Array_Access_Array;
+   function "=" (Left, Right : Font_Access_Array_Access_Array) return Boolean renames Standard.javax.microedition.lcdui.Font_Package_References."=";
+   subtype Font_Access_Array_Access_Array_Access is Standard.javax.microedition.lcdui.Font_Package_References.Font_Access_Array_Access_Array_Access;
+   function "=" (Left, Right : Font_Access_Array_Access_Array_Access) return Boolean renames Standard.javax.microedition.lcdui.Font_Package_References."=";
+   subtype MIDlet_Access is Standard.javax.microedition.midlet.MIDlet_Package_References.MIDlet_Access;
+   function "=" (Left, Right : MIDlet_Access) return Boolean renames Standard.javax.microedition.midlet.MIDlet_Package_References."=";
+   subtype MIDlet_Access_Array is Standard.javax.microedition.midlet.MIDlet_Package_References.MIDlet_Access_Array;
+   function "=" (Left, Right : MIDlet_Access_Array) return Boolean renames Standard.javax.microedition.midlet.MIDlet_Package_References."=";
+   subtype MIDlet_Access_Array_Access is Standard.javax.microedition.midlet.MIDlet_Package_References.MIDlet_Access_Array_Access;
+   function "=" (Left, Right : MIDlet_Access_Array_Access) return Boolean renames Standard.javax.microedition.midlet.MIDlet_Package_References."=";
+   subtype MIDlet_Access_Array_Access_Array is Standard.javax.microedition.midlet.MIDlet_Package_References.MIDlet_Access_Array_Access_Array;
+   function "=" (Left, Right : MIDlet_Access_Array_Access_Array) return Boolean renames Standard.javax.microedition.midlet.MIDlet_Package_References."=";
+   subtype MIDlet_Access_Array_Access_Array_Access is Standard.javax.microedition.midlet.MIDlet_Package_References.MIDlet_Access_Array_Access_Array_Access;
+   function "=" (Left, Right : MIDlet_Access_Array_Access_Array_Access) return Boolean renames Standard.javax.microedition.midlet.MIDlet_Package_References."=";
    subtype RatioProcessor_Access is org.allbinary.graphics.threed.RatioProcessor_Package_References.RatioProcessor_Access;
    function "=" (Left, Right : RatioProcessor_Access) return Boolean renames org.allbinary.graphics.threed.RatioProcessor_Package_References."=";
    subtype RatioProcessor_Access_Array is org.allbinary.graphics.threed.RatioProcessor_Package_References.RatioProcessor_Access_Array;
@@ -229,8 +229,11 @@ package body org.allbinary.graphics.threed.SWTJOGLProcessor_Package is
    end onSurfaceChangedForEvent;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.graphics.threed.SWTJOGLProcessor_Package");
    instance := SWTJOGLProcessor_Package.Create;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.graphics.threed.SWTJOGLProcessor_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.graphics.threed.SWTJOGLProcessor_Package;
 

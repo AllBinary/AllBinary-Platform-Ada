@@ -42,12 +42,9 @@ with Ada.Tags;
 with Ada.Text_IO;
 with AllBinary_Java; use AllBinary_Java;
 --  with org.allbinary.TsUtil_Package; use org.allbinary.TsUtil_Package;
-limited with org.allbinary.logic.system.os.GenericOperatingSystem_Package;
-with org.allbinary.logic.system.os.GenericOperatingSystem_Package_References;
-limited with org.allbinary.util.BasicArrayList_Package;
-with org.allbinary.util.BasicArrayList_Package_References;
-limited with org.allbinary.util.ABHashtable_Package;
-with org.allbinary.util.ABHashtable_Package_References;
+with org.allbinary.logic.system.os.GenericOperatingSystem_Package; use org.allbinary.logic.system.os.GenericOperatingSystem_Package;
+with org.allbinary.util.BasicArrayList_Package; use org.allbinary.util.BasicArrayList_Package;
+with org.allbinary.util.ABHashtable_Package; use org.allbinary.util.ABHashtable_Package;
 with org.allbinary.logic.system.security.licensing.AbeClientInformationInterface_Package; use org.allbinary.logic.system.security.licensing.AbeClientInformationInterface_Package;
 
 package org.allbinary.logic.system.security.licensing.ClientInformation_Package is
@@ -56,36 +53,6 @@ package org.allbinary.logic.system.security.licensing.ClientInformation_Package 
    package BasicArrayList_Package renames Standard.org.allbinary.util.BasicArrayList_Package;
    package ABHashtable_Package renames Standard.org.allbinary.util.ABHashtable_Package;
    package Reference_Types is
-   subtype GenericOperatingSystem_Access is org.allbinary.logic.system.os.GenericOperatingSystem_Package_References.GenericOperatingSystem_Access;
-   use type GenericOperatingSystem_Access;
-   subtype GenericOperatingSystem_Access_Array is org.allbinary.logic.system.os.GenericOperatingSystem_Package_References.GenericOperatingSystem_Access_Array;
-   use type GenericOperatingSystem_Access_Array;
-   subtype GenericOperatingSystem_Access_Array_Access is org.allbinary.logic.system.os.GenericOperatingSystem_Package_References.GenericOperatingSystem_Access_Array_Access;
-   use type GenericOperatingSystem_Access_Array_Access;
-   subtype GenericOperatingSystem_Access_Array_Access_Array is org.allbinary.logic.system.os.GenericOperatingSystem_Package_References.GenericOperatingSystem_Access_Array_Access_Array;
-   use type GenericOperatingSystem_Access_Array_Access_Array;
-   subtype GenericOperatingSystem_Access_Array_Access_Array_Access is org.allbinary.logic.system.os.GenericOperatingSystem_Package_References.GenericOperatingSystem_Access_Array_Access_Array_Access;
-   use type GenericOperatingSystem_Access_Array_Access_Array_Access;
-   subtype BasicArrayList_Access is org.allbinary.util.BasicArrayList_Package_References.BasicArrayList_Access;
-   use type BasicArrayList_Access;
-   subtype BasicArrayList_Access_Array is org.allbinary.util.BasicArrayList_Package_References.BasicArrayList_Access_Array;
-   use type BasicArrayList_Access_Array;
-   subtype BasicArrayList_Access_Array_Access is org.allbinary.util.BasicArrayList_Package_References.BasicArrayList_Access_Array_Access;
-   use type BasicArrayList_Access_Array_Access;
-   subtype BasicArrayList_Access_Array_Access_Array is org.allbinary.util.BasicArrayList_Package_References.BasicArrayList_Access_Array_Access_Array;
-   use type BasicArrayList_Access_Array_Access_Array;
-   subtype BasicArrayList_Access_Array_Access_Array_Access is org.allbinary.util.BasicArrayList_Package_References.BasicArrayList_Access_Array_Access_Array_Access;
-   use type BasicArrayList_Access_Array_Access_Array_Access;
-   subtype ABHashtable_Access is org.allbinary.util.ABHashtable_Package_References.ABHashtable_Access;
-   use type ABHashtable_Access;
-   subtype ABHashtable_Access_Array is org.allbinary.util.ABHashtable_Package_References.ABHashtable_Access_Array;
-   use type ABHashtable_Access_Array;
-   subtype ABHashtable_Access_Array_Access is org.allbinary.util.ABHashtable_Package_References.ABHashtable_Access_Array_Access;
-   use type ABHashtable_Access_Array_Access;
-   subtype ABHashtable_Access_Array_Access_Array is org.allbinary.util.ABHashtable_Package_References.ABHashtable_Access_Array_Access_Array;
-   use type ABHashtable_Access_Array_Access_Array;
-   subtype ABHashtable_Access_Array_Access_Array_Access is org.allbinary.util.ABHashtable_Package_References.ABHashtable_Access_Array_Access_Array_Access;
-   use type ABHashtable_Access_Array_Access_Array_Access;
    end Reference_Types;
    use Reference_Types;
 

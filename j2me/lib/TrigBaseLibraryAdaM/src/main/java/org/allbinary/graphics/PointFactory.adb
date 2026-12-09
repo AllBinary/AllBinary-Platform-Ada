@@ -92,8 +92,11 @@ package body org.allbinary.graphics.PointFactory_Package is
    end createXYZ;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.graphics.PointFactory_Package");
    instance := PointFactory_Package.Create;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.graphics.PointFactory_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.graphics.PointFactory_Package;
 

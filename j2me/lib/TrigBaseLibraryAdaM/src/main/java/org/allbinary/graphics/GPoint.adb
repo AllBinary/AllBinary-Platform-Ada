@@ -126,8 +126,11 @@ package body org.allbinary.graphics.GPoint_Package is
    end toStringStatic;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.graphics.GPoint_Package");
    POINT_LABEL := To_Unbounded_String ("Point: ");
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.graphics.GPoint_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.graphics.GPoint_Package;
 

@@ -24,16 +24,9 @@ with org.allbinary.math.FrameUtil_Package; use org.allbinary.math.FrameUtil_Pack
 with org.allbinary.math.FrameUtil_Package_References;
 with org.allbinary.math.Angle_Package;
 with org.allbinary.math.AngleFactory_Package;
-with org.allbinary.string_Id.CommonSeps_Package;
-with org.allbinary.logic.java.exception_Id.ExceptionUtil_Package;
 with org.allbinary.math.FrameUtil_Package;
-with org.allbinary.logic.communication.log.Log_Package;
-with org.allbinary.logic.communication.log.LogFormatUtil_Package;
 with org.allbinary.logic.communication.log.LogUtil_Package;
 with org.allbinary.math.NamedAngle_Package;
-with org.allbinary.logic.NullUtil_Package;
-with org.allbinary.logic.string_Id.StringUtil_Package;
-with org.allbinary.time.TimeStampUtil_Package;
 
 package body org.allbinary.math.AngleIncrementInfo_Package is
 
@@ -135,8 +128,11 @@ package body org.allbinary.math.AngleIncrementInfo_Package is
    end getClosestGeneralDirection;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.math.AngleIncrementInfo_Package");
    INCREMENT := To_Unbounded_String ("Inc: ");
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.math.AngleIncrementInfo_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.math.AngleIncrementInfo_Package;
 

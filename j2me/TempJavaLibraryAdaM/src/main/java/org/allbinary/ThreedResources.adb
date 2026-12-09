@@ -45,8 +45,11 @@ package body org.allbinary.ThreedResources_Package is
    end add;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.ThreedResources_Package");
    threedResources_Var := ThreedResources_Package.Create;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.ThreedResources_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.ThreedResources_Package;
 

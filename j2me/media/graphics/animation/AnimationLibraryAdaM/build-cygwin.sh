@@ -232,12 +232,36 @@ if [ "${ADA_STATIC_INITIALIZER_CHECK:-true}" = "true" ] && [ "${#failures[@]}" -
             echo "   GNAT.OS_Lib.OS_Exit (0);"
             echo "end Ada_Static_Initializer_Check;"
         } > "$static_dir/ada_static_initializer_check.adb"
-        # A parallel gnatmake (-j) can schedule a package spec on its own while its body is compiled by another job and
-        # then reports "cannot generate code for file X.ads (package spec)" although the body exists (TempMIDP
-        # OpenGLESGraphics). When the parallel run fails, gnatmake runs again without -j (the objects it made are kept, so
-        # only the rest is compiled) and only that result counts.
-        if ! (cd "$static_dir" && { gnatmake -q -j"$compile_jobs" "$ada_standard" -gnatE -gnatws -I"$split_dir" -I"$dependency_split_dir" ada_static_initializer_check.adb > "$static_dir/gnatmake-parallel.log" 2>&1 \
-                || gnatmake -q "$ada_standard" -gnatE -gnatws -I"$split_dir" -I"$dependency_split_dir" ada_static_initializer_check.adb > "$static_dir/gnatmake.log" 2>&1; }); then
+        # gnatmake compiles the spec of a unit it first meets through a "limited with" on its own and then reports
+        # "cannot generate code for file X.ads (package spec)" although X.adb exists (seen with and without -j: TempMIDP
+        # OpenGLESGraphics, root NoHardware ABHashtable). When the parallel run fails, gnatmake runs again without -j (the
+        # objects it made are kept, so only the rest is compiled); each time it stops on such a spec whose body exists in
+        # the split folders, that body is compiled into the check folder (its up to date ALI then covers the spec) and
+        # gnatmake runs again. Only the last result counts; a spec without any body stays a closure gap (SKIPPED below).
+        static_gnatmake() {
+            (cd "$static_dir" && gnatmake -q -j"$compile_jobs" "$ada_standard" -gnatE -gnatws -I"$split_dir" -I"$dependency_split_dir" ada_static_initializer_check.adb > "$static_dir/gnatmake-parallel.log" 2>&1) && return 0
+            local static_tries=0 static_spec static_body
+            while [ "$static_tries" -lt 300 ]; do
+                (cd "$static_dir" && gnatmake -q "$ada_standard" -gnatE -gnatws -I"$split_dir" -I"$dependency_split_dir" ada_static_initializer_check.adb > "$static_dir/gnatmake.log" 2>&1) && return 0
+                static_spec="$(grep -m 1 -oE 'cannot generate code for file [^ ]+\.ads' "$static_dir/gnatmake.log")"
+                static_spec="${static_spec##* }"
+                [ -n "$static_spec" ] || return 1
+                [ -f "$static_dir/${static_spec%.ads}.ali" ] && return 1
+                static_body="${static_spec%.ads}.adb"
+                if [ -f "$split_dir/$static_body" ]; then
+                    static_body="$split_dir/$static_body"
+                elif [ -f "$dependency_split_dir/$static_body" ]; then
+                    static_body="$dependency_split_dir/$static_body"
+                else
+                    return 1
+                fi
+                (cd "$static_dir" && gcc -c "$ada_standard" -gnatE -gnatws -I"$split_dir" -I"$dependency_split_dir" -I- "$static_body" >> "$static_dir/gnatmake.log" 2>&1) || return 1
+                echo "$static_body" >> "$static_dir/limited-with-bodies.txt"
+                static_tries=$((static_tries + 1))
+            done
+            return 1
+        }
+        if ! static_gnatmake; then
             tail -n 40 "$static_dir/gnatmake.log" >&2
             # A body of a dependency can with a unit of one of its own optional dependencies, which are not transitive, so
             # this module does not have it (the units of this module already compiled). Then the program can not be linked:

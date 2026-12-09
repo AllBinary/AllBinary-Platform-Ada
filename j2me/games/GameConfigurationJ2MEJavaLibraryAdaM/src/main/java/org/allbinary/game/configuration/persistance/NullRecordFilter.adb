@@ -48,8 +48,11 @@ package body org.allbinary.game.configuration.persistance.NullRecordFilter_Packa
    end matches;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.game.configuration.persistance.NullRecordFilter_Package");
    NULL_RECORD_FILTER := NullRecordFilter_Package.Create;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.game.configuration.persistance.NullRecordFilter_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.game.configuration.persistance.NullRecordFilter_Package;
 

@@ -28,8 +28,11 @@ package body org.allbinary.graph.E_Package is
    end newInstance;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.graph.E_Package");
    e_Var := E_Package.Create;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.graph.E_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.graph.E_Package;
 
