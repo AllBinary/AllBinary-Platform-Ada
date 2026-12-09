@@ -25,19 +25,8 @@ with org.allbinary.logic.system.hardware.NoHardware_Package; use org.allbinary.l
 with org.allbinary.logic.system.hardware.HardwareInterface_Package; use org.allbinary.logic.system.hardware.HardwareInterface_Package;
 with org.allbinary.logic.system.hardware.HardwareInterface_Package_References;
 with org.allbinary.logic.system.hardware.HardwareFactory_Package; use org.allbinary.logic.system.hardware.HardwareFactory_Package;
-with org.allbinary.util.ABHashtable_Package;
-with org.allbinary.logic.java.character_Id.CharacterSet_Package;
-with org.allbinary.string_Id.CommonSeps_Package;
-with org.allbinary.logic.java.exception_Id.ExceptionUtil_Package;
-with org.allbinary.logic.system.hardware.components.interfaces.HardwareComponentInterface_Package;
-with org.allbinary.logic.system.hardware.HardwareFactory_Package;
 with org.allbinary.logic.system.hardware.HardwareInterface_Package;
-with org.allbinary.logic.communication.log.Log_Package;
-with org.allbinary.logic.communication.log.LogFormatUtil_Package;
 with org.allbinary.logic.system.hardware.NoHardware_Package;
-with org.allbinary.logic.NullUtil_Package;
-with org.allbinary.logic.system.os.OperatingSystemInterface_Package;
-with org.allbinary.time.TimeStampUtil_Package;
 
 package body org.allbinary.logic.system.hardware.SystemHardwareFactory_Package is
 
@@ -152,8 +141,11 @@ package body org.allbinary.logic.system.hardware.SystemHardwareFactory_Package i
    end getInstance;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.logic.system.hardware.SystemHardwareFactory_Package");
    instance := SystemHardwareFactory_Package.Create;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.logic.system.hardware.SystemHardwareFactory_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.logic.system.hardware.SystemHardwareFactory_Package;
 

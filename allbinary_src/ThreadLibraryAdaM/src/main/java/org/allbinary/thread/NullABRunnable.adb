@@ -47,8 +47,11 @@ package body org.allbinary.thread.NullABRunnable_Package is
    end isRunning;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.thread.NullABRunnable_Package");
    instance := NullABRunnable_Package.Create;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.thread.NullABRunnable_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.thread.NullABRunnable_Package;
 

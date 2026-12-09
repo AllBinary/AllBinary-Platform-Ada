@@ -60,25 +60,25 @@ package body org.allbinary.logic.string_Id.StringMaker_Package is
 
    function appendbyte (This : in out StringMaker; b : Short_Short_Integer) return StringMaker_Access is
    begin
-        StringMaker'Class (This).append (To_Unbounded_String (Java_Image (b)));
+        StringMaker'Class (This).append (To_Unbounded_String (Java_Image (Integer (b))));
         return StringMaker_Access'(This'Unchecked_Access);
    end appendbyte;
 
    function appendshort (This : in out StringMaker; b : Short_Integer) return StringMaker_Access is
    begin
-        StringMaker'Class (This).append (To_Unbounded_String (Java_Image (b)));
+        StringMaker'Class (This).append (To_Unbounded_String (Java_Image (Integer (b))));
         return StringMaker_Access'(This'Unchecked_Access);
    end appendshort;
 
    function appendint (This : in out StringMaker; i : Integer) return StringMaker_Access is
    begin
-        StringMaker'Class (This).append (To_Unbounded_String (Java_Image (i)));
+        StringMaker'Class (This).append (To_Unbounded_String (Java_Image (Integer (i))));
         return StringMaker_Access'(This'Unchecked_Access);
    end appendint;
 
    function appendlong (This : in out StringMaker; l : Long_Long_Integer) return StringMaker_Access is
    begin
-        StringMaker'Class (This).append (To_Unbounded_String (Java_Image (l)));
+        StringMaker'Class (This).append (To_Unbounded_String (Java_Image (Long_Long_Integer (l))));
         return StringMaker_Access'(This'Unchecked_Access);
    end appendlong;
 

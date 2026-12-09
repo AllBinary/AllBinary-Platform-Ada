@@ -72,7 +72,7 @@ package body org.allbinary.logic.string_Id.StringUtil_Package is
         count := 0;
         size := Ada.Strings.Unbounded.Length (string_Id);
         for index in 0 .. (size) - 1 loop
-            if (Element (string_Id, (index) + 1)) = (aChar) then
+            if (Integer (Character'Pos (Element (string_Id, (index) + 1)))) = (Integer (Character'Pos (aChar))) then
                 count := count + 1;
             end if;
         end loop;
@@ -123,8 +123,11 @@ package body org.allbinary.logic.string_Id.StringUtil_Package is
    end toString;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.logic.string_Id.StringUtil_Package");
    instance := StringUtil_Package.Create;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.logic.string_Id.StringUtil_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.logic.string_Id.StringUtil_Package;
 

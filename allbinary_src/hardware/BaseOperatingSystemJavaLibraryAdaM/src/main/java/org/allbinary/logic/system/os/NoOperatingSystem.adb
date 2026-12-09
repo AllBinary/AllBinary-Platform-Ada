@@ -13,7 +13,6 @@
 --  Generated Code Do Not Modify
 
 
-with org.allbinary.logic.java.character_Id.CharacterSet_Package;
 with org.allbinary.logic.system.os.OperatingSystemInterface_Package;
 
 package body org.allbinary.logic.system.os.NoOperatingSystem_Package is
@@ -39,8 +38,11 @@ package body org.allbinary.logic.system.os.NoOperatingSystem_Package is
    end Create;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.logic.system.os.NoOperatingSystem_Package");
    NO_OPERATING_SYSTEM := GenericOperatingSystem_Package.Create;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.logic.system.os.NoOperatingSystem_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.logic.system.os.NoOperatingSystem_Package;
 

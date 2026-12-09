@@ -138,12 +138,12 @@ package body org.allbinary.util.BasicArrayList_Package is
    function removeAll2 (This : in out BasicArrayList; list_Param : access BasicArrayList_Package.BasicArrayList'Class) return Boolean is
       list : constant BasicArrayList_Access := BasicArrayList_Access (list_Param);
       result : Boolean;
-      size : Integer;
+      size_Local : Integer;
       index : Integer;
    begin
         result := True;
-        size := list.size;
-        for index in 0 .. (size) - 1 loop
+        size_Local := list.size;
+        for index in 0 .. (size_Local) - 1 loop
             if BasicArrayList'Class (This).remove (list.get (index)) then
                 null;
             else
@@ -322,15 +322,15 @@ package body org.allbinary.util.BasicArrayList_Package is
    end toArrayType;
 
    function clone (This : in out BasicArrayList) return Java_Object_Access is
-      size : Integer;
+      size_Local : Integer;
       list : BasicArrayList_Access;
       anyType : Java_Object_Access;
       index : Integer;
    begin
-        size := BasicArrayList'Class (This).size;
-        list := BasicArrayList_Access (BasicArrayListS_Package.Create (size));
+        size_Local := BasicArrayList'Class (This).size;
+        list := BasicArrayList_Access (BasicArrayListS_Package.Create (size_Local));
         anyType := null;
-        for index in 0 .. (size) - 1 loop
+        for index in 0 .. (size_Local) - 1 loop
             anyType := This.objectArray (index);
             list.add (anyType);
         end loop;
@@ -503,8 +503,11 @@ package body org.allbinary.util.BasicArrayList_Package is
    end contains;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.util.BasicArrayList_Package");
    SIZE_Field := To_Unbounded_String (", Size: ");
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.util.BasicArrayList_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.util.BasicArrayList_Package;
 

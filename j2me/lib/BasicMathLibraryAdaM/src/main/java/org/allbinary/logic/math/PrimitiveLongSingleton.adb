@@ -68,8 +68,11 @@ package body org.allbinary.logic.math.PrimitiveLongSingleton_Package is
    end getNumberFromChar;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.logic.math.PrimitiveLongSingleton_Package");
    instance := PrimitiveLongSingleton_Package.Create;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.logic.math.PrimitiveLongSingleton_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.logic.math.PrimitiveLongSingleton_Package;
 

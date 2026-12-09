@@ -161,7 +161,7 @@ package body org.allbinary.time.TimeDelayHelper_Package is
         elapsed := TimeDelayHelper'Class (This).getElapsed (currentTime);
         if (elapsed) > (0) then
             commonLabels := CommonLabels_Package.getInstance;
-            elapsedAsString := To_Unbounded_String (Java_Image (elapsed));
+            elapsedAsString := To_Unbounded_String (Java_Image (Long_Long_Integer (elapsed)));
             return StringMaker_Package.Create.append (commonLabels.START).appendlong (This.startTime).append (commonLabels.CURRENT).appendlong (currentTime).append (commonLabels.ELAPSED).append (elapsedAsString).toString;
         else
             return StringUtil_Package.getInstance.EMPTY_STRING;
@@ -178,7 +178,7 @@ package body org.allbinary.time.TimeDelayHelper_Package is
         elapsed := TimeDelayHelper'Class (This).getElapsed (currentTime);
         if (elapsed) > (0) then
             commonLabels := CommonLabels_Package.getInstance;
-            elapsedAsString := To_Unbounded_String (Java_Image (elapsed));
+            elapsedAsString := To_Unbounded_String (Java_Image (Long_Long_Integer (elapsed)));
             return StringMaker_Package.Create.append (commonLabels.START).appendlong (This.startTime).append (commonLabels.CURRENT).appendlong (currentTime).append (commonLabels.ELAPSED).append (elapsedAsString).toString;
         else
             return StringUtil_Package.getInstance.EMPTY_STRING;

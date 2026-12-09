@@ -78,8 +78,11 @@ package body org.allbinary.logic.util.visitor.Visitor_Package is
    end visit;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.logic.util.visitor.Visitor_Package");
    instance := Visitor_Package.Create;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.logic.util.visitor.Visitor_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.logic.util.visitor.Visitor_Package;
 

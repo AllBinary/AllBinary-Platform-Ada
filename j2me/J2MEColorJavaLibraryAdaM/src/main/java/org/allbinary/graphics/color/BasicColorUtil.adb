@@ -115,8 +115,11 @@ package body org.allbinary.graphics.color.BasicColorUtil_Package is
    end invert;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.graphics.color.BasicColorUtil_Package");
    instance := BasicColorUtil_Package.Create;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.graphics.color.BasicColorUtil_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.graphics.color.BasicColorUtil_Package;
 

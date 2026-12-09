@@ -13,6 +13,7 @@
 --  Generated Code Do Not Modify
 
 
+with java.util.HashSet_Package; use java.util.HashSet_Package;
 
 package body org.allbinary.util.ABHashSet_Package is
 
@@ -23,6 +24,7 @@ package body org.allbinary.util.ABHashSet_Package is
 
    procedure Initialize (This : in out ABHashSet'Class) is
    begin
+      HashSet_Package.Initialize (This);
       Initialize_Fields (This);
    end Initialize;
 

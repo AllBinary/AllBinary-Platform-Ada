@@ -63,8 +63,11 @@ package body org.allbinary.logic.system.os.OperatingSystems_Package is
    end getInstance;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.logic.system.os.OperatingSystems_Package");
    instance := OperatingSystems_Package.Create;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.logic.system.os.OperatingSystems_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.logic.system.os.OperatingSystems_Package;
 

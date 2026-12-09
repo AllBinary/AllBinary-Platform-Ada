@@ -54,8 +54,11 @@ package body org.allbinary.logic.util.event.NullEventListener_Package is
    end onEvent;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.logic.util.event.NullEventListener_Package");
    NULL_EVENT_LISTENER := NullEventListener_Package.Create;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.logic.util.event.NullEventListener_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.logic.util.event.NullEventListener_Package;
 

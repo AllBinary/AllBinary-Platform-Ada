@@ -54,8 +54,11 @@ package body org.allbinary.math.PositionStrings_Package is
    end getInstance;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.math.PositionStrings_Package");
    instance := PositionStrings_Package.Create;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.math.PositionStrings_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.math.PositionStrings_Package;
 

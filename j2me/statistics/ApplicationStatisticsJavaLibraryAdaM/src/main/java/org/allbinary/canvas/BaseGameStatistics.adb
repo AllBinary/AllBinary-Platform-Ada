@@ -187,11 +187,11 @@ package body org.allbinary.canvas.BaseGameStatistics_Package is
         totalTime := This.timeDelayHelper.getElapsed (This.gameTickTimeDelayHelper.startTime);
         totalTime := ((totalTime) / (10000));
         if (totalTime) > (0) then
-            This.STRING_ARRAY (1) := To_Unbounded_String (Java_Image (totalTime));
-            This.STRING_ARRAY (3) := To_Unbounded_String (Java_Image (This.totalFrames));
-            This.STRING_ARRAY (5) := To_Unbounded_String (Java_Image ((This.totalFrames) / (totalTime)));
-            This.STRING_ARRAY (7) := To_Unbounded_String (Java_Image (This.totalRefreshes));
-            This.STRING_ARRAY (9) := To_Unbounded_String (Java_Image ((This.totalRefreshes) / (totalTime)));
+            This.STRING_ARRAY (1) := To_Unbounded_String (Java_Image (Long_Long_Integer (totalTime)));
+            This.STRING_ARRAY (3) := To_Unbounded_String (Java_Image (Long_Long_Integer (This.totalFrames)));
+            This.STRING_ARRAY (5) := To_Unbounded_String (Java_Image (Long_Long_Integer ((This.totalFrames) / (totalTime))));
+            This.STRING_ARRAY (7) := To_Unbounded_String (Java_Image (Long_Long_Integer (This.totalRefreshes)));
+            This.STRING_ARRAY (9) := To_Unbounded_String (Java_Image (Long_Long_Integer ((This.totalRefreshes) / (totalTime))));
         else
             string_Id := This.EMPTY_STRING;
             This.STRING_ARRAY (1) := string_Id;

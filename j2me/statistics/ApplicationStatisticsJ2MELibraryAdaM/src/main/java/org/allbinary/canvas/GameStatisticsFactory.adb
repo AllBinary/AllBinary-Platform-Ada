@@ -15,9 +15,6 @@
 
 with org.allbinary.logic.string_Id.StringMaker_Package; use org.allbinary.logic.string_Id.StringMaker_Package;
 with org.allbinary.logic.string_Id.StringMaker_Package_References;
-with org.allbinary.time.GameTickTimeDelayHelper_Package;
-with org.allbinary.logic.math.PrimitiveLongSingleton_Package;
-with org.allbinary.time.TimeDelayHelper_Package;
 
 package body org.allbinary.canvas.GameStatisticsFactory_Package is
 
@@ -71,8 +68,11 @@ package body org.allbinary.canvas.GameStatisticsFactory_Package is
    end toString;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.canvas.GameStatisticsFactory_Package");
    instance := GameStatisticsFactory_Package.Create;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.canvas.GameStatisticsFactory_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.canvas.GameStatisticsFactory_Package;
 

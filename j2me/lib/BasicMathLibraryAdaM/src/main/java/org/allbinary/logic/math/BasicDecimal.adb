@@ -160,7 +160,7 @@ package body org.allbinary.logic.math.BasicDecimal_Package is
 
    function toString (This : in out BasicDecimal) return Unbounded_String is
    begin
-        return To_Unbounded_String (Java_Image (This.units));
+        return To_Unbounded_String (Java_Image (Long_Long_Integer (This.units)));
    end toString;
 
    function getScaledFactor (This : in out BasicDecimal) return Integer is
@@ -181,8 +181,11 @@ package body org.allbinary.logic.math.BasicDecimal_Package is
    end createBigDecimal;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.logic.math.BasicDecimal_Package");
    ZERO_BIGDECIMAL := BasicDecimal_Package.Create (0);
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.logic.math.BasicDecimal_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.logic.math.BasicDecimal_Package;
 

@@ -202,8 +202,11 @@ package body org.allbinary.TsUtil_Package is
    end printAvailableMethods;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.TsUtil_Package");
    instance := TsUtil_Package.Create;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.TsUtil_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.TsUtil_Package;
 

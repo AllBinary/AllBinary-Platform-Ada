@@ -19,8 +19,8 @@ package body org.allbinary.logic.java.bool.BooleanFactory_Package is
    procedure Initialize_Fields (This : in out BooleanFactory'Class) is
    begin
       null;
-      This.TRUE := True;
-      This.FALSE := False;
+      This.TRUE := Standard.True;
+      This.FALSE := Standard.False;
       This.TRUE_STRING := To_Unbounded_String (Java_Image (This.TRUE));
       This.FALSE_STRING := To_Unbounded_String (Java_Image (This.FALSE));
       This.YES := To_Unbounded_String ("yes");
@@ -62,8 +62,11 @@ package body org.allbinary.logic.java.bool.BooleanFactory_Package is
    end toStringb;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.logic.java.bool.BooleanFactory_Package");
    instance := BooleanFactory_Package.Create;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.logic.java.bool.BooleanFactory_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.logic.java.bool.BooleanFactory_Package;
 

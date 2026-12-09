@@ -126,8 +126,11 @@ package body org.allbinary.util.CircularIndexUtil_Package is
    end createInstanceAt;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.util.CircularIndexUtil_Package");
    NULL_CIRCULAR_INDEX_UTIL := CircularIndexUtil_Package.Create (0, 0);
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.util.CircularIndexUtil_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.util.CircularIndexUtil_Package;
 

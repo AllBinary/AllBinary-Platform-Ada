@@ -41,10 +41,11 @@ with Ada.Numerics.Long_Elementary_Functions;
 with Ada.Tags;
 with Ada.Text_IO;
 with AllBinary_Java; use AllBinary_Java;
---  with java.util.HashSet_Package; use java.util.HashSet_Package;
+with java.util.HashSet_Package; use java.util.HashSet_Package;
 
 package org.allbinary.util.ABHashSet_Package is
 
+   package HashSet_Package renames Standard.java.util.HashSet_Package;
    package Reference_Types is
    end Reference_Types;
    use Reference_Types;
@@ -65,7 +66,7 @@ package org.allbinary.util.ABHashSet_Package is
    function Java_Box (Value : ABHashSet_Access_Array_Access_Array_Access) return Java_Object_Access renames org.allbinary.util.ABHashSet_Package_References.Java_Box;
    function Java_Unbox_ABHashSet_Access_Array_Access_Array (Value : access Java_Object'Class) return ABHashSet_Access_Array_Access_Array_Access renames org.allbinary.util.ABHashSet_Package_References.Java_Unbox_ABHashSet_Access_Array_Access_Array;
 
-   type ABHashSet is new Java_Object with null record;
+   type ABHashSet is new HashSet with null record;
 
    procedure Initialize (This : in out ABHashSet'Class);
    function Create return ABHashSet_Access;

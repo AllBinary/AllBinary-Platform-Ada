@@ -43,8 +43,11 @@ package body org.allbinary.logic.java.FileExtensionData_Package is
    end Create;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.logic.java.FileExtensionData_Package");
    instance := FileExtensionData_Package.Create;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.logic.java.FileExtensionData_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.logic.java.FileExtensionData_Package;
 

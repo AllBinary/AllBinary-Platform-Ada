@@ -70,8 +70,11 @@ package body org.allbinary.graphics.ResizableListenerHandler_Package is
    end fireEvent;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.graphics.ResizableListenerHandler_Package");
    instance := ResizableListenerHandler_Package.Create;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.graphics.ResizableListenerHandler_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.graphics.ResizableListenerHandler_Package;
 

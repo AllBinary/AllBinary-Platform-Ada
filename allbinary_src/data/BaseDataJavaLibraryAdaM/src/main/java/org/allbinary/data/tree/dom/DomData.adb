@@ -36,12 +36,15 @@ package body org.allbinary.data.tree.dom.DomData_Package is
    end Create;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.data.tree.dom.DomData_Package");
    ID := To_Unbounded_String ("id");
    CHILD := To_Unbounded_String ("child");
    NAME := To_Unbounded_String ("name");
    VALUE := To_Unbounded_String ("value");
    INDEX := To_Unbounded_String ("index");
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.data.tree.dom.DomData_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.data.tree.dom.DomData_Package;
 

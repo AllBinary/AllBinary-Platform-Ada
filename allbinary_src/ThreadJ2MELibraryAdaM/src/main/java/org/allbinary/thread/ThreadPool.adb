@@ -33,22 +33,12 @@ with org.allbinary.thread.PooledThread_Package; use org.allbinary.thread.PooledT
 with org.allbinary.thread.PriorityRunnable_Package; use org.allbinary.thread.PriorityRunnable_Package;
 with org.allbinary.thread.PriorityRunnable_Package_References;
 with org.allbinary.thread.ARunnable_Package;
-with org.allbinary.util.ArrayUtil_Package;
 with org.allbinary.util.BasicArrayListS_Package;
-with org.allbinary.string_Id.CommonSeps_Package;
-with org.allbinary.logic.java.exception_Id.ExceptionUtil_Package;
-with org.allbinary.logic.communication.log.Log_Package;
-with org.allbinary.logic.communication.log.LogFormatUtil_Package;
-with org.allbinary.logic.math.MathUtil_Package;
-with org.allbinary.game.rand.MyRandomFactory_Package;
 with org.allbinary.thread.NullRunnable_Package;
-with org.allbinary.logic.NullUtil_Package;
 with org.allbinary.thread.PooledThread_Package;
 with org.allbinary.thread.PriorityRunnable_Package;
-with org.allbinary.logic.string_Id.StringUtil_Package;
 with org.allbinary.thread.ThreadObjectUtil_Package;
 with org.allbinary.thread.ThreadPoolStrings_Package;
-with org.allbinary.time.TimeStampUtil_Package;
 with org.allbinary.thread.PriorityRunnable_Package_References;
 
 package body org.allbinary.thread.ThreadPool_Package is
@@ -204,11 +194,11 @@ package body org.allbinary.thread.ThreadPool_Package is
                         exit;
                     end if;
                 end loop;
-                if org.allbinary.thread.PriorityRunnable_Package_References."=" (lowerPriorityRunnable, This.threadObjectUtil.NULL_PRIORITY_RUNNABLE) then
-                    This.taskQueue.add (Java_Object_Access (task_Id));
+                if (Java_Object_Access (lowerPriorityRunnable)) = (Java_Object_Access (This.threadObjectUtil.NULL_PRIORITY_RUNNABLE)) then
+                    This.taskQueue.add (PriorityRunnable_Package.Java_Object_Access_From_PriorityRunnable (task_Id));
                 else
-                    index := This.taskQueue.indexOf (Java_Object_Access (lowerPriorityRunnable));
-                    This.taskQueue.addAt (index, Java_Object_Access (task_Id));
+                    index := This.taskQueue.indexOf (PriorityRunnable_Package.Java_Object_Access_From_PriorityRunnable (lowerPriorityRunnable));
+                    This.taskQueue.addAt (index, PriorityRunnable_Package.Java_Object_Access_From_PriorityRunnable (task_Id));
                 end if;
                 ThreadPool'Class (This).notify;
             end if;
@@ -318,9 +308,12 @@ package body org.allbinary.thread.ThreadPool_Package is
    end createName;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.thread.ThreadPool_Package");
    ROOT_NAME := To_Unbounded_String ("-PooledThread-");
    NORMAL_PRIORITY := Thread_Package.NORM_PRIORITY;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.thread.ThreadPool_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.thread.ThreadPool_Package;
 

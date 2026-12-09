@@ -41,24 +41,13 @@ with Ada.Numerics.Long_Elementary_Functions;
 with Ada.Tags;
 with Ada.Text_IO;
 with AllBinary_Java; use AllBinary_Java;
-limited with org.allbinary.logic.java.character_Id.CharacterSet_Package;
-with org.allbinary.logic.java.character_Id.CharacterSet_Package_References;
+with org.allbinary.logic.java.character_Id.CharacterSet_Package; use org.allbinary.logic.java.character_Id.CharacterSet_Package;
 with org.allbinary.logic.system.os.OperatingSystemInterface_Package; use org.allbinary.logic.system.os.OperatingSystemInterface_Package;
 
 package org.allbinary.logic.system.os.GenericOperatingSystem_Package is
 
    package CharacterSet_Package renames Standard.org.allbinary.logic.java.character_Id.CharacterSet_Package;
    package Reference_Types is
-   subtype CharacterSet_Access is org.allbinary.logic.java.character_Id.CharacterSet_Package_References.CharacterSet_Access;
-   use type CharacterSet_Access;
-   subtype CharacterSet_Access_Array is org.allbinary.logic.java.character_Id.CharacterSet_Package_References.CharacterSet_Access_Array;
-   use type CharacterSet_Access_Array;
-   subtype CharacterSet_Access_Array_Access is org.allbinary.logic.java.character_Id.CharacterSet_Package_References.CharacterSet_Access_Array_Access;
-   use type CharacterSet_Access_Array_Access;
-   subtype CharacterSet_Access_Array_Access_Array is org.allbinary.logic.java.character_Id.CharacterSet_Package_References.CharacterSet_Access_Array_Access_Array;
-   use type CharacterSet_Access_Array_Access_Array;
-   subtype CharacterSet_Access_Array_Access_Array_Access is org.allbinary.logic.java.character_Id.CharacterSet_Package_References.CharacterSet_Access_Array_Access_Array_Access;
-   use type CharacterSet_Access_Array_Access_Array_Access;
    end Reference_Types;
    use Reference_Types;
 

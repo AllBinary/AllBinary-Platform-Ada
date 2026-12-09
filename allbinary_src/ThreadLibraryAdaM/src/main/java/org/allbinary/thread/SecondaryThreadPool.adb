@@ -16,21 +16,10 @@
 with org.allbinary.logic.communication.log.LogUtil_Package; use org.allbinary.logic.communication.log.LogUtil_Package;
 with org.allbinary.logic.string_Id.StringMaker_Package; use org.allbinary.logic.string_Id.StringMaker_Package;
 with org.allbinary.logic.string_Id.StringUtil_Package; use org.allbinary.logic.string_Id.StringUtil_Package;
-with org.allbinary.thread.ARunnable_Package;
-with org.allbinary.util.ArrayUtil_Package;
-with org.allbinary.util.BasicArrayList_Package;
-with org.allbinary.string_Id.CommonSeps_Package;
 with org.allbinary.string_Id.CommonStrings_Package;
-with org.allbinary.logic.java.exception_Id.ExceptionUtil_Package;
-with org.allbinary.logic.communication.log.Log_Package;
-with org.allbinary.logic.communication.log.LogFormatUtil_Package;
-with org.allbinary.logic.math.MathUtil_Package;
-with org.allbinary.thread.NullRunnable_Package;
-with org.allbinary.logic.NullUtil_Package;
 with org.allbinary.thread.PriorityRunnable_Package;
 with org.allbinary.thread.ThreadObjectUtil_Package;
 with org.allbinary.thread.ThreadPoolStrings_Package;
-with org.allbinary.time.TimeStampUtil_Package;
 
 package body org.allbinary.thread.SecondaryThreadPool_Package is
 
@@ -62,25 +51,28 @@ package body org.allbinary.thread.SecondaryThreadPool_Package is
    procedure runTask (This : in out SecondaryThreadPool; task_Id_Param : access Runnable_Package.Runnable'Class) is
       task_Id : constant Runnable_Access := Runnable_Access (task_Id_Param);
    begin
-        This.logUtil.putF (StringMaker_Package.Create.append (StringUtil_Package.getInstance.toString (Runnable_Package.Java_Object_Access_From_Runnable (task_Id))).appendlong (Long_Long_Integer (Java_Current_Time_Millis)).toString, SecondaryThreadPool_Access'(This'Unchecked_Access), This.threadPoolStrings.ADD_TASK);
+        This.logUtil.putF (StringMaker_Package.Create.append (StringUtil_Package.getInstance.toString (Runnable_Package.Java_Object_Access_From_Runnable (task_Id))).appendlong (Java_Current_Time_Millis).toString, SecondaryThreadPool_Access'(This'Unchecked_Access), This.threadPoolStrings.ADD_TASK);
         ThreadPool_Package.ThreadPool (This).runTask (task_Id);
    end runTask;
 
    procedure startTask (This : in out SecondaryThreadPool; task_Id_Param : access Runnable_Package.Runnable'Class) is
       task_Id : constant Runnable_Access := Runnable_Access (task_Id_Param);
    begin
-        This.logUtil.putF (StringMaker_Package.Create.append (This.threadPoolStrings.START_TASK).append (StringUtil_Package.getInstance.toString (Runnable_Package.Java_Object_Access_From_Runnable (task_Id))).appendlong (Long_Long_Integer (Java_Current_Time_Millis)).toString, SecondaryThreadPool_Access'(This'Unchecked_Access), This.commonStrings.RUN);
+        This.logUtil.putF (StringMaker_Package.Create.append (This.threadPoolStrings.START_TASK).append (StringUtil_Package.getInstance.toString (Runnable_Package.Java_Object_Access_From_Runnable (task_Id))).appendlong (Java_Current_Time_Millis).toString, SecondaryThreadPool_Access'(This'Unchecked_Access), This.commonStrings.RUN);
    end startTask;
 
    procedure completedTask (This : in out SecondaryThreadPool; task_Id_Param : access Runnable_Package.Runnable'Class) is
       task_Id : constant Runnable_Access := Runnable_Access (task_Id_Param);
    begin
-        This.logUtil.putF (StringMaker_Package.Create.append (This.threadPoolStrings.COMPLETE_TASK).append (StringUtil_Package.getInstance.toString (Runnable_Package.Java_Object_Access_From_Runnable (task_Id))).appendlong (Long_Long_Integer (Java_Current_Time_Millis)).toString, SecondaryThreadPool_Access'(This'Unchecked_Access), This.commonStrings.RUN);
+        This.logUtil.putF (StringMaker_Package.Create.append (This.threadPoolStrings.COMPLETE_TASK).append (StringUtil_Package.getInstance.toString (Runnable_Package.Java_Object_Access_From_Runnable (task_Id))).appendlong (Java_Current_Time_Millis).toString, SecondaryThreadPool_Access'(This'Unchecked_Access), This.commonStrings.RUN);
    end completedTask;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.thread.SecondaryThreadPool_Package");
    instance := ThreadPool_Access (SecondaryThreadPool_Package.Create (To_Unbounded_String ("Secondary"), 1, ThreadPool_Package.NORMAL_PRIORITY));
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.thread.SecondaryThreadPool_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.thread.SecondaryThreadPool_Package;
 

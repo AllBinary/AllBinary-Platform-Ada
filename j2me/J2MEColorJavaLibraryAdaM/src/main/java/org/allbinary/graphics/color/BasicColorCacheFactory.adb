@@ -19,8 +19,6 @@ with org.allbinary.util.ABHashtable_Package_References;
 with org.allbinary.graphics.color.BasicColor_Package; use org.allbinary.graphics.color.BasicColor_Package;
 with org.allbinary.graphics.color.BasicColor_Package_References;
 with org.allbinary.graphics.color.BasicColorFactory_Package; use org.allbinary.graphics.color.BasicColorFactory_Package;
-with org.allbinary.util.ABStack_Package;
-with org.allbinary.util.ABVector_Package;
 with org.allbinary.graphics.color.BasicColor_Package;
 with org.allbinary.graphics.color.BasicColorFactory_Package;
 with org.allbinary.graphics.color.BasicColor_Package_References;
@@ -98,8 +96,11 @@ package body org.allbinary.graphics.color.BasicColorCacheFactory_Package is
    end getAndOrCreate;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.graphics.color.BasicColorCacheFactory_Package");
    instance := BasicColorCacheFactory_Package.Create;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.graphics.color.BasicColorCacheFactory_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.graphics.color.BasicColorCacheFactory_Package;
 

@@ -199,8 +199,11 @@ package body org.allbinary.logic.string_Id.StringValidationUtil_Package is
    end isEmpty;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.logic.string_Id.StringValidationUtil_Package");
    instance := StringValidationUtil_Package.Create;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.logic.string_Id.StringValidationUtil_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.logic.string_Id.StringValidationUtil_Package;
 

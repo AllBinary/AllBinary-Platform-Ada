@@ -54,8 +54,11 @@ package body org.allbinary.time.GameTickTimeDelayHelperFactory_Package is
    end Create;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.time.GameTickTimeDelayHelperFactory_Package");
    instance := GameTickTimeDelayHelper_Package.Create (-(1));
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.time.GameTickTimeDelayHelperFactory_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.time.GameTickTimeDelayHelperFactory_Package;
 
