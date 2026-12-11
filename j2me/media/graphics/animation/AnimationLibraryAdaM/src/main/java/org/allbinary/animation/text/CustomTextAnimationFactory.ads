@@ -52,8 +52,7 @@ limited with org.allbinary.graphics.color.BasicColor_Package;
 with org.allbinary.graphics.color.BasicColor_Package_References;
 limited with org.allbinary.logic.communication.log.LogUtil_Package;
 with org.allbinary.logic.communication.log.LogUtil_Package_References;
-limited with org.allbinary.media.ScaleProperties_Package;
-with org.allbinary.media.ScaleProperties_Package_References;
+with org.allbinary.media.ScaleProperties_Package; use org.allbinary.media.ScaleProperties_Package;
 
 package org.allbinary.animation.text.CustomTextAnimationFactory_Package is
 
@@ -65,15 +64,15 @@ package org.allbinary.animation.text.CustomTextAnimationFactory_Package is
    package LogUtil_Package renames Standard.org.allbinary.logic.communication.log.LogUtil_Package;
    package ScaleProperties_Package renames Standard.org.allbinary.media.ScaleProperties_Package;
    package Reference_Types is
-   subtype Font_Access is javax.microedition.lcdui.Font_Package_References.Font_Access;
+   subtype Font_Access is Standard.javax.microedition.lcdui.Font_Package_References.Font_Access;
    use type Font_Access;
-   subtype Font_Access_Array is javax.microedition.lcdui.Font_Package_References.Font_Access_Array;
+   subtype Font_Access_Array is Standard.javax.microedition.lcdui.Font_Package_References.Font_Access_Array;
    use type Font_Access_Array;
-   subtype Font_Access_Array_Access is javax.microedition.lcdui.Font_Package_References.Font_Access_Array_Access;
+   subtype Font_Access_Array_Access is Standard.javax.microedition.lcdui.Font_Package_References.Font_Access_Array_Access;
    use type Font_Access_Array_Access;
-   subtype Font_Access_Array_Access_Array is javax.microedition.lcdui.Font_Package_References.Font_Access_Array_Access_Array;
+   subtype Font_Access_Array_Access_Array is Standard.javax.microedition.lcdui.Font_Package_References.Font_Access_Array_Access_Array;
    use type Font_Access_Array_Access_Array;
-   subtype Font_Access_Array_Access_Array_Access is javax.microedition.lcdui.Font_Package_References.Font_Access_Array_Access_Array_Access;
+   subtype Font_Access_Array_Access_Array_Access is Standard.javax.microedition.lcdui.Font_Package_References.Font_Access_Array_Access_Array_Access;
    use type Font_Access_Array_Access_Array_Access;
    subtype Animation_Access is org.allbinary.animation.Animation_Package_References.Animation_Access;
    use type Animation_Access;
@@ -115,16 +114,6 @@ package org.allbinary.animation.text.CustomTextAnimationFactory_Package is
    use type LogUtil_Access_Array_Access_Array;
    subtype LogUtil_Access_Array_Access_Array_Access is org.allbinary.logic.communication.log.LogUtil_Package_References.LogUtil_Access_Array_Access_Array_Access;
    use type LogUtil_Access_Array_Access_Array_Access;
-   subtype ScaleProperties_Access is org.allbinary.media.ScaleProperties_Package_References.ScaleProperties_Access;
-   use type ScaleProperties_Access;
-   subtype ScaleProperties_Access_Array is org.allbinary.media.ScaleProperties_Package_References.ScaleProperties_Access_Array;
-   use type ScaleProperties_Access_Array;
-   subtype ScaleProperties_Access_Array_Access is org.allbinary.media.ScaleProperties_Package_References.ScaleProperties_Access_Array_Access;
-   use type ScaleProperties_Access_Array_Access;
-   subtype ScaleProperties_Access_Array_Access_Array is org.allbinary.media.ScaleProperties_Package_References.ScaleProperties_Access_Array_Access_Array;
-   use type ScaleProperties_Access_Array_Access_Array;
-   subtype ScaleProperties_Access_Array_Access_Array_Access is org.allbinary.media.ScaleProperties_Package_References.ScaleProperties_Access_Array_Access_Array_Access;
-   use type ScaleProperties_Access_Array_Access_Array_Access;
    end Reference_Types;
    use Reference_Types;
 

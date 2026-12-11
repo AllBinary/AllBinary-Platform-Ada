@@ -18,6 +18,8 @@ with org.allbinary.game.identification.Group_Package; use org.allbinary.game.ide
 with org.allbinary.game.identification.Group_Package_References;
 with org.allbinary.game.identification.Group_Package;
 with org.allbinary.game.identification.GroupInterface_Package;
+with org.allbinary.game.identification.Group_Package; pragma Elaborate (org.allbinary.game.identification.Group_Package);
+with org.allbinary.logic.NullUtil_Package; pragma Elaborate (org.allbinary.logic.NullUtil_Package);
 
 package body org.allbinary.game.identification.BasicGroupFactory_Package is
 
@@ -37,10 +39,10 @@ package body org.allbinary.game.identification.BasicGroupFactory_Package is
       null;
       This.NAME := To_Unbounded_String ("GROUP_NAME");
       This.NO_SUCH_GROUP := To_Unbounded_String ("No Such Group: ");
-      This.GOOD := Group_Package.Create (To_Unbounded_String ("Good Guys"), Short_Integer (0));
-      This.ENEMY := Group_Package.Create (To_Unbounded_String ("Bad Guys"), Short_Integer (1));
-      This.ENEMY_ON_LEVEL := Group_Package.Create (To_Unbounded_String ("Bad Guys on Level"), Short_Integer (2));
-      This.NONE := Group_Package.Create (To_Unbounded_String ("Not On A Team"), Short_Integer (3));
+      This.GOOD := Group_Package.Create (To_Unbounded_String ("Good Guys"), Java_To_Short (Long_Long_Integer (0)));
+      This.ENEMY := Group_Package.Create (To_Unbounded_String ("Bad Guys"), Java_To_Short (Long_Long_Integer (1)));
+      This.ENEMY_ON_LEVEL := Group_Package.Create (To_Unbounded_String ("Bad Guys on Level"), Java_To_Short (Long_Long_Integer (2)));
+      This.NONE := Group_Package.Create (To_Unbounded_String ("Not On A Team"), Java_To_Short (Long_Long_Integer (3)));
       This.GOOD_ARRAY := new Group_Access_Array'(0 => This.GOOD);
       This.ENEMY_ARRAY := new Group_Access_Array'(0 => This.ENEMY);
       This.ENEMY_ON_LEVEL_ARRAY := new Group_Access_Array'(This.ENEMY, This.ENEMY_ON_LEVEL);
@@ -69,8 +71,11 @@ package body org.allbinary.game.identification.BasicGroupFactory_Package is
    end getInstance;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.game.identification.BasicGroupFactory_Package");
    instance := NullUtil_Package.getInstance.NULL_OBJECT;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.game.identification.BasicGroupFactory_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.game.identification.BasicGroupFactory_Package;
 

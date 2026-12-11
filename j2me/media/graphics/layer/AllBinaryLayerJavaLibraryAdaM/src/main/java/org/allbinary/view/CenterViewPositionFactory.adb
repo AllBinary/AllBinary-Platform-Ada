@@ -15,6 +15,7 @@
 
 with org.allbinary.graphics.GPoint_Package;
 with org.allbinary.view.ViewPositionBase_Package;
+with org.allbinary.view.CenterStaticViewPositionFactory_Package; pragma Elaborate (org.allbinary.view.CenterStaticViewPositionFactory_Package);
 
 package body org.allbinary.view.CenterViewPositionFactory_Package is
 

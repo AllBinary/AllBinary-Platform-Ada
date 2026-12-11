@@ -26,6 +26,8 @@ with org.allbinary.game.input.InputFactory_Package;
 with org.allbinary.layer.LayerManager_Package;
 with org.allbinary.logic.communication.log.LogUtil_Package;
 with org.allbinary.game.input.GameInputProcessor_Package_References;
+with org.allbinary.game.input.GameInputProcessor_Package; pragma Elaborate (org.allbinary.game.input.GameInputProcessor_Package);
+with org.allbinary.game.input.InputFactory_Package; pragma Elaborate (org.allbinary.game.input.InputFactory_Package);
 
 package body org.allbinary.game.input.GameInputProcessorUtil_Package is
 

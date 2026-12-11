@@ -11,6 +11,8 @@ with org.allbinary.util.BasicArrayListS_Package;
 with org.allbinary.graphics.CustomGPoint_Package;
 with org.allbinary.graphics.GPoint_Package;
 with org.allbinary.game.input.analog.AnalogLocationInput_Package_References;
+with org.allbinary.game.input.analog.AnalogLocationInput_Package; pragma Elaborate (org.allbinary.game.input.analog.AnalogLocationInput_Package);
+with org.allbinary.util.BasicArrayListD_Package; pragma Elaborate (org.allbinary.util.BasicArrayListD_Package);
 
 package body org.allbinary.game.input.analog.AnalogLocationInputFactory_Package is
 

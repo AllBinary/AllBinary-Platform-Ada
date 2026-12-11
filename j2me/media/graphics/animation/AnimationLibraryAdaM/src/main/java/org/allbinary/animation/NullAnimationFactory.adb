@@ -15,53 +15,24 @@
 
 with javax.microedition.lcdui.Graphics_Package; use javax.microedition.lcdui.Graphics_Package;
 with org.allbinary.media.ScaleProperties_Package; use org.allbinary.media.ScaleProperties_Package;
-with org.allbinary.media.ScaleProperties_Package_References;
+with org.allbinary.animation.NullAnimationFactory_Anon_NULL_ANIMATION_1_Package; use org.allbinary.animation.NullAnimationFactory_Anon_NULL_ANIMATION_1_Package;
 with org.allbinary.animation.Animation_Package; use org.allbinary.animation.Animation_Package;
-with org.allbinary.animation.Animation_Package_References;
 with org.allbinary.animation.Animation_Package;
 with org.allbinary.animation.AnimationInterface_Package;
 with org.allbinary.animation.BasicAnimationInterfaceFactoryInterface_Package;
 with org.allbinary.graphics.color.BasicColor_Package;
 with org.allbinary.graphics.color.BasicColorSetUtil_Package;
-with javax.microedition.lcdui.Font_Package;
 with javax.microedition.khronos.opengles.GL_Package;
-with javax.microedition.lcdui.Image_Package;
 with org.allbinary.graphics.paint.LocationPaintableInterface_Package;
+with org.allbinary.animation.NullAnimationFactory_Anon_NULL_ANIMATION_1_Package;
 with org.allbinary.image.opengles.OpenGLSurfaceChangedInterface_Package;
 
 package body org.allbinary.animation.NullAnimationFactory_Package is
 
-   subtype ScaleProperties_Access is org.allbinary.media.ScaleProperties_Package_References.ScaleProperties_Access;
-   function "=" (Left, Right : ScaleProperties_Access) return Boolean renames org.allbinary.media.ScaleProperties_Package_References."=";
-   subtype ScaleProperties_Access_Array is org.allbinary.media.ScaleProperties_Package_References.ScaleProperties_Access_Array;
-   function "=" (Left, Right : ScaleProperties_Access_Array) return Boolean renames org.allbinary.media.ScaleProperties_Package_References."=";
-   subtype ScaleProperties_Access_Array_Access is org.allbinary.media.ScaleProperties_Package_References.ScaleProperties_Access_Array_Access;
-   function "=" (Left, Right : ScaleProperties_Access_Array_Access) return Boolean renames org.allbinary.media.ScaleProperties_Package_References."=";
-   subtype ScaleProperties_Access_Array_Access_Array is org.allbinary.media.ScaleProperties_Package_References.ScaleProperties_Access_Array_Access_Array;
-   function "=" (Left, Right : ScaleProperties_Access_Array_Access_Array) return Boolean renames org.allbinary.media.ScaleProperties_Package_References."=";
-   subtype ScaleProperties_Access_Array_Access_Array_Access is org.allbinary.media.ScaleProperties_Package_References.ScaleProperties_Access_Array_Access_Array_Access;
-   function "=" (Left, Right : ScaleProperties_Access_Array_Access_Array_Access) return Boolean renames org.allbinary.media.ScaleProperties_Package_References."=";
-   subtype Animation_Access is org.allbinary.animation.Animation_Package_References.Animation_Access;
-   function "=" (Left, Right : Animation_Access) return Boolean renames org.allbinary.animation.Animation_Package_References."=";
-   subtype Animation_Access_Array is org.allbinary.animation.Animation_Package_References.Animation_Access_Array;
-   function "=" (Left, Right : Animation_Access_Array) return Boolean renames org.allbinary.animation.Animation_Package_References."=";
-   subtype Animation_Access_Array_Access is org.allbinary.animation.Animation_Package_References.Animation_Access_Array_Access;
-   function "=" (Left, Right : Animation_Access_Array_Access) return Boolean renames org.allbinary.animation.Animation_Package_References."=";
-   subtype Animation_Access_Array_Access_Array is org.allbinary.animation.Animation_Package_References.Animation_Access_Array_Access_Array;
-   function "=" (Left, Right : Animation_Access_Array_Access_Array) return Boolean renames org.allbinary.animation.Animation_Package_References."=";
-   subtype Animation_Access_Array_Access_Array_Access is org.allbinary.animation.Animation_Package_References.Animation_Access_Array_Access_Array_Access;
-   function "=" (Left, Right : Animation_Access_Array_Access_Array_Access) return Boolean renames org.allbinary.animation.Animation_Package_References."=";
    procedure Initialize_Fields (This : in out NullAnimationFactory'Class) is
    begin
       null;
-      This.NULL_ANIMATION := Animation_Package.Create  --  Java anonymous class body: implement it as a named type
---          
---     procedure paintXY (This : in out ; graphics_Param : access Graphics_Package.Graphics'Class; x : Integer; y : Integer) is
---        graphics : constant Graphics_Access := Graphics_Access (graphics_Param);
---     begin
---              null;
---     end paintXY;
-;
+      This.NULL_ANIMATION := Animation_Access (NullAnimationFactory_Anon_NULL_ANIMATION_1_Package.Create);
       This.EMPTY_ARRAY := new Animation_Access_Array'(0 .. (0) - 1 => null);
    end Initialize_Fields;
 
@@ -117,10 +88,69 @@ package body org.allbinary.animation.NullAnimationFactory_Package is
    end getInstanceAnimation;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.animation.NullAnimationFactory_Package");
    NULL_NOT_FOR_USE_ANIMATION_FACTORY := NullAnimationFactory_Package.Create;
    NULL_ANIMATION_FACTORY := NullAnimationFactory_Package.Create;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.animation.NullAnimationFactory_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.animation.NullAnimationFactory_Package;
+
+
+with javax.microedition.lcdui.Graphics_Package; use javax.microedition.lcdui.Graphics_Package;
+with org.allbinary.media.ScaleProperties_Package; use org.allbinary.media.ScaleProperties_Package;
+with org.allbinary.animation.AnimationInterfaceFactoryInterface_Package; use org.allbinary.animation.AnimationInterfaceFactoryInterface_Package;
+with org.allbinary.animation.ProceduralAnimationInterfaceFactoryInterface_Package; use org.allbinary.animation.ProceduralAnimationInterfaceFactoryInterface_Package;
+with org.allbinary.animation.NullAnimationFactory_Package; use org.allbinary.animation.NullAnimationFactory_Package;
+with org.allbinary.animation.NullAnimationFactory_Package_References;
+with org.allbinary.animation.AnimationInterface_Package;
+with org.allbinary.animation.AnimationInterfaceFactoryInterface_Package;
+with org.allbinary.animation.BasicAnimationInterfaceFactoryInterface_Package;
+with org.allbinary.graphics.color.BasicColor_Package;
+with org.allbinary.graphics.color.BasicColorSetUtil_Package;
+with javax.microedition.khronos.opengles.GL_Package;
+with org.allbinary.graphics.paint.LocationPaintableInterface_Package;
+with org.allbinary.animation.NullAnimationFactory_Package;
+with org.allbinary.image.opengles.OpenGLSurfaceChangedInterface_Package;
+with org.allbinary.animation.ProceduralAnimationInterfaceFactoryInterface_Package;
+
+package body org.allbinary.animation.NullAnimationFactory_Anon_NULL_ANIMATION_1_Package is
+
+   subtype NullAnimationFactory_Access is org.allbinary.animation.NullAnimationFactory_Package_References.NullAnimationFactory_Access;
+   function "=" (Left, Right : NullAnimationFactory_Access) return Boolean renames org.allbinary.animation.NullAnimationFactory_Package_References."=";
+   subtype NullAnimationFactory_Access_Array is org.allbinary.animation.NullAnimationFactory_Package_References.NullAnimationFactory_Access_Array;
+   function "=" (Left, Right : NullAnimationFactory_Access_Array) return Boolean renames org.allbinary.animation.NullAnimationFactory_Package_References."=";
+   subtype NullAnimationFactory_Access_Array_Access is org.allbinary.animation.NullAnimationFactory_Package_References.NullAnimationFactory_Access_Array_Access;
+   function "=" (Left, Right : NullAnimationFactory_Access_Array_Access) return Boolean renames org.allbinary.animation.NullAnimationFactory_Package_References."=";
+   subtype NullAnimationFactory_Access_Array_Access_Array is org.allbinary.animation.NullAnimationFactory_Package_References.NullAnimationFactory_Access_Array_Access_Array;
+   function "=" (Left, Right : NullAnimationFactory_Access_Array_Access_Array) return Boolean renames org.allbinary.animation.NullAnimationFactory_Package_References."=";
+   subtype NullAnimationFactory_Access_Array_Access_Array_Access is org.allbinary.animation.NullAnimationFactory_Package_References.NullAnimationFactory_Access_Array_Access_Array_Access;
+   function "=" (Left, Right : NullAnimationFactory_Access_Array_Access_Array_Access) return Boolean renames org.allbinary.animation.NullAnimationFactory_Package_References."=";
+   procedure Initialize_Fields (This : in out NullAnimationFactory_Anon_NULL_ANIMATION_1'Class) is
+   begin
+      null;
+   end Initialize_Fields;
+
+    
+   procedure Initialize (This : in out NullAnimationFactory_Anon_NULL_ANIMATION_1'Class) is
+   begin
+            Animation_Package.Initialize (This);
+   end Initialize;
+
+   function Create return NullAnimationFactory_Anon_NULL_ANIMATION_1_Access is
+      This : constant NullAnimationFactory_Anon_NULL_ANIMATION_1_Access := new NullAnimationFactory_Anon_NULL_ANIMATION_1;
+   begin
+      NullAnimationFactory_Anon_NULL_ANIMATION_1_Package.Initialize (This.all);
+      return This;
+   end Create;
+    
+   procedure paintXY (This : in out NullAnimationFactory_Anon_NULL_ANIMATION_1; graphics_Param : access Graphics_Package.Graphics'Class; x : Integer; y : Integer) is
+      graphics : constant Graphics_Access := Graphics_Access (graphics_Param);
+   begin
+            null;
+   end paintXY;
+
+end org.allbinary.animation.NullAnimationFactory_Anon_NULL_ANIMATION_1_Package;
 
 

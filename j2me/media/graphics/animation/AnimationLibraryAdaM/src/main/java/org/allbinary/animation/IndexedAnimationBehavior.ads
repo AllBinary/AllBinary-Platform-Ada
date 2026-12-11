@@ -75,6 +75,7 @@ package org.allbinary.animation.IndexedAnimationBehavior_Package is
    procedure Initialize (This : in out IndexedAnimationBehavior'Class; loopTotal : Integer; frameDelayTime : Long_Long_Integer);
    function Create (loopTotal : Integer; frameDelayTime : Long_Long_Integer) return IndexedAnimationBehavior_Access;
    procedure reset (This : in out IndexedAnimationBehavior);
+   function getInstance return AnimationBehavior_Access renames AnimationBehavior_Package.getInstance;
 
 end org.allbinary.animation.IndexedAnimationBehavior_Package;
 

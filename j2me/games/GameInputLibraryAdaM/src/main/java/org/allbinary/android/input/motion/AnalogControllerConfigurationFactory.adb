@@ -22,6 +22,9 @@ with org.allbinary.android.input.motion.event.AnalogControllerConfigurationEvent
 with org.allbinary.util.BasicArrayList_Package;
 with org.allbinary.logic.util.event.handler.BasicEventHandler_Package;
 with org.allbinary.logic.util.event.EventListenerInterface_Package;
+with org.allbinary.android.input.motion.event.AnalogControllerConfigurationEvent_Package; pragma Elaborate (org.allbinary.android.input.motion.event.AnalogControllerConfigurationEvent_Package);
+with org.allbinary.android.input.motion.event.AnalogControllerConfigurationEventHandler_Package; pragma Elaborate (org.allbinary.android.input.motion.event.AnalogControllerConfigurationEventHandler_Package);
+with org.allbinary.logic.math.ScaleFactorFactory_Package; pragma Elaborate (org.allbinary.logic.math.ScaleFactorFactory_Package);
 
 package body org.allbinary.android.input.motion.AnalogControllerConfigurationFactory_Package is
 

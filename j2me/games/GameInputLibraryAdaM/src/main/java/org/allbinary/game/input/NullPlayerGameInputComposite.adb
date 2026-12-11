@@ -38,6 +38,8 @@ with org.allbinary.game.input.NoPlayerGameInput_Package;
 with org.allbinary.game.input.PlayerGameInput_Package;
 with org.allbinary.game.input.event.PressGameKeyEventListenerInterface_Package;
 with org.allbinary.game.input.event.UpGameKeyEventListenerInterface_Package;
+with org.allbinary.game.input.NoPlayerGameInput_Package; pragma Elaborate (org.allbinary.game.input.NoPlayerGameInput_Package);
+with org.allbinary.logic.string_Id.StringUtil_Package; pragma Elaborate (org.allbinary.logic.string_Id.StringUtil_Package);
 
 package body org.allbinary.game.input.NullPlayerGameInputComposite_Package is
 

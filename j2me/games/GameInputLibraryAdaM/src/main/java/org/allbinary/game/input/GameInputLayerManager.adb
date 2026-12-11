@@ -16,6 +16,8 @@
 with org.allbinary.layer.LayerManager_Package; use org.allbinary.layer.LayerManager_Package;
 with org.allbinary.layer.LayerManagerNoDebug_Package; use org.allbinary.layer.LayerManagerNoDebug_Package;
 with org.allbinary.layer.LayerManagerLoggingBase_Package;
+with org.allbinary.layer.LayerManager_Package; pragma Elaborate (org.allbinary.layer.LayerManager_Package);
+with org.allbinary.layer.LayerManagerNoDebug_Package; pragma Elaborate (org.allbinary.layer.LayerManagerNoDebug_Package);
 
 package body org.allbinary.game.input.GameInputLayerManager_Package is
 

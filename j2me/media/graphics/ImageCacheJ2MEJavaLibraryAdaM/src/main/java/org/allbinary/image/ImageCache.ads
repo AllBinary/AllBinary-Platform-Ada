@@ -41,8 +41,7 @@ with Ada.Numerics.Long_Elementary_Functions;
 with Ada.Tags;
 with Ada.Text_IO;
 with AllBinary_Java; use AllBinary_Java;
-limited with javax.microedition.lcdui.Image_Package;
-with javax.microedition.lcdui.Image_Package_References;
+with javax.microedition.lcdui.Image_Package; use javax.microedition.lcdui.Image_Package;
 limited with org.allbinary.TsUtil_Package;
 with org.allbinary.TsUtil_Package_References;
 limited with org.allbinary.string_Id.CommonStrings_Package;
@@ -55,16 +54,6 @@ package org.allbinary.image.ImageCache_Package is
    package TsUtil_Package renames Standard.org.allbinary.TsUtil_Package;
    package CommonStrings_Package renames Standard.org.allbinary.string_Id.CommonStrings_Package;
    package Reference_Types is
-   subtype Image_Access is javax.microedition.lcdui.Image_Package_References.Image_Access;
-   use type Image_Access;
-   subtype Image_Access_Array is javax.microedition.lcdui.Image_Package_References.Image_Access_Array;
-   use type Image_Access_Array;
-   subtype Image_Access_Array_Access is javax.microedition.lcdui.Image_Package_References.Image_Access_Array_Access;
-   use type Image_Access_Array_Access;
-   subtype Image_Access_Array_Access_Array is javax.microedition.lcdui.Image_Package_References.Image_Access_Array_Access_Array;
-   use type Image_Access_Array_Access_Array;
-   subtype Image_Access_Array_Access_Array_Access is javax.microedition.lcdui.Image_Package_References.Image_Access_Array_Access_Array_Access;
-   use type Image_Access_Array_Access_Array_Access;
    subtype TsUtil_Access is org.allbinary.TsUtil_Package_References.TsUtil_Access;
    use type TsUtil_Access;
    subtype TsUtil_Access_Array is org.allbinary.TsUtil_Package_References.TsUtil_Access_Array;

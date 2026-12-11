@@ -29,6 +29,8 @@ with org.allbinary.logic.communication.log.LogUtil_Package;
 with org.allbinary.game.input.PlayerGameInput_Package;
 with org.allbinary.game.input.event.PressGameKeyEventListenerInterface_Package;
 with org.allbinary.game.input.event.UpGameKeyEventListenerInterface_Package;
+with org.allbinary.game.input.LocalPlayerInputIdFactory_Package; pragma Elaborate (org.allbinary.game.input.LocalPlayerInputIdFactory_Package);
+with org.allbinary.game.input.event.UpGameKeyEventHandlerBase_Package; pragma Elaborate (org.allbinary.game.input.event.UpGameKeyEventHandlerBase_Package);
 
 package body org.allbinary.game.input.event.UpGameKeyEventHandler_Package is
 

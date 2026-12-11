@@ -44,6 +44,12 @@ with org.allbinary.thread.SynchObject_Package;
 with org.allbinary.view.ViewPositionBase_Package;
 with org.allbinary.view.event.ViewPositionEvent_Package;
 with org.allbinary.layer.AllBinaryLayer_Package_References;
+with org.allbinary.TsUtil_Package; pragma Elaborate (org.allbinary.TsUtil_Package);
+with org.allbinary.layer.LayerManagerLoggingBase_Package; pragma Elaborate (org.allbinary.layer.LayerManagerLoggingBase_Package);
+with org.allbinary.logic.communication.log.LogUtil_Package; pragma Elaborate (org.allbinary.logic.communication.log.LogUtil_Package);
+with org.allbinary.logic.string_Id.StringMaker_Package; pragma Elaborate (org.allbinary.logic.string_Id.StringMaker_Package);
+with org.allbinary.logic.string_Id.StringUtil_Package; pragma Elaborate (org.allbinary.logic.string_Id.StringUtil_Package);
+with org.allbinary.string_Id.CommonSeps_Package; pragma Elaborate (org.allbinary.string_Id.CommonSeps_Package);
 
 package body org.allbinary.layer.LayerManagerLogging_Package is
 

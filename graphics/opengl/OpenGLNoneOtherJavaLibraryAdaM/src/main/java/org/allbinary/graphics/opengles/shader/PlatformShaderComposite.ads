@@ -41,8 +41,7 @@ with Ada.Numerics.Long_Elementary_Functions;
 with Ada.Tags;
 with Ada.Text_IO;
 with AllBinary_Java; use AllBinary_Java;
-limited with org.allbinary.graphics.opengles.OpenGLProcessor_Package;
-with org.allbinary.graphics.opengles.OpenGLProcessor_Package_References;
+with org.allbinary.graphics.opengles.OpenGLProcessor_Package; use org.allbinary.graphics.opengles.OpenGLProcessor_Package;
 with org.allbinary.graphics.opengles.shader.ShaderComposite_Package; use org.allbinary.graphics.opengles.shader.ShaderComposite_Package;
 limited with org.allbinary.graphics.opengles.shader.Shader_Package;
 with org.allbinary.graphics.opengles.shader.Shader_Package_References;
@@ -57,16 +56,6 @@ package org.allbinary.graphics.opengles.shader.PlatformShaderComposite_Package i
 
    package OpenGLProcessor_Package renames Standard.org.allbinary.graphics.opengles.OpenGLProcessor_Package;
    package Reference_Types is
-   subtype OpenGLProcessor_Access is org.allbinary.graphics.opengles.OpenGLProcessor_Package_References.OpenGLProcessor_Access;
-   use type OpenGLProcessor_Access;
-   subtype OpenGLProcessor_Access_Array is org.allbinary.graphics.opengles.OpenGLProcessor_Package_References.OpenGLProcessor_Access_Array;
-   use type OpenGLProcessor_Access_Array;
-   subtype OpenGLProcessor_Access_Array_Access is org.allbinary.graphics.opengles.OpenGLProcessor_Package_References.OpenGLProcessor_Access_Array_Access;
-   use type OpenGLProcessor_Access_Array_Access;
-   subtype OpenGLProcessor_Access_Array_Access_Array is org.allbinary.graphics.opengles.OpenGLProcessor_Package_References.OpenGLProcessor_Access_Array_Access_Array;
-   use type OpenGLProcessor_Access_Array_Access_Array;
-   subtype OpenGLProcessor_Access_Array_Access_Array_Access is org.allbinary.graphics.opengles.OpenGLProcessor_Package_References.OpenGLProcessor_Access_Array_Access_Array_Access;
-   use type OpenGLProcessor_Access_Array_Access_Array_Access;
    subtype Shader_Access is org.allbinary.graphics.opengles.shader.Shader_Package_References.Shader_Access;
    use type Shader_Access;
    subtype Shader_Access_Array is org.allbinary.graphics.opengles.shader.Shader_Package_References.Shader_Access_Array;

@@ -31,6 +31,13 @@ with org.allbinary.game.input.GameInputStrings_Package;
 with org.allbinary.logic.communication.log.LogUtil_Package;
 with org.allbinary.game.input.event.PressGameKeyEventListenerInterface_Package;
 with org.allbinary.game.input.event.UpGameKeyEventListenerInterface_Package;
+with org.allbinary.game.input.GameInput_Package; pragma Elaborate (org.allbinary.game.input.GameInput_Package);
+with org.allbinary.game.input.GameInputStrings_Package; pragma Elaborate (org.allbinary.game.input.GameInputStrings_Package);
+with org.allbinary.logic.communication.log.ForcedLogUtil_Package; pragma Elaborate (org.allbinary.logic.communication.log.ForcedLogUtil_Package);
+with org.allbinary.logic.communication.log.PreLogUtil_Package; pragma Elaborate (org.allbinary.logic.communication.log.PreLogUtil_Package);
+with org.allbinary.logic.string_Id.StringMaker_Package; pragma Elaborate (org.allbinary.logic.string_Id.StringMaker_Package);
+with org.allbinary.logic.util.event.EventStrings_Package; pragma Elaborate (org.allbinary.logic.util.event.EventStrings_Package);
+with org.allbinary.string_Id.CommonLabels_Package; pragma Elaborate (org.allbinary.string_Id.CommonLabels_Package);
 
 package body org.allbinary.game.input.PlayerGameInput_Package is
 

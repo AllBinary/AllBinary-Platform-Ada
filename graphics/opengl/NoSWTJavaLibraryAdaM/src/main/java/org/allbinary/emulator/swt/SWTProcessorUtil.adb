@@ -17,6 +17,7 @@ with org.allbinary.emulator.swt.SWTProcessor_Package; use org.allbinary.emulator
 with org.allbinary.emulator.swt.SWTProcessor_Package_References;
 with org.eclipse.swt.widgets.Display_Package;
 with org.allbinary.emulator.swt.SWTProcessor_Package;
+with org.allbinary.emulator.swt.SWTProcessor_Package; pragma Elaborate (org.allbinary.emulator.swt.SWTProcessor_Package);
 
 package body org.allbinary.emulator.swt.SWTProcessorUtil_Package is
 
@@ -55,8 +56,11 @@ package body org.allbinary.emulator.swt.SWTProcessorUtil_Package is
    end getInstance;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.emulator.swt.SWTProcessorUtil_Package");
    instance := SWTProcessorUtil_Package.Create;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.emulator.swt.SWTProcessorUtil_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.emulator.swt.SWTProcessorUtil_Package;
 

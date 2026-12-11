@@ -25,6 +25,8 @@ with org.allbinary.game.input.GameInputLayerManager_Package;
 with org.allbinary.layer.Layer_Package;
 with org.allbinary.layer.LayerManager_Package;
 with org.allbinary.layer.NamedInterface_Package;
+with org.allbinary.game.input.GameInputLayerManager_Package; pragma Elaborate (org.allbinary.game.input.GameInputLayerManager_Package);
+with org.allbinary.layer.LayerProcessor_Package; pragma Elaborate (org.allbinary.layer.LayerProcessor_Package);
 
 package body org.allbinary.game.input.GameInputLayerProcessor_Package is
 

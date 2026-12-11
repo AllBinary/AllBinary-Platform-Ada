@@ -22,9 +22,10 @@ with org.allbinary.math.NoDecimalTrigTable_Package_References;
 with org.allbinary.util.BasicArrayList_Package; use org.allbinary.util.BasicArrayList_Package;
 with org.allbinary.util.BasicArrayList_Package_References;
 with org.allbinary.util.BasicArrayListD_Package; use org.allbinary.util.BasicArrayListD_Package;
-with org.allbinary.util.ArrayUtil_Package;
 with org.allbinary.util.BasicArrayListS_Package;
-with org.allbinary.logic.math.MathUtil_Package;
+with org.allbinary.graphics.PointFactory_Package; pragma Elaborate (org.allbinary.graphics.PointFactory_Package);
+with org.allbinary.math.NoDecimalTrigTable_Package; pragma Elaborate (org.allbinary.math.NoDecimalTrigTable_Package);
+with org.allbinary.util.BasicArrayListD_Package; pragma Elaborate (org.allbinary.util.BasicArrayListD_Package);
 
 package body org.allbinary.graphics.pipeline.BasicGraphicsPipeline_Package is
 
@@ -153,9 +154,9 @@ package body org.allbinary.graphics.pipeline.BasicGraphicsPipeline_Package is
             if (secondPoint.getX) /= (1000) then
                 sin := This.noDecimalTrigTable.sin (angle);
                 cos := This.noDecimalTrigTable.cos (angle);
-                y := (Long_Long_Integer (secondPoint.getY)) * (sin);
-                secondX := (((Long_Long_Integer (secondPoint.getX)) * (cos))) - (y);
-                secondY := (((Long_Long_Integer (secondPoint.getX)) * (sin))) + (((Long_Long_Integer (secondPoint.getY)) * (cos)));
+                y := (Long_Long_Integer (Long_Long_Integer (secondPoint.getY))) * (sin);
+                secondX := (((Long_Long_Integer (Long_Long_Integer (secondPoint.getX))) * (cos))) - (y);
+                secondY := (((Long_Long_Integer (Long_Long_Integer (secondPoint.getX))) * (sin))) + (((Long_Long_Integer (Long_Long_Integer (secondPoint.getY))) * (cos)));
                 point := pointFactory.createXY ((Integer (secondX)) / (10000), (Integer (secondY)) / (10000));
                 newBasicArrayList.add (Java_Object_Access (point));
             else

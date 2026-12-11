@@ -35,6 +35,8 @@ with org.allbinary.logic.string_Id.StringMaker_Package;
 with org.allbinary.view.ViewPosition_Package;
 with org.allbinary.view.ViewPositionBase_Package;
 with org.allbinary.view.event.ViewPositionEvent_Package;
+with org.allbinary.graphics.displayable.DisplayInfoSingleton_Package; pragma Elaborate (org.allbinary.graphics.displayable.DisplayInfoSingleton_Package);
+with org.allbinary.view.StaticViewPosition_Package; pragma Elaborate (org.allbinary.view.StaticViewPosition_Package);
 
 package body org.allbinary.view.CenterStaticViewPositionFactory_Package is
 

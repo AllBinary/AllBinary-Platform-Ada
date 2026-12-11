@@ -19,14 +19,16 @@ with org.allbinary.logic.string_Id.StringUtil_Package; use org.allbinary.logic.s
 with org.allbinary.image.opengles.OpenGLImageFactory_Package; use org.allbinary.image.opengles.OpenGLImageFactory_Package;
 with org.allbinary.image.opengles.OpenGLImageFactory_Package_References;
 with org.allbinary.string_Id.CommonStrings_Package;
-with javax.microedition.lcdui.Font_Package;
 with javax.microedition.khronos.opengles.GL10_Package;
-with javax.microedition.lcdui.Graphics_Package;
 with javax.microedition.lcdui.Image_Package;
 with org.allbinary.image.opengles.OpenGLImageFactory_Package;
 with org.allbinary.platform.graphics.PlatformBitmapBase_Package;
 with org.allbinary.platform.graphics.PlatformBitmapBaseFactory_Package;
 with org.allbinary.platform.opengles.PlatformTextureBaseFactory_Package;
+with org.allbinary.image.opengles.OpenGLImageFactory_Package; pragma Elaborate (org.allbinary.image.opengles.OpenGLImageFactory_Package);
+with org.allbinary.logic.communication.log.PreLogUtil_Package; pragma Elaborate (org.allbinary.logic.communication.log.PreLogUtil_Package);
+with org.allbinary.logic.string_Id.StringMaker_Package; pragma Elaborate (org.allbinary.logic.string_Id.StringMaker_Package);
+with org.allbinary.logic.string_Id.StringUtil_Package; pragma Elaborate (org.allbinary.logic.string_Id.StringUtil_Package);
 
 package body org.allbinary.image.opengles.OpenGLImageSpecificFactory_Package is
 
@@ -81,8 +83,11 @@ package body org.allbinary.image.opengles.OpenGLImageSpecificFactory_Package is
    end getImageFactory;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.image.opengles.OpenGLImageSpecificFactory_Package");
    instance := OpenGLImageSpecificFactory_Package.Create;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.image.opengles.OpenGLImageSpecificFactory_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.image.opengles.OpenGLImageSpecificFactory_Package;
 

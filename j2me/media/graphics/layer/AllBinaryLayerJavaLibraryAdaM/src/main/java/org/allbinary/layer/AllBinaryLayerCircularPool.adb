@@ -34,6 +34,8 @@ with org.allbinary.graphics.Rectangle_Package;
 with org.allbinary.logic.string_Id.StringMaker_Package;
 with org.allbinary.view.ViewPositionBase_Package;
 with org.allbinary.view.event.ViewPositionEvent_Package;
+with org.allbinary.logic.util.cache.BaseCircularPool_Package; pragma Elaborate (org.allbinary.logic.util.cache.BaseCircularPool_Package);
+with org.allbinary.util.CircularIndexUtil_Package; pragma Elaborate (org.allbinary.util.CircularIndexUtil_Package);
 
 package body org.allbinary.layer.AllBinaryLayerCircularPool_Package is
 

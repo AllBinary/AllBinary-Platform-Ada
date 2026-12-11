@@ -34,6 +34,9 @@ with org.allbinary.layer.PositionInterface_Package;
 with org.allbinary.logic.string_Id.StringMaker_Package;
 with org.allbinary.view.ViewPositionBase_Package;
 with org.allbinary.view.event.ViewPositionEvent_Package;
+with org.allbinary.layer.AllBinaryLayer_Package; pragma Elaborate (org.allbinary.layer.AllBinaryLayer_Package);
+with org.allbinary.logic.string_Id.StringUtil_Package; pragma Elaborate (org.allbinary.logic.string_Id.StringUtil_Package);
+with org.allbinary.view.ViewPosition_Package; pragma Elaborate (org.allbinary.view.ViewPosition_Package);
 
 package body org.allbinary.layer.AllBinaryLayerFactory_Package is
 

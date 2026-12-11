@@ -26,6 +26,9 @@ with org.allbinary.string_Id.CommonStrings_Package;
 with org.allbinary.logic.communication.log.LogUtil_Package;
 with org.allbinary.input.event.VirtualKeyboardEvent_Package;
 with org.allbinary.input.event.VirtualKeyboardEventListenerInterface_Package;
+with org.allbinary.input.event.VirtualKeyboardEvent_Package; pragma Elaborate (org.allbinary.input.event.VirtualKeyboardEvent_Package);
+with org.allbinary.logic.java.bool.BooleanFactory_Package; pragma Elaborate (org.allbinary.logic.java.bool.BooleanFactory_Package);
+with org.allbinary.logic.util.event.handler.BasicEventHandler_Package; pragma Elaborate (org.allbinary.logic.util.event.handler.BasicEventHandler_Package);
 
 package body org.allbinary.input.event.VirtualKeyboardEventHandler_Package is
 

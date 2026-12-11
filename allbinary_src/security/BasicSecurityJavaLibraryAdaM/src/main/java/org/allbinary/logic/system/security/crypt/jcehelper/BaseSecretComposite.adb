@@ -14,6 +14,7 @@
 
 
 with org.allbinary.logic.NullUtil_Package; use org.allbinary.logic.NullUtil_Package;
+with org.allbinary.logic.NullUtil_Package; pragma Elaborate (org.allbinary.logic.NullUtil_Package);
 
 package body org.allbinary.logic.system.security.crypt.jcehelper.BaseSecretComposite_Package is
 
@@ -63,8 +64,11 @@ package body org.allbinary.logic.system.security.crypt.jcehelper.BaseSecretCompo
    end decrypt;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.logic.system.security.crypt.jcehelper.BaseSecretComposite_Package");
    NULL_SECRET_COMPOSITE := BaseSecretComposite_Package.Create;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.logic.system.security.crypt.jcehelper.BaseSecretComposite_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.logic.system.security.crypt.jcehelper.BaseSecretComposite_Package;
 

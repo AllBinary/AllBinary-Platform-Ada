@@ -33,6 +33,8 @@ with org.allbinary.graphics.Rectangle_Package;
 with org.allbinary.logic.string_Id.StringMaker_Package;
 with org.allbinary.view.ViewPositionBase_Package;
 with org.allbinary.view.event.ViewPositionEvent_Package;
+with org.allbinary.graphics.RelativeRelationship_Package; pragma Elaborate (org.allbinary.graphics.RelativeRelationship_Package);
+with org.allbinary.layer.AllBinaryLayer_Package; pragma Elaborate (org.allbinary.layer.AllBinaryLayer_Package);
 
 package body org.allbinary.layer.relationship.RelativeLayerRelationship_Package is
 

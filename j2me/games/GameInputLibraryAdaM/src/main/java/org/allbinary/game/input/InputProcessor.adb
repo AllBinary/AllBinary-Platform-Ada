@@ -19,6 +19,7 @@ with org.allbinary.game.input.GameInputStrings_Package; use org.allbinary.game.i
 with org.allbinary.game.input.GameInputStrings_Package_References;
 with javax.microedition.lcdui.Displayable_Package;
 with org.allbinary.game.input.GameInputStrings_Package;
+with org.allbinary.game.input.GameInputStrings_Package; pragma Elaborate (org.allbinary.game.input.GameInputStrings_Package);
 
 package body org.allbinary.game.input.InputProcessor_Package is
 

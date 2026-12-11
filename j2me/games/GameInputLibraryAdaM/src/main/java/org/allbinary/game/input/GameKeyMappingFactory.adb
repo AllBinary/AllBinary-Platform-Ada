@@ -24,6 +24,9 @@ with org.allbinary.game.input.GameKeyFactory_Package;
 with org.allbinary.game.input.Input_Package;
 with org.allbinary.game.input.InputFactory_Package;
 with org.allbinary.logic.communication.log.LogUtil_Package;
+with org.allbinary.game.input.GameKeyFactory_Package; pragma Elaborate (org.allbinary.game.input.GameKeyFactory_Package);
+with org.allbinary.game.input.InputFactory_Package; pragma Elaborate (org.allbinary.game.input.InputFactory_Package);
+with org.allbinary.logic.NullUtil_Package; pragma Elaborate (org.allbinary.logic.NullUtil_Package);
 
 package body org.allbinary.game.input.GameKeyMappingFactory_Package is
 

@@ -4,6 +4,7 @@
 with org.allbinary.graphics.CustomGPoint_Package; use org.allbinary.graphics.CustomGPoint_Package;
 with org.allbinary.graphics.CustomGPoint_Package_References;
 with org.allbinary.graphics.GPoint_Package;
+with org.allbinary.graphics.CustomGPoint_Package; pragma Elaborate (org.allbinary.graphics.CustomGPoint_Package);
 
 package body org.allbinary.game.input.analog.AnalogLocationInput_Package is
 

@@ -33,6 +33,7 @@ with org.allbinary.logic.string_Id.StringMaker_Package;
 with org.allbinary.view.ViewPosition_Package;
 with org.allbinary.view.ViewPositionBase_Package;
 with org.allbinary.view.event.ViewPositionEvent_Package;
+with org.allbinary.view.ViewPosition_Package; pragma Elaborate (org.allbinary.view.ViewPosition_Package);
 
 package body org.allbinary.view.ViewPositionFactory_Package is
 

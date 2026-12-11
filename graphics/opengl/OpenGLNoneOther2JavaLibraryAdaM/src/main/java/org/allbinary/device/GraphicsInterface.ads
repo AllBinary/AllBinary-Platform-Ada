@@ -51,15 +51,15 @@ package org.allbinary.device.GraphicsInterface_Package is
    package Font_Package renames Standard.javax.microedition.lcdui.Font_Package;
    package FontDebugBase_Package renames Standard.org.allbinary.graphics.font.FontDebugBase_Package;
    package Reference_Types is
-   subtype Font_Access is javax.microedition.lcdui.Font_Package_References.Font_Access;
+   subtype Font_Access is Standard.javax.microedition.lcdui.Font_Package_References.Font_Access;
    use type Font_Access;
-   subtype Font_Access_Array is javax.microedition.lcdui.Font_Package_References.Font_Access_Array;
+   subtype Font_Access_Array is Standard.javax.microedition.lcdui.Font_Package_References.Font_Access_Array;
    use type Font_Access_Array;
-   subtype Font_Access_Array_Access is javax.microedition.lcdui.Font_Package_References.Font_Access_Array_Access;
+   subtype Font_Access_Array_Access is Standard.javax.microedition.lcdui.Font_Package_References.Font_Access_Array_Access;
    use type Font_Access_Array_Access;
-   subtype Font_Access_Array_Access_Array is javax.microedition.lcdui.Font_Package_References.Font_Access_Array_Access_Array;
+   subtype Font_Access_Array_Access_Array is Standard.javax.microedition.lcdui.Font_Package_References.Font_Access_Array_Access_Array;
    use type Font_Access_Array_Access_Array;
-   subtype Font_Access_Array_Access_Array_Access is javax.microedition.lcdui.Font_Package_References.Font_Access_Array_Access_Array_Access;
+   subtype Font_Access_Array_Access_Array_Access is Standard.javax.microedition.lcdui.Font_Package_References.Font_Access_Array_Access_Array_Access;
    use type Font_Access_Array_Access_Array_Access;
    subtype FontDebugBase_Access is org.allbinary.graphics.font.FontDebugBase_Package_References.FontDebugBase_Access;
    use type FontDebugBase_Access;

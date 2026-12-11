@@ -19,6 +19,7 @@ with javax.microedition.lcdui.Canvas_Package;
 with javax.microedition.lcdui.Displayable_Package;
 with org.allbinary.game.input.GameInputStrings_Package;
 with org.allbinary.game.input.InputProcessor_Package;
+with org.allbinary.game.input.InputProcessor_Package; pragma Elaborate (org.allbinary.game.input.InputProcessor_Package);
 
 package body org.allbinary.game.input.InputProcessorFactory_Package is
 

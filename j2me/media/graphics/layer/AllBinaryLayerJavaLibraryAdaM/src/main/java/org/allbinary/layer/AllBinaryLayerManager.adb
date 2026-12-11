@@ -52,6 +52,10 @@ with org.allbinary.thread.SynchObject_Package;
 with org.allbinary.TsUtil_Package;
 with org.allbinary.view.ViewPositionBase_Package;
 with org.allbinary.view.event.ViewPositionEvent_Package;
+with org.allbinary.layer.LayerManager_Package; pragma Elaborate (org.allbinary.layer.LayerManager_Package);
+with org.allbinary.layer.LayerManagerNoDebug_Package; pragma Elaborate (org.allbinary.layer.LayerManagerNoDebug_Package);
+with org.allbinary.layer.event.LayerManagerEvent_Package; pragma Elaborate (org.allbinary.layer.event.LayerManagerEvent_Package);
+with org.allbinary.layer.event.LayerManagerEventHandler_Package; pragma Elaborate (org.allbinary.layer.event.LayerManagerEventHandler_Package);
 
 package body org.allbinary.layer.AllBinaryLayerManager_Package is
 

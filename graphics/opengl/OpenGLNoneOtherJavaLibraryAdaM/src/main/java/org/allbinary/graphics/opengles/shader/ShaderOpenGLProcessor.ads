@@ -29,8 +29,7 @@ with Ada.Numerics.Long_Elementary_Functions;
 with Ada.Tags;
 with Ada.Text_IO;
 with AllBinary_Java; use AllBinary_Java;
-limited with javax.microedition.khronos.opengles.GL10_Package;
-with javax.microedition.khronos.opengles.GL10_Package_References;
+with javax.microedition.khronos.opengles.GL10_Package; use javax.microedition.khronos.opengles.GL10_Package;
 with org.allbinary.graphics.opengles.OpenGLProcessor_Package; use org.allbinary.graphics.opengles.OpenGLProcessor_Package;
 
 package org.allbinary.graphics.opengles.shader.ShaderOpenGLProcessor_Package is
@@ -38,16 +37,6 @@ package org.allbinary.graphics.opengles.shader.ShaderOpenGLProcessor_Package is
    package GL10_Package renames Standard.javax.microedition.khronos.opengles.GL10_Package;
    package OpenGLProcessor_Package renames Standard.org.allbinary.graphics.opengles.OpenGLProcessor_Package;
    package Reference_Types is
-   subtype GL10_Access is javax.microedition.khronos.opengles.GL10_Package_References.GL10_Access;
-   use type GL10_Access;
-   subtype GL10_Access_Array is javax.microedition.khronos.opengles.GL10_Package_References.GL10_Access_Array;
-   use type GL10_Access_Array;
-   subtype GL10_Access_Array_Access is javax.microedition.khronos.opengles.GL10_Package_References.GL10_Access_Array_Access;
-   use type GL10_Access_Array_Access;
-   subtype GL10_Access_Array_Access_Array is javax.microedition.khronos.opengles.GL10_Package_References.GL10_Access_Array_Access_Array;
-   use type GL10_Access_Array_Access_Array;
-   subtype GL10_Access_Array_Access_Array_Access is javax.microedition.khronos.opengles.GL10_Package_References.GL10_Access_Array_Access_Array_Access;
-   use type GL10_Access_Array_Access_Array_Access;
    end Reference_Types;
    use Reference_Types;
 

@@ -18,6 +18,7 @@ with org.allbinary.debug.DebugInterface_Package; use org.allbinary.debug.DebugIn
 with org.allbinary.debug.DebugInterface_Package_References;
 with org.allbinary.debug.DebugInterface_Package;
 with org.allbinary.debug.NoDebug_Package;
+with org.allbinary.debug.NoDebug_Package; pragma Elaborate (org.allbinary.debug.NoDebug_Package);
 
 package body org.allbinary.debug.DebugFactory_Package is
 

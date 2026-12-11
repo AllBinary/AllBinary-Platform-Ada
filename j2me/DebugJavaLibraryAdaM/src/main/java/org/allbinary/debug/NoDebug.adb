@@ -65,8 +65,11 @@ package body org.allbinary.debug.NoDebug_Package is
    end isRunning;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.debug.NoDebug_Package");
    SINGLETON := DebugInterface_Access (NoDebug_Package.Create);
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.debug.NoDebug_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.debug.NoDebug_Package;
 

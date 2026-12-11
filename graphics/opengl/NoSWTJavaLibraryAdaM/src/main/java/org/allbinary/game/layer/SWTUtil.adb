@@ -35,9 +35,12 @@ package body org.allbinary.game.layer.SWTUtil_Package is
 
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.game.layer.SWTUtil_Package");
    isSWT := False;
    SWT := To_Unbounded_String ("SWT");
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.game.layer.SWTUtil_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.game.layer.SWTUtil_Package;
 

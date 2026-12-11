@@ -38,6 +38,18 @@ with org.allbinary.logic.communication.log.LogUtil_Package;
 with org.allbinary.layer.NamedInterface_Package;
 with org.allbinary.graphics.paint.PaintableInterface_Package;
 with org.allbinary.layer.PositionInterface_Package;
+with org.allbinary.TsUtil_Package; pragma Elaborate (org.allbinary.TsUtil_Package);
+with org.allbinary.game.identification.BasicGroupFactory_Package; pragma Elaborate (org.allbinary.game.identification.BasicGroupFactory_Package);
+with org.allbinary.graphics.RectangleFactory_Package; pragma Elaborate (org.allbinary.graphics.RectangleFactory_Package);
+with org.allbinary.graphics.opengles.OpenGLFeatureUtil_Package; pragma Elaborate (org.allbinary.graphics.opengles.OpenGLFeatureUtil_Package);
+with org.allbinary.layer.Layer_Package; pragma Elaborate (org.allbinary.layer.Layer_Package);
+with org.allbinary.logic.string_Id.StringMaker_Package; pragma Elaborate (org.allbinary.logic.string_Id.StringMaker_Package);
+with org.allbinary.logic.string_Id.StringUtil_Package; pragma Elaborate (org.allbinary.logic.string_Id.StringUtil_Package);
+with org.allbinary.math.PositionStrings_Package; pragma Elaborate (org.allbinary.math.PositionStrings_Package);
+with org.allbinary.string_Id.CommonLabels_Package; pragma Elaborate (org.allbinary.string_Id.CommonLabels_Package);
+with org.allbinary.string_Id.CommonSeps_Package; pragma Elaborate (org.allbinary.string_Id.CommonSeps_Package);
+with org.allbinary.view.ViewPositionBase_Package; pragma Elaborate (org.allbinary.view.ViewPositionBase_Package);
+with org.allbinary.view.event.ViewPositionEvent_Package; pragma Elaborate (org.allbinary.view.event.ViewPositionEvent_Package);
 
 package body org.allbinary.layer.AllBinaryLayer_Package is
 
@@ -117,7 +129,7 @@ package body org.allbinary.layer.AllBinaryLayer_Package is
         AllBinaryLayer'Class (This).setHalfWidth ((Java_Shift_Right_Arithmetic (AllBinaryLayer'Class (This).getWidth, 1)));
         AllBinaryLayer'Class (This).setHalfHeight ((Java_Shift_Right_Arithmetic (AllBinaryLayer'Class (This).getHeight, 1)));
         This.viewPosition := viewPosition;
-        This.viewPosition.setAllbinaryLayer (AllBinaryLayer_Access'(This'Unchecked_Access));
+        This.viewPosition.setAllbinaryLayer (Java_Object_Access (AllBinaryLayer_Access'(This'Unchecked_Access)));
    end Initialize;
 
    function Create (name : Unbounded_String; rectangle_Param : access Rectangle_Package.Rectangle'Class; viewPosition_Param : access ViewPositionBase_Package.ViewPositionBase'Class) return AllBinaryLayer_Access is
@@ -203,7 +215,7 @@ package body org.allbinary.layer.AllBinaryLayer_Package is
 
    function getZ2 (This : in out AllBinaryLayer) return Integer is
    begin
-        return Integer (((Long_Long_Integer (AllBinaryLayer'Class (This).getZP)) + (AllBinaryLayer'Class (This).getDepth)));
+        return Integer (((Long_Long_Integer (Long_Long_Integer (AllBinaryLayer'Class (This).getZP))) + (AllBinaryLayer'Class (This).getDepth)));
    end getZ2;
 
    function getName (This : in out AllBinaryLayer) return Unbounded_String is

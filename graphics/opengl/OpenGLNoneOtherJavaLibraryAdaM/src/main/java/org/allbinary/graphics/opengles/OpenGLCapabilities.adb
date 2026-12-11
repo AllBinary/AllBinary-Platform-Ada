@@ -14,6 +14,7 @@
 
 
 with org.allbinary.logic.string_Id.StringUtil_Package; use org.allbinary.logic.string_Id.StringUtil_Package;
+with org.allbinary.logic.string_Id.StringUtil_Package; pragma Elaborate (org.allbinary.logic.string_Id.StringUtil_Package);
 
 package body org.allbinary.graphics.opengles.OpenGLCapabilities_Package is
 
@@ -98,8 +99,11 @@ package body org.allbinary.graphics.opengles.OpenGLCapabilities_Package is
    end initCapabilities;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.graphics.opengles.OpenGLCapabilities_Package");
    instance := OpenGLCapabilities_Package.Create;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.graphics.opengles.OpenGLCapabilities_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.graphics.opengles.OpenGLCapabilities_Package;
 

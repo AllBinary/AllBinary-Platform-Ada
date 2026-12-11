@@ -29,6 +29,8 @@ with org.allbinary.layer.PositionInterface_Package;
 with org.allbinary.graphics.Rectangle_Package;
 with org.allbinary.logic.string_Id.StringMaker_Package;
 with org.allbinary.view.event.ViewPositionEvent_Package;
+with org.allbinary.layer.AllBinaryLayer_Package; pragma Elaborate (org.allbinary.layer.AllBinaryLayer_Package);
+with org.allbinary.view.ViewPositionBase_Package; pragma Elaborate (org.allbinary.view.ViewPositionBase_Package);
 
 package body org.allbinary.view.ViewPosition_Package is
 
@@ -94,7 +96,7 @@ package body org.allbinary.view.ViewPosition_Package is
 
    function getZ2 (This : in out ViewPosition) return Integer is
    begin
-        return Integer (((Long_Long_Integer (ViewPosition'Class (This).getZ)) + (This.allbinaryLayer.getDepth)));
+        return Integer (((Long_Long_Integer (Long_Long_Integer (ViewPosition'Class (This).getZ))) + (This.allbinaryLayer.getDepth)));
    end getZ2;
 
    procedure setAllbinaryLayer (This : in out ViewPosition; allbinaryLayer_Param : access Java_Object'Class) is

@@ -69,6 +69,7 @@ package org.allbinary.graphics.opengles.shader.SimpleCompositeShaderUpdater_Pack
 
    procedure Initialize (This : in out SimpleCompositeShaderUpdater'Class; uniformBlockArray : Unbounded_String_Array_Access; uniformArray : Unbounded_String_Array_Access; attributeArray : Unbounded_String_Array_Access; attributeHandleArray : Integer_Array_Access);
    function Create (uniformBlockArray : Unbounded_String_Array_Access; uniformArray : Unbounded_String_Array_Access; attributeArray : Unbounded_String_Array_Access; attributeHandleArray : Integer_Array_Access) return SimpleCompositeShaderUpdater_Access;
+   function getInstance return CompositeShaderUpdater_Access renames CompositeShaderUpdater_Package.getInstance;
 
 end org.allbinary.graphics.opengles.shader.SimpleCompositeShaderUpdater_Package;
 

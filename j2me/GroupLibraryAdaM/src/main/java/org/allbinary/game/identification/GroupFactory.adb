@@ -22,17 +22,14 @@ with org.allbinary.util.BasicArrayList_Package_References;
 with org.allbinary.util.BasicArrayListD_Package; use org.allbinary.util.BasicArrayListD_Package;
 with org.allbinary.game.identification.Group_Package; use org.allbinary.game.identification.Group_Package;
 with org.allbinary.game.identification.Group_Package_References;
-with org.allbinary.util.ArrayUtil_Package;
 with org.allbinary.util.BasicArrayListS_Package;
-with org.allbinary.string_Id.CommonSeps_Package;
-with org.allbinary.logic.java.exception_Id.ExceptionUtil_Package;
 with org.allbinary.game.identification.Group_Package;
 with org.allbinary.game.identification.GroupInterface_Package;
-with org.allbinary.logic.communication.log.Log_Package;
-with org.allbinary.logic.communication.log.LogFormatUtil_Package;
-with org.allbinary.logic.math.MathUtil_Package;
-with org.allbinary.logic.NullUtil_Package;
-with org.allbinary.time.TimeStampUtil_Package;
+with org.allbinary.game.identification.Group_Package; pragma Elaborate (org.allbinary.game.identification.Group_Package);
+with org.allbinary.logic.communication.log.LogUtil_Package; pragma Elaborate (org.allbinary.logic.communication.log.LogUtil_Package);
+with org.allbinary.logic.string_Id.StringMaker_Package; pragma Elaborate (org.allbinary.logic.string_Id.StringMaker_Package);
+with org.allbinary.logic.string_Id.StringUtil_Package; pragma Elaborate (org.allbinary.logic.string_Id.StringUtil_Package);
+with org.allbinary.util.BasicArrayListD_Package; pragma Elaborate (org.allbinary.util.BasicArrayListD_Package);
 
 package body org.allbinary.game.identification.GroupFactory_Package is
 
@@ -126,7 +123,7 @@ package body org.allbinary.game.identification.GroupFactory_Package is
         This.index := 0;
         size := This.list.size;
         name := Null_Unbounded_String;
-        while (size) < (Integer (groups)) loop
+        while (size) < (Integer (Integer (groups))) loop
             name := stringUtil.EMPTY_STRING;
             if (size) < (nameArray'Length) then
                 name := nameArray (size);
@@ -134,7 +131,7 @@ package body org.allbinary.game.identification.GroupFactory_Package is
                 stringMaker.delete (0, stringMaker.length);
                 name := stringMaker.append (TEAM).appendint (size).toString;
             end if;
-            This.list.add (Java_Object_Access (Group_Package.Create (name, Short_Integer (((size) + (3))))));
+            This.list.add (Java_Object_Access (Group_Package.Create (name, Java_To_Short (Long_Long_Integer (((size) + (3)))))));
             size := size + 1;
         end loop;
    end init;
@@ -147,8 +144,11 @@ package body org.allbinary.game.identification.GroupFactory_Package is
    end getNextGroupByName;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.game.identification.GroupFactory_Package");
    instance := GroupFactory_Package.Create;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.game.identification.GroupFactory_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.game.identification.GroupFactory_Package;
 

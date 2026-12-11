@@ -35,8 +35,11 @@ package body org.allbinary.animation.caption.CaptionResources_Package is
 
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.animation.caption.CaptionResources_Package");
    RESOURCE := To_Unbounded_String ("/character_message_bubbled_box.png");
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.animation.caption.CaptionResources_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.animation.caption.CaptionResources_Package;
 

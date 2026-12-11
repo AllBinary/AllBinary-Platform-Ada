@@ -17,6 +17,8 @@ with javax.crypto.Cipher_Package; use javax.crypto.Cipher_Package;
 with javax.crypto.SecretKey_Package; use javax.crypto.SecretKey_Package;
 with org.allbinary.logic.java.byteutil.ByteUtil_Package; use org.allbinary.logic.java.byteutil.ByteUtil_Package;
 with org.allbinary.logic.java.byteutil.ByteUtil_Package_References;
+with org.allbinary.logic.java.byteutil.ByteUtil_Package; pragma Elaborate (org.allbinary.logic.java.byteutil.ByteUtil_Package);
+with org.allbinary.logic.system.security.crypt.jcehelper.BaseSecretComposite_Package; pragma Elaborate (org.allbinary.logic.system.security.crypt.jcehelper.BaseSecretComposite_Package);
 
 package body org.allbinary.logic.system.security.crypt.jcehelper.SecretComposite_Package is
 
@@ -81,7 +83,7 @@ package body org.allbinary.logic.system.security.crypt.jcehelper.SecretComposite
    begin
         for index in 0 .. (This.key'Length) - 1 loop
             value := This.key (index);
-            if ((Integer (value)) < (8)) and then ((Integer (value)) > (0)) then
+            if ((Integer (Integer (value))) < (8)) and then ((Integer (Integer (value))) > (0)) then
                 array_Id := This.byteUtil.xorByte (array_Id, Integer (value));
             end if;
         end loop;

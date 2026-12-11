@@ -29,9 +29,12 @@ package body org.bouncycastle.jce.provider.BouncyCastleProvider_Package is
    end setParameter;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.bouncycastle.jce.provider.BouncyCastleProvider_Package");
    info := To_Unbounded_String ("BouncyCastle Security Provider v1.41");
    PROVIDER_NAME := To_Unbounded_String ("BC");
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.bouncycastle.jce.provider.BouncyCastleProvider_Package", Java_Static_Initializer_Error);
 
 end org.bouncycastle.jce.provider.BouncyCastleProvider_Package;
 

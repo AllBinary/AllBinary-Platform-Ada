@@ -26,6 +26,10 @@ with org.allbinary.game.input.event.GameKeyEvent_Package_References;
 with org.allbinary.logic.util.event.AllBinaryEventObject_Package;
 with org.allbinary.string_Id.CommonStrings_Package;
 with org.allbinary.game.input.event.GameKeyEvent_Package;
+with org.allbinary.game.input.InputFactory_Package; pragma Elaborate (org.allbinary.game.input.InputFactory_Package);
+with org.allbinary.game.input.event.GameKeyEvent_Package; pragma Elaborate (org.allbinary.game.input.event.GameKeyEvent_Package);
+with org.allbinary.logic.NullUtil_Package; pragma Elaborate (org.allbinary.logic.NullUtil_Package);
+with org.allbinary.logic.communication.log.LogUtil_Package; pragma Elaborate (org.allbinary.logic.communication.log.LogUtil_Package);
 
 package body org.allbinary.game.input.event.GameKeyEventFactory_Package is
 

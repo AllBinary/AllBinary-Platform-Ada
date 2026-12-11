@@ -16,6 +16,7 @@
 with org.allbinary.animation.AnimationBehavior_Package; use org.allbinary.animation.AnimationBehavior_Package;
 with org.allbinary.animation.AnimationBehavior_Package_References;
 with org.allbinary.animation.AnimationBehavior_Package;
+with org.allbinary.animation.AnimationBehavior_Package; pragma Elaborate (org.allbinary.animation.AnimationBehavior_Package);
 
 package body org.allbinary.animation.AnimationBehaviorFactory_Package is
 
@@ -58,8 +59,11 @@ package body org.allbinary.animation.AnimationBehaviorFactory_Package is
    end getOrCreateInstance;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.animation.AnimationBehaviorFactory_Package");
    instance := AnimationBehaviorFactory_Package.Create;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.animation.AnimationBehaviorFactory_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.animation.AnimationBehaviorFactory_Package;
 

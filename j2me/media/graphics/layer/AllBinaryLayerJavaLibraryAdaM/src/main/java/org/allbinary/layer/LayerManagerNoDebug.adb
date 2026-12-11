@@ -35,6 +35,7 @@ with org.allbinary.thread.SynchObject_Package;
 with org.allbinary.TsUtil_Package;
 with org.allbinary.view.ViewPositionBase_Package;
 with org.allbinary.view.event.ViewPositionEvent_Package;
+with org.allbinary.layer.LayerManagerLoggingBase_Package; pragma Elaborate (org.allbinary.layer.LayerManagerLoggingBase_Package);
 
 package body org.allbinary.layer.LayerManagerNoDebug_Package is
 

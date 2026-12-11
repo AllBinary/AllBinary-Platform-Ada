@@ -17,66 +17,35 @@ with org.allbinary.game.configuration.GameConfigurationCentral_Package; use org.
 with org.allbinary.math.AngleFactory_Package; use org.allbinary.math.AngleFactory_Package;
 with org.allbinary.math.AngleInfo_Package; use org.allbinary.math.AngleInfo_Package;
 with org.allbinary.media.ScaleProperties_Package; use org.allbinary.media.ScaleProperties_Package;
-with org.allbinary.media.ScaleProperties_Package_References;
 with org.allbinary.animation.NullRotationAnimation_Package; use org.allbinary.animation.NullRotationAnimation_Package;
 with org.allbinary.animation.AnimationBehavior_Package; use org.allbinary.animation.AnimationBehavior_Package;
 with org.allbinary.animation.Animation_Package; use org.allbinary.animation.Animation_Package;
 with org.allbinary.animation.Animation_Package_References;
-with org.allbinary.util.ABHashtable_Package;
-with org.allbinary.logic.system.security.licensing.AbeClientInformationInterface_Package;
 with org.allbinary.math.Angle_Package;
 with org.allbinary.math.AngleIncrementInfo_Package;
 with org.allbinary.animation.Animation_Package;
 with org.allbinary.animation.AnimationBehavior_Package;
-with org.allbinary.util.ArrayUtil_Package;
-with org.allbinary.util.BasicArrayList_Package;
-with org.allbinary.graphics.color.BasicColor_Package;
-with org.allbinary.graphics.color.BasicColorSetUtil_Package;
-with org.allbinary.logic.java.character_Id.CharacterSet_Package;
 with org.allbinary.util.CircularIndexUtil_Package;
-with org.allbinary.string_Id.CommonSeps_Package;
-with org.allbinary.string_Id.CommonStrings_Package;
 with org.allbinary.direction.Direction_Package;
 with org.allbinary.direction.DirectionUtil_Package;
 with org.allbinary.direction.DirectionalInterface_Package;
-with org.allbinary.logic.java.exception_Id.ExceptionUtil_Package;
-with javax.microedition.lcdui.Font_Package;
 with org.allbinary.math.FrameUtil_Package;
-with javax.microedition.khronos.opengles.GL_Package;
-with org.allbinary.game.configuration.GameConfiguration_Package;
-with org.allbinary.logic.system.os.GenericOperatingSystem_Package;
-with javax.microedition.lcdui.Graphics_Package;
-with javax.microedition.lcdui.Image_Package;
 with org.allbinary.animation.IndexedAnimation_Package;
 with org.allbinary.animation.IndexedAnimationInterface_Package;
-with org.allbinary.logic.communication.log.Log_Package;
-with org.allbinary.logic.communication.log.LogFormatUtil_Package;
-with org.allbinary.logic.communication.log.LogUtil_Package;
-with org.allbinary.logic.math.MathUtil_Package;
-with org.allbinary.math.NamedAngle_Package;
 with org.allbinary.animation.NullRotationAnimation_Package;
-with org.allbinary.logic.NullUtil_Package;
 with org.allbinary.animation.RotationAnimation_Package;
 with org.allbinary.animation.RotationAnimationInterface_Package;
-with org.allbinary.logic.string_Id.StringMaker_Package;
-with org.allbinary.logic.string_Id.StringUtil_Package;
-with org.allbinary.time.TimeStampUtil_Package;
+with org.allbinary.animation.AnimationBehavior_Package; pragma Elaborate (org.allbinary.animation.AnimationBehavior_Package);
+with org.allbinary.animation.NullRotationAnimation_Package; pragma Elaborate (org.allbinary.animation.NullRotationAnimation_Package);
+with org.allbinary.game.configuration.GameConfigurationCentral_Package; pragma Elaborate (org.allbinary.game.configuration.GameConfigurationCentral_Package);
+with org.allbinary.math.AngleFactory_Package; pragma Elaborate (org.allbinary.math.AngleFactory_Package);
+with org.allbinary.math.AngleInfo_Package; pragma Elaborate (org.allbinary.math.AngleInfo_Package);
 
 package body org.allbinary.animation.RotationAnimationFactory_Package is
 
    package GameConfigurationCentral_Package renames Standard.org.allbinary.game.configuration.GameConfigurationCentral_Package;
    package AngleFactory_Package renames Standard.org.allbinary.math.AngleFactory_Package;
    package AngleInfo_Package renames Standard.org.allbinary.math.AngleInfo_Package;
-   subtype ScaleProperties_Access is org.allbinary.media.ScaleProperties_Package_References.ScaleProperties_Access;
-   function "=" (Left, Right : ScaleProperties_Access) return Boolean renames org.allbinary.media.ScaleProperties_Package_References."=";
-   subtype ScaleProperties_Access_Array is org.allbinary.media.ScaleProperties_Package_References.ScaleProperties_Access_Array;
-   function "=" (Left, Right : ScaleProperties_Access_Array) return Boolean renames org.allbinary.media.ScaleProperties_Package_References."=";
-   subtype ScaleProperties_Access_Array_Access is org.allbinary.media.ScaleProperties_Package_References.ScaleProperties_Access_Array_Access;
-   function "=" (Left, Right : ScaleProperties_Access_Array_Access) return Boolean renames org.allbinary.media.ScaleProperties_Package_References."=";
-   subtype ScaleProperties_Access_Array_Access_Array is org.allbinary.media.ScaleProperties_Package_References.ScaleProperties_Access_Array_Access_Array;
-   function "=" (Left, Right : ScaleProperties_Access_Array_Access_Array) return Boolean renames org.allbinary.media.ScaleProperties_Package_References."=";
-   subtype ScaleProperties_Access_Array_Access_Array_Access is org.allbinary.media.ScaleProperties_Package_References.ScaleProperties_Access_Array_Access_Array_Access;
-   function "=" (Left, Right : ScaleProperties_Access_Array_Access_Array_Access) return Boolean renames org.allbinary.media.ScaleProperties_Package_References."=";
    subtype Animation_Access is org.allbinary.animation.Animation_Package_References.Animation_Access;
    function "=" (Left, Right : Animation_Access) return Boolean renames org.allbinary.animation.Animation_Package_References."=";
    subtype Animation_Access_Array is org.allbinary.animation.Animation_Package_References.Animation_Access_Array;
@@ -99,7 +68,7 @@ package body org.allbinary.animation.RotationAnimationFactory_Package is
       totalAngle : Short_Integer;
    begin
         totalAngle := AngleFactory_Package.getInstance.TOTAL_ANGLE;
-        return RotationAnimationFactory_Package.Create (totalAngle, Short_Integer (((Integer (totalAngle)) / (GameConfigurationCentral_Package.getInstance.getGameControlFidelity))));
+        return RotationAnimationFactory_Package.Create (totalAngle, Java_To_Short (Long_Long_Integer (((Integer (Integer (totalAngle))) / (GameConfigurationCentral_Package.getInstance.getGameControlFidelity)))));
    end createFactory;
 
    procedure Initialize (This : in out RotationAnimationFactory'Class; totalAngle : Short_Integer; angleIncrement : Short_Integer) is

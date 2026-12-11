@@ -15,6 +15,7 @@
 
 with javax.microedition.lcdui.Canvas_Package; use javax.microedition.lcdui.Canvas_Package;
 with javax.microedition.lcdui.Displayable_Package;
+with javax.microedition.lcdui.Canvas_Package; pragma Elaborate (javax.microedition.lcdui.Canvas_Package);
 
 package body org.allbinary.game.input.GameKeyUtil_Package is
 

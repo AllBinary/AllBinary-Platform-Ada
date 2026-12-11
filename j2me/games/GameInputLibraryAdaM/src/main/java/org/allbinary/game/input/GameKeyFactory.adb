@@ -25,6 +25,11 @@ with org.allbinary.game.input.GameKey_Package;
 with org.allbinary.game.input.Input_Package;
 with org.allbinary.game.input.InputFactory_Package;
 with org.allbinary.logic.communication.log.LogUtil_Package;
+with javax.microedition.lcdui.Canvas_Package; pragma Elaborate (javax.microedition.lcdui.Canvas_Package);
+with org.allbinary.game.input.GameKey_Package; pragma Elaborate (org.allbinary.game.input.GameKey_Package);
+with org.allbinary.game.input.InputFactory_Package; pragma Elaborate (org.allbinary.game.input.InputFactory_Package);
+with org.allbinary.logic.NullUtil_Package; pragma Elaborate (org.allbinary.logic.NullUtil_Package);
+with org.allbinary.string_Id.CommonPhoneStrings_Package; pragma Elaborate (org.allbinary.string_Id.CommonPhoneStrings_Package);
 
 package body org.allbinary.game.input.GameKeyFactory_Package is
 

@@ -41,10 +41,8 @@ with Ada.Numerics.Long_Elementary_Functions;
 with Ada.Tags;
 with Ada.Text_IO;
 with AllBinary_Java; use AllBinary_Java;
-limited with org.allbinary.animation.Animation_Package;
-with org.allbinary.animation.Animation_Package_References;
-limited with org.allbinary.animation.AnimationBehaviorFactory_Package;
-with org.allbinary.animation.AnimationBehaviorFactory_Package_References;
+with org.allbinary.animation.Animation_Package; use org.allbinary.animation.Animation_Package;
+with org.allbinary.animation.AnimationBehaviorFactory_Package; use org.allbinary.animation.AnimationBehaviorFactory_Package;
 with org.allbinary.animation.AnimationInterfaceFactoryInterface_Package; use org.allbinary.animation.AnimationInterfaceFactoryInterface_Package;
 with org.allbinary.animation.compound.CompoundAnimationInterfaceFactory_Package; use org.allbinary.animation.compound.CompoundAnimationInterfaceFactory_Package;
 
@@ -54,26 +52,6 @@ package org.allbinary.animation.compound.AutoCompoundRotationAnimationInterfaceF
    package AnimationBehaviorFactory_Package renames Standard.org.allbinary.animation.AnimationBehaviorFactory_Package;
    package AnimationInterfaceFactoryInterface_Package renames Standard.org.allbinary.animation.AnimationInterfaceFactoryInterface_Package;
    package Reference_Types is
-   subtype Animation_Access is org.allbinary.animation.Animation_Package_References.Animation_Access;
-   use type Animation_Access;
-   subtype Animation_Access_Array is org.allbinary.animation.Animation_Package_References.Animation_Access_Array;
-   use type Animation_Access_Array;
-   subtype Animation_Access_Array_Access is org.allbinary.animation.Animation_Package_References.Animation_Access_Array_Access;
-   use type Animation_Access_Array_Access;
-   subtype Animation_Access_Array_Access_Array is org.allbinary.animation.Animation_Package_References.Animation_Access_Array_Access_Array;
-   use type Animation_Access_Array_Access_Array;
-   subtype Animation_Access_Array_Access_Array_Access is org.allbinary.animation.Animation_Package_References.Animation_Access_Array_Access_Array_Access;
-   use type Animation_Access_Array_Access_Array_Access;
-   subtype AnimationBehaviorFactory_Access is org.allbinary.animation.AnimationBehaviorFactory_Package_References.AnimationBehaviorFactory_Access;
-   use type AnimationBehaviorFactory_Access;
-   subtype AnimationBehaviorFactory_Access_Array is org.allbinary.animation.AnimationBehaviorFactory_Package_References.AnimationBehaviorFactory_Access_Array;
-   use type AnimationBehaviorFactory_Access_Array;
-   subtype AnimationBehaviorFactory_Access_Array_Access is org.allbinary.animation.AnimationBehaviorFactory_Package_References.AnimationBehaviorFactory_Access_Array_Access;
-   use type AnimationBehaviorFactory_Access_Array_Access;
-   subtype AnimationBehaviorFactory_Access_Array_Access_Array is org.allbinary.animation.AnimationBehaviorFactory_Package_References.AnimationBehaviorFactory_Access_Array_Access_Array;
-   use type AnimationBehaviorFactory_Access_Array_Access_Array;
-   subtype AnimationBehaviorFactory_Access_Array_Access_Array_Access is org.allbinary.animation.AnimationBehaviorFactory_Package_References.AnimationBehaviorFactory_Access_Array_Access_Array_Access;
-   use type AnimationBehaviorFactory_Access_Array_Access_Array_Access;
    end Reference_Types;
    use Reference_Types;
 

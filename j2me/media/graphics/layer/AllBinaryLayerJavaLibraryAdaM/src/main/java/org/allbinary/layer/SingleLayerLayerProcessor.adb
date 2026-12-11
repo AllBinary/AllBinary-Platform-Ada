@@ -51,6 +51,8 @@ with org.allbinary.thread.SynchObject_Package;
 with org.allbinary.TsUtil_Package;
 with org.allbinary.view.ViewPositionBase_Package;
 with org.allbinary.view.event.ViewPositionEvent_Package;
+with org.allbinary.layer.LayerProcessor_Package; pragma Elaborate (org.allbinary.layer.LayerProcessor_Package);
+with org.allbinary.layer.SingleLayerLayerManager_Package; pragma Elaborate (org.allbinary.layer.SingleLayerLayerManager_Package);
 
 package body org.allbinary.layer.SingleLayerLayerProcessor_Package is
 

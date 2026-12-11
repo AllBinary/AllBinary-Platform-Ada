@@ -36,15 +36,15 @@ package org.allbinary.image.opengles.OpenGLSurfaceChangedInterface_Package is
 
    package GL_Package renames Standard.javax.microedition.khronos.opengles.GL_Package;
    package Reference_Types is
-   subtype GL_Access is javax.microedition.khronos.opengles.GL_Package_References.GL_Access;
+   subtype GL_Access is Standard.javax.microedition.khronos.opengles.GL_Package_References.GL_Access;
    use type GL_Access;
-   subtype GL_Access_Array is javax.microedition.khronos.opengles.GL_Package_References.GL_Access_Array;
+   subtype GL_Access_Array is Standard.javax.microedition.khronos.opengles.GL_Package_References.GL_Access_Array;
    use type GL_Access_Array;
-   subtype GL_Access_Array_Access is javax.microedition.khronos.opengles.GL_Package_References.GL_Access_Array_Access;
+   subtype GL_Access_Array_Access is Standard.javax.microedition.khronos.opengles.GL_Package_References.GL_Access_Array_Access;
    use type GL_Access_Array_Access;
-   subtype GL_Access_Array_Access_Array is javax.microedition.khronos.opengles.GL_Package_References.GL_Access_Array_Access_Array;
+   subtype GL_Access_Array_Access_Array is Standard.javax.microedition.khronos.opengles.GL_Package_References.GL_Access_Array_Access_Array;
    use type GL_Access_Array_Access_Array;
-   subtype GL_Access_Array_Access_Array_Access is javax.microedition.khronos.opengles.GL_Package_References.GL_Access_Array_Access_Array_Access;
+   subtype GL_Access_Array_Access_Array_Access is Standard.javax.microedition.khronos.opengles.GL_Package_References.GL_Access_Array_Access_Array_Access;
    use type GL_Access_Array_Access_Array_Access;
    end Reference_Types;
    use Reference_Types;

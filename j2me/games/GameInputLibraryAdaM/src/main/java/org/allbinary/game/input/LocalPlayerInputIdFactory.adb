@@ -21,6 +21,9 @@ with org.allbinary.game.input.analog.AnalogLocationInput_Package;
 with org.allbinary.util.BasicArrayList_Package;
 with org.allbinary.graphics.CustomGPoint_Package;
 with org.allbinary.graphics.GPoint_Package;
+with org.allbinary.game.input.analog.AnalogLocationInputFactory_Package; pragma Elaborate (org.allbinary.game.input.analog.AnalogLocationInputFactory_Package);
+with org.allbinary.logic.communication.log.LogUtil_Package; pragma Elaborate (org.allbinary.logic.communication.log.LogUtil_Package);
+with org.allbinary.logic.string_Id.StringMaker_Package; pragma Elaborate (org.allbinary.logic.string_Id.StringMaker_Package);
 
 package body org.allbinary.game.input.LocalPlayerInputIdFactory_Package is
 

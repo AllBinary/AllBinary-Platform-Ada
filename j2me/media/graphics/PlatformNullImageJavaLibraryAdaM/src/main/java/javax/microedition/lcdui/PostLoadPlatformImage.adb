@@ -13,9 +13,9 @@
 --  Generated Code Do Not Modify
 
 
-with javax.microedition.lcdui.Font_Package;
 with javax.microedition.lcdui.Graphics_Package;
 with javax.microedition.lcdui.Image_Package;
+with javax.microedition.lcdui.PlatformImage_Package; pragma Elaborate (javax.microedition.lcdui.PlatformImage_Package);
 
 package body javax.microedition.lcdui.PostLoadPlatformImage_Package is
 
@@ -44,8 +44,11 @@ package body javax.microedition.lcdui.PostLoadPlatformImage_Package is
    end getInstance;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("javax.microedition.lcdui.PostLoadPlatformImage_Package");
    instance := PostLoadPlatformImage_Package.Create;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("javax.microedition.lcdui.PostLoadPlatformImage_Package", Java_Static_Initializer_Error);
 
 end javax.microedition.lcdui.PostLoadPlatformImage_Package;
 

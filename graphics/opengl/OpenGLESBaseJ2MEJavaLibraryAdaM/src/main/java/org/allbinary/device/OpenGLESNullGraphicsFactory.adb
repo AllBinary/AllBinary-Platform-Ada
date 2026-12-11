@@ -12,6 +12,7 @@ with org.allbinary.device.GraphicsInterface_Package;
 with org.allbinary.device.OpenGLESGraphics_Package;
 with org.allbinary.image.opengles.OpenGLSurfaceChangedInterface_Package;
 with org.allbinary.logic.string_Id.StringMaker_Package;
+with org.allbinary.device.OpenGLESGraphics_Package; pragma Elaborate (org.allbinary.device.OpenGLESGraphics_Package);
 
 package body org.allbinary.device.OpenGLESNullGraphicsFactory_Package is
 
@@ -49,8 +50,11 @@ package body org.allbinary.device.OpenGLESNullGraphicsFactory_Package is
    end getInstance;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.device.OpenGLESNullGraphicsFactory_Package");
    instance := OpenGLESGraphics_Package.Create;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.device.OpenGLESNullGraphicsFactory_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.device.OpenGLESNullGraphicsFactory_Package;
 

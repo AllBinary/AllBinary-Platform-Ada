@@ -21,6 +21,7 @@ with org.allbinary.layer.event.ScrollMapEvent_Package; use org.allbinary.layer.e
 with org.allbinary.util.BasicArrayList_Package;
 with org.allbinary.layer.event.ScrollMapEvent_Package;
 with org.allbinary.layer.event.ScrollMapEventListenerInterface_Package;
+with org.allbinary.logic.util.event.handler.BasicEventHandler_Package; pragma Elaborate (org.allbinary.logic.util.event.handler.BasicEventHandler_Package);
 
 package body org.allbinary.layer.event.ScrollMapEventHandler_Package is
 

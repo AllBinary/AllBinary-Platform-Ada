@@ -33,6 +33,9 @@ with org.allbinary.graphics.RelativeRelationship_Package;
 with org.allbinary.logic.string_Id.StringMaker_Package;
 with org.allbinary.view.ViewPositionBase_Package;
 with org.allbinary.view.event.ViewPositionEvent_Package;
+with org.allbinary.graphics.PointFactory_Package; pragma Elaborate (org.allbinary.graphics.PointFactory_Package);
+with org.allbinary.layer.relationship.RelativeLayerRelationship_Package; pragma Elaborate (org.allbinary.layer.relationship.RelativeLayerRelationship_Package);
+with org.allbinary.util.BasicArrayListUtil_Package; pragma Elaborate (org.allbinary.util.BasicArrayListUtil_Package);
 
 package body org.allbinary.layer.relationship.MiddleRelativeLayerRelationship_Package is
 

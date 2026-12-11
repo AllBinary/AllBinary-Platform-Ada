@@ -16,6 +16,7 @@
 with javax.microedition.lcdui.Graphics_Package; use javax.microedition.lcdui.Graphics_Package;
 with org.allbinary.logic.communication.log.LogUtil_Package;
 with org.allbinary.logic.string_Id.StringMaker_Package;
+with org.allbinary.layer.Layer_Package; pragma Elaborate (org.allbinary.layer.Layer_Package);
 
 package body org.allbinary.layer.NullLayer_Package is
 

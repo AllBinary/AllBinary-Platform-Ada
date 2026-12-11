@@ -23,6 +23,8 @@ with org.allbinary.util.BasicArrayList_Package;
 with org.allbinary.graphics.CustomGPoint_Package;
 with org.allbinary.graphics.GPoint_Package;
 with org.allbinary.layer.LayerManager_Package;
+with org.allbinary.android.input.motion.AnalogControllerVisitor_Package; pragma Elaborate (org.allbinary.android.input.motion.AnalogControllerVisitor_Package);
+with org.allbinary.game.input.analog.AnalogLocationInputFactory_Package; pragma Elaborate (org.allbinary.game.input.analog.AnalogLocationInputFactory_Package);
 
 package body org.allbinary.android.input.motion.SingleAnalogControllerVisitor_Package is
 

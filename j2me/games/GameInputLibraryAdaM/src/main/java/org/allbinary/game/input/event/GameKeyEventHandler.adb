@@ -42,6 +42,11 @@ with org.allbinary.game.input.event.PressGameKeyEventListenerInterface_Package;
 with org.allbinary.game.input.event.UpGameKeyEventHandler_Package;
 with org.allbinary.game.input.event.UpGameKeyEventHandlerBase_Package;
 with org.allbinary.game.input.event.UpGameKeyEventListenerInterface_Package;
+with org.allbinary.game.input.event.DownGameKeyEventHandler_Package; pragma Elaborate (org.allbinary.game.input.event.DownGameKeyEventHandler_Package);
+with org.allbinary.game.input.event.PressGameKeyEventHandler_Package; pragma Elaborate (org.allbinary.game.input.event.PressGameKeyEventHandler_Package);
+with org.allbinary.game.input.event.UpGameKeyEventHandler_Package; pragma Elaborate (org.allbinary.game.input.event.UpGameKeyEventHandler_Package);
+with org.allbinary.logic.communication.log.LogUtil_Package; pragma Elaborate (org.allbinary.logic.communication.log.LogUtil_Package);
+with org.allbinary.string_Id.CommonStrings_Package; pragma Elaborate (org.allbinary.string_Id.CommonStrings_Package);
 
 package body org.allbinary.game.input.event.GameKeyEventHandler_Package is
 
