@@ -27,6 +27,11 @@ with org.allbinary.logic.system.hardware.HardwareInterface_Package_References;
 with org.allbinary.logic.system.hardware.HardwareFactory_Package; use org.allbinary.logic.system.hardware.HardwareFactory_Package;
 with org.allbinary.logic.system.hardware.HardwareInterface_Package;
 with org.allbinary.logic.system.hardware.NoHardware_Package;
+with org.allbinary.logic.communication.log.LogUtil_Package; pragma Elaborate (org.allbinary.logic.communication.log.LogUtil_Package);
+with org.allbinary.logic.string_Id.StringMaker_Package; pragma Elaborate (org.allbinary.logic.string_Id.StringMaker_Package);
+with org.allbinary.logic.string_Id.StringUtil_Package; pragma Elaborate (org.allbinary.logic.string_Id.StringUtil_Package);
+with org.allbinary.logic.system.hardware.NoHardware_Package; pragma Elaborate (org.allbinary.logic.system.hardware.NoHardware_Package);
+with org.allbinary.string_Id.CommonStrings_Package; pragma Elaborate (org.allbinary.string_Id.CommonStrings_Package);
 
 package body org.allbinary.logic.system.hardware.SystemHardwareFactory_Package is
 
@@ -125,7 +130,7 @@ package body org.allbinary.logic.system.hardware.SystemHardwareFactory_Package i
         systemHardwareFactory_Var := SystemHardwareFactory_Package.getInstance;
         osBuffer := StringMaker_Package.Create;
         osBuffer.append (To_Unbounded_String ("Hardware Info: " & ASCII.LF & ""));
-        if (systemHardwareFactory_Var.hardwareInterface) /= (null) then
+        if Java_Object_Access (systemHardwareFactory_Var.hardwareInterface) /= null then
             osBuffer.append (Java_Object'Class (systemHardwareFactory_Var.hardwareInterface.all).toString);
         else
             osBuffer.append (StringUtil_Package.getInstance.NULL_STRING);

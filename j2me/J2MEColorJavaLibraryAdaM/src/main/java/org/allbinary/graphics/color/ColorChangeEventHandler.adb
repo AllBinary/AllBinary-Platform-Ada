@@ -14,6 +14,7 @@
 
 
 with org.allbinary.logic.util.event.handler.BasicEventHandler_Package; use org.allbinary.logic.util.event.handler.BasicEventHandler_Package;
+with org.allbinary.logic.util.event.handler.BasicEventHandler_Package; pragma Elaborate (org.allbinary.logic.util.event.handler.BasicEventHandler_Package);
 
 package body org.allbinary.graphics.color.ColorChangeEventHandler_Package is
 

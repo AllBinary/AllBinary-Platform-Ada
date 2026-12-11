@@ -52,6 +52,22 @@ with org.allbinary.game.configuration.feature.Feature_Package;
 with javax.microedition.lcdui.Font_Package;
 with org.allbinary.graphics.opengles.OpenGLFeature_Package;
 with org.allbinary.graphics.displayable.ScalableListener_Package;
+with org.allbinary.AndroidUtil_Package; pragma Elaborate (org.allbinary.AndroidUtil_Package);
+with org.allbinary.game.configuration.feature.Features_Package; pragma Elaborate (org.allbinary.game.configuration.feature.Features_Package);
+with org.allbinary.graphics.displayable.BaseScalable_Package; pragma Elaborate (org.allbinary.graphics.displayable.BaseScalable_Package);
+with org.allbinary.graphics.displayable.event.DisplayChangeEvent_Package; pragma Elaborate (org.allbinary.graphics.displayable.event.DisplayChangeEvent_Package);
+with org.allbinary.graphics.displayable.event.DisplayChangeEventHandler_Package; pragma Elaborate (org.allbinary.graphics.displayable.event.DisplayChangeEventHandler_Package);
+with org.allbinary.graphics.displayable.event.LastDisplayChangeEventHandler_Package; pragma Elaborate (org.allbinary.graphics.displayable.event.LastDisplayChangeEventHandler_Package);
+with org.allbinary.graphics.opengles.OpenGLFeatureFactory_Package; pragma Elaborate (org.allbinary.graphics.opengles.OpenGLFeatureFactory_Package);
+with org.allbinary.graphics.threed.SWTJOGLProcessor_Package; pragma Elaborate (org.allbinary.graphics.threed.SWTJOGLProcessor_Package);
+with org.allbinary.logic.communication.log.LogUtil_Package; pragma Elaborate (org.allbinary.logic.communication.log.LogUtil_Package);
+with org.allbinary.logic.communication.log.PreLogUtil_Package; pragma Elaborate (org.allbinary.logic.communication.log.PreLogUtil_Package);
+with org.allbinary.logic.string_Id.StringMaker_Package; pragma Elaborate (org.allbinary.logic.string_Id.StringMaker_Package);
+with org.allbinary.logic.system.os.OperatingSystemFactory_Package; pragma Elaborate (org.allbinary.logic.system.os.OperatingSystemFactory_Package);
+with org.allbinary.string_Id.CommonLabels_Package; pragma Elaborate (org.allbinary.string_Id.CommonLabels_Package);
+with org.allbinary.string_Id.CommonSeps_Package; pragma Elaborate (org.allbinary.string_Id.CommonSeps_Package);
+with org.allbinary.string_Id.CommonStrings_Package; pragma Elaborate (org.allbinary.string_Id.CommonStrings_Package);
+with org.allbinary.util.BasicArrayListD_Package; pragma Elaborate (org.allbinary.util.BasicArrayListD_Package);
 
 package body org.allbinary.graphics.displayable.DisplayInfoSingleton_Package is
 

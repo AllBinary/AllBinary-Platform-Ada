@@ -20,6 +20,8 @@ with org.allbinary.business.user.role.BasicUserRoleFactory_Package; use org.allb
 with org.allbinary.util.BasicArrayListS_Package;
 with org.allbinary.business.user.role.BasicUserRole_Package;
 with org.allbinary.business.user.role.BasicUserRoleFactory_Package;
+with org.allbinary.business.user.role.BasicUserRoleFactory_Package; pragma Elaborate (org.allbinary.business.user.role.BasicUserRoleFactory_Package);
+with org.allbinary.util.BasicArrayListD_Package; pragma Elaborate (org.allbinary.util.BasicArrayListD_Package);
 
 package body org.allbinary.business.user.role.AdminRoleFactory_Package is
 

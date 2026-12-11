@@ -30,6 +30,14 @@ with org.allbinary.game.configuration.GameConfiguration_Package; use org.allbina
 with org.allbinary.game.configuration.GameConfiguration_Package_References;
 with org.allbinary.game.configuration.persistance.BasicPersitance_Package;
 with org.allbinary.game.configuration.GameConfiguration_Package;
+with org.allbinary.game.configuration.GameConfiguration_Package; pragma Elaborate (org.allbinary.game.configuration.GameConfiguration_Package);
+with org.allbinary.game.configuration.persistance.GameConfigurationPersistanceSingleton_Package; pragma Elaborate (org.allbinary.game.configuration.persistance.GameConfigurationPersistanceSingleton_Package);
+with org.allbinary.logic.NullUtil_Package; pragma Elaborate (org.allbinary.logic.NullUtil_Package);
+with org.allbinary.logic.communication.log.LogUtil_Package; pragma Elaborate (org.allbinary.logic.communication.log.LogUtil_Package);
+with org.allbinary.logic.math.SmallIntegerSingletonFactory_Package; pragma Elaborate (org.allbinary.logic.math.SmallIntegerSingletonFactory_Package);
+with org.allbinary.logic.string_Id.StringMaker_Package; pragma Elaborate (org.allbinary.logic.string_Id.StringMaker_Package);
+with org.allbinary.string_Id.CommonSeps_Package; pragma Elaborate (org.allbinary.string_Id.CommonSeps_Package);
+with org.allbinary.string_Id.CommonStrings_Package; pragma Elaborate (org.allbinary.string_Id.CommonStrings_Package);
 
 package body org.allbinary.game.configuration.GameConfigurationCentral_Package is
 

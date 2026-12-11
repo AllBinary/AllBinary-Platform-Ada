@@ -17,6 +17,8 @@ with org.allbinary.util.ABHashtable_Package;
 
 package body org.allbinary.game.configuration.feature.GameFeature_Package is
 
+   pragma Suppress (Elaboration_Check);
+
    procedure Initialize_Fields (This : in out GameFeature'Class) is
    begin
       null;

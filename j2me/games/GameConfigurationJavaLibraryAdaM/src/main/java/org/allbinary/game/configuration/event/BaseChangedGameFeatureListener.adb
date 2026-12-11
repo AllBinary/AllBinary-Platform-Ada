@@ -41,8 +41,16 @@ with org.allbinary.game.configuration.event.GameFeatureEvent_Package;
 with javax.microedition.lcdui.Image_Package;
 with javax.microedition.lcdui.Item_Package;
 with org.allbinary.TsUtil_Package;
+with org.allbinary.logic.communication.log.ForcedLogUtil_Package; pragma Elaborate (org.allbinary.logic.communication.log.ForcedLogUtil_Package);
+with org.allbinary.logic.communication.log.LogUtil_Package; pragma Elaborate (org.allbinary.logic.communication.log.LogUtil_Package);
+with org.allbinary.logic.string_Id.StringMaker_Package; pragma Elaborate (org.allbinary.logic.string_Id.StringMaker_Package);
+with org.allbinary.logic.string_Id.StringUtil_Package; pragma Elaborate (org.allbinary.logic.string_Id.StringUtil_Package);
+with org.allbinary.string_Id.CommonStrings_Package; pragma Elaborate (org.allbinary.string_Id.CommonStrings_Package);
+with org.allbinary.util.BasicArrayListD_Package; pragma Elaborate (org.allbinary.util.BasicArrayListD_Package);
 
 package body org.allbinary.game.configuration.event.BaseChangedGameFeatureListener_Package is
+
+   pragma Suppress (Elaboration_Check);
 
    package Features_Package renames Standard.org.allbinary.game.configuration.feature.Features_Package;
    package ForcedLogUtil_Package renames Standard.org.allbinary.logic.communication.log.ForcedLogUtil_Package;

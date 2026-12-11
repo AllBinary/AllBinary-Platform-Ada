@@ -15,16 +15,13 @@
 
 with org.allbinary.logic.string_Id.StringUtil_Package; use org.allbinary.logic.string_Id.StringUtil_Package;
 with org.allbinary.media.audio.NoPlayer_Package; use org.allbinary.media.audio.NoPlayer_Package;
-with org.allbinary.util.ArrayUtil_Package;
-with org.allbinary.util.BasicArrayList_Package;
 with org.allbinary.media.audio.BasicPlayer_Package;
-with org.allbinary.string_Id.CommonStrings_Package;
-with javax.microedition.media.Control_Package;
-with org.allbinary.logic.math.MathUtil_Package;
 with org.allbinary.media.audio.NoPlayer_Package;
 with javax.microedition.media.Player_Package;
-with javax.microedition.media.PlayerListener_Package;
 with org.allbinary.media.audio.SoundInterface_Package;
+with org.allbinary.logic.string_Id.StringUtil_Package; pragma Elaborate (org.allbinary.logic.string_Id.StringUtil_Package);
+with org.allbinary.media.audio.NoPlayer_Package; pragma Elaborate (org.allbinary.media.audio.NoPlayer_Package);
+with org.allbinary.media.audio.Sound_Package; pragma Elaborate (org.allbinary.media.audio.Sound_Package);
 
 package body org.allbinary.media.audio.NoSound_Package is
 
@@ -54,8 +51,11 @@ package body org.allbinary.media.audio.NoSound_Package is
    end Create;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.media.audio.NoSound_Package");
    instance := NoSound_Package.Create;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.media.audio.NoSound_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.media.audio.NoSound_Package;
 

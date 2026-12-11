@@ -40,6 +40,15 @@ with org.allbinary.thread.PriorityRunnable_Package;
 with org.allbinary.thread.ThreadObjectUtil_Package;
 with org.allbinary.thread.ThreadPoolStrings_Package;
 with org.allbinary.thread.PriorityRunnable_Package_References;
+with org.allbinary.logic.communication.log.LogUtil_Package; pragma Elaborate (org.allbinary.logic.communication.log.LogUtil_Package);
+with org.allbinary.logic.string_Id.StringMaker_Package; pragma Elaborate (org.allbinary.logic.string_Id.StringMaker_Package);
+with org.allbinary.string_Id.CommonStrings_Package; pragma Elaborate (org.allbinary.string_Id.CommonStrings_Package);
+with org.allbinary.thread.NullRunnable_Package; pragma Elaborate (org.allbinary.thread.NullRunnable_Package);
+with org.allbinary.thread.PooledThread_Package; pragma Elaborate (org.allbinary.thread.PooledThread_Package);
+with org.allbinary.thread.ThreadObjectUtil_Package; pragma Elaborate (org.allbinary.thread.ThreadObjectUtil_Package);
+with org.allbinary.thread.ThreadPoolStrings_Package; pragma Elaborate (org.allbinary.thread.ThreadPoolStrings_Package);
+with org.allbinary.util.BasicArrayListD_Package; pragma Elaborate (org.allbinary.util.BasicArrayListD_Package);
+with org.allbinary.util.BasicArrayListUtil_Package; pragma Elaborate (org.allbinary.util.BasicArrayListUtil_Package);
 
 package body org.allbinary.thread.ThreadPool_Package is
 

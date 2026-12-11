@@ -12,6 +12,7 @@ with javax.microedition.lcdui.CommandListener_Package;
 with javax.microedition.lcdui.Display_Package;
 with javax.microedition.lcdui.Displayable_Package;
 with javax.microedition.lcdui.Graphics_Package;
+with javax.microedition.lcdui.Canvas_Package; pragma Elaborate (javax.microedition.lcdui.Canvas_Package);
 
 package body javax.microedition.lcdui.NullCanvas_Package is
 

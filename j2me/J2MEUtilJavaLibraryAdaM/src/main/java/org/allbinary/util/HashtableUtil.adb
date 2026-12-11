@@ -28,6 +28,8 @@ with org.allbinary.util.BasicArrayList_Package;
 with org.allbinary.util.BasicArrayListS_Package;
 with org.allbinary.util.EnumerationUtil_Package;
 with org.allbinary.logic.math.MathUtil_Package;
+with org.allbinary.util.BasicArrayListS_Package; pragma Elaborate (org.allbinary.util.BasicArrayListS_Package);
+with org.allbinary.util.EnumerationUtil_Package; pragma Elaborate (org.allbinary.util.EnumerationUtil_Package);
 
 package body org.allbinary.util.HashtableUtil_Package is
 

@@ -15,6 +15,7 @@
 
 with org.allbinary.logic.string_Id.StringMaker_Package; use org.allbinary.logic.string_Id.StringMaker_Package;
 with java.lang.Runtime_Package; use java.lang.Runtime_Package;
+with org.allbinary.logic.string_Id.StringMaker_Package; pragma Elaborate (org.allbinary.logic.string_Id.StringMaker_Package);
 
 package body org.allbinary.system.Memory_Package is
 

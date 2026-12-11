@@ -17,6 +17,8 @@ with org.allbinary.util.ABHashtable_Package;
 
 package body org.allbinary.game.configuration.feature.SensorFeature_Package is
 
+   pragma Suppress (Elaboration_Check);
+
    procedure Initialize_Fields (This : in out SensorFeature'Class) is
    begin
       null;

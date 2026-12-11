@@ -23,11 +23,13 @@ with org.allbinary.logic.io.AbFileOutputStream_Package_References;
 with org.allbinary.logic.io.AbFileInputStream_Package;
 with org.allbinary.logic.io.file.AbFileInterface_Package;
 with org.allbinary.logic.io.AbFileOutputStream_Package;
-with org.allbinary.logic.io.path.AbFilePath_Package;
 with org.allbinary.logic.io.path.AbPathData_Package;
-with org.allbinary.string_Id.CommonSeps_Package;
-with org.allbinary.logic.io.file.FilePathData_Package;
 with org.allbinary.logic.io.path.PathUtil_Package;
+with org.allbinary.logic.NullUtil_Package; pragma Elaborate (org.allbinary.logic.NullUtil_Package);
+with org.allbinary.logic.io.AbFileInputStream_Package; pragma Elaborate (org.allbinary.logic.io.AbFileInputStream_Package);
+with org.allbinary.logic.io.AbFileOutputStream_Package; pragma Elaborate (org.allbinary.logic.io.AbFileOutputStream_Package);
+with org.allbinary.logic.io.file.AbFile_Package; pragma Elaborate (org.allbinary.logic.io.file.AbFile_Package);
+with org.allbinary.logic.io.path.AbPath_Package; pragma Elaborate (org.allbinary.logic.io.path.AbPath_Package);
 
 package body org.allbinary.logic.io.FileStreamFactory_Package is
 
@@ -130,8 +132,11 @@ package body org.allbinary.logic.io.FileStreamFactory_Package is
    end getFileOutputStreamInstance;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.logic.io.FileStreamFactory_Package");
    SINGLETON := NullUtil_Package.getInstance.NULL_OBJECT;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.logic.io.FileStreamFactory_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.logic.io.FileStreamFactory_Package;
 

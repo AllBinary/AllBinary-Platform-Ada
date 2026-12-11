@@ -27,6 +27,13 @@ with org.allbinary.graphics.font.UpdateMyFontProcessor_Package; use org.allbinar
 with org.allbinary.graphics.paint.Paintable_Package; use org.allbinary.graphics.paint.Paintable_Package;
 with org.allbinary.logic.communication.log.LogUtil_Package; use org.allbinary.logic.communication.log.LogUtil_Package;
 with org.allbinary.logic.communication.log.LogUtil_Package_References;
+with org.allbinary.graphics.Anchor_Package; pragma Elaborate (org.allbinary.graphics.Anchor_Package);
+with org.allbinary.graphics.color.BasicColorFactory_Package; pragma Elaborate (org.allbinary.graphics.color.BasicColorFactory_Package);
+with org.allbinary.graphics.displayable.DisplayInfoSingleton_Package; pragma Elaborate (org.allbinary.graphics.displayable.DisplayInfoSingleton_Package);
+with org.allbinary.graphics.font.MyFontProcessor_Package; pragma Elaborate (org.allbinary.graphics.font.MyFontProcessor_Package);
+with org.allbinary.graphics.font.UpdateMyFontProcessor_Package; pragma Elaborate (org.allbinary.graphics.font.UpdateMyFontProcessor_Package);
+with org.allbinary.graphics.paint.Paintable_Package; pragma Elaborate (org.allbinary.graphics.paint.Paintable_Package);
+with org.allbinary.logic.communication.log.LogUtil_Package; pragma Elaborate (org.allbinary.logic.communication.log.LogUtil_Package);
 
 package body org.allbinary.game.paint.OwnershipPaintable_Package is
 

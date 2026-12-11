@@ -19,6 +19,8 @@ with org.allbinary.game.configuration.feature.GraphicsFeature_Package_References
 with org.allbinary.util.ABHashtable_Package;
 with org.allbinary.game.configuration.feature.Feature_Package;
 with org.allbinary.game.configuration.feature.GraphicsFeature_Package;
+with org.allbinary.game.configuration.feature.GraphicsFeature_Package; pragma Elaborate (org.allbinary.game.configuration.feature.GraphicsFeature_Package);
+with org.allbinary.logic.string_Id.StringUtil_Package; pragma Elaborate (org.allbinary.logic.string_Id.StringUtil_Package);
 
 package body org.allbinary.game.configuration.feature.GraphicsFeatureFactory_Package is
 

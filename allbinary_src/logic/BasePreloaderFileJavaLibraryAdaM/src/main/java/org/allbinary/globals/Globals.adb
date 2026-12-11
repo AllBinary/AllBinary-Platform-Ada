@@ -23,14 +23,17 @@ with org.allbinary.string_Id.CommonStrings_Package; use org.allbinary.string_Id.
 with org.allbinary.globals.AppUrlGlobals_Package; use org.allbinary.globals.AppUrlGlobals_Package;
 with org.allbinary.globals.URLGLOBALS_Package; use org.allbinary.globals.URLGLOBALS_Package;
 with org.allbinary.globals.AppUrlGlobals_Package;
-with org.allbinary.logic.java.exception_Id.ExceptionUtil_Package;
-with org.allbinary.logic.communication.log.Log_Package;
-with org.allbinary.logic.communication.log.LogFormatUtil_Package;
-with org.allbinary.logic.NullUtil_Package;
 with org.allbinary.logic.string_Id.StringUtil_Package;
-with org.allbinary.time.TimeStampUtil_Package;
 with org.allbinary.globals.URLGLOBALS_Package;
 with org.allbinary.globals.UrlGlobalsInterface_Package;
+with org.allbinary.globals.AppUrlGlobals_Package; pragma Elaborate (org.allbinary.globals.AppUrlGlobals_Package);
+with org.allbinary.globals.URLGLOBALS_Package; pragma Elaborate (org.allbinary.globals.URLGLOBALS_Package);
+with org.allbinary.logic.communication.log.LogUtil_Package; pragma Elaborate (org.allbinary.logic.communication.log.LogUtil_Package);
+with org.allbinary.logic.string_Id.StringMaker_Package; pragma Elaborate (org.allbinary.logic.string_Id.StringMaker_Package);
+with org.allbinary.logic.string_Id.StringValidationUtil_Package; pragma Elaborate (org.allbinary.logic.string_Id.StringValidationUtil_Package);
+with org.allbinary.logic.system.loader.WebappClassLoaderInfo_Package; pragma Elaborate (org.allbinary.logic.system.loader.WebappClassLoaderInfo_Package);
+with org.allbinary.string_Id.CommonSeps_Package; pragma Elaborate (org.allbinary.string_Id.CommonSeps_Package);
+with org.allbinary.string_Id.CommonStrings_Package; pragma Elaborate (org.allbinary.string_Id.CommonStrings_Package);
 
 package body org.allbinary.globals.Globals_Package is
 
@@ -110,8 +113,11 @@ package body org.allbinary.globals.Globals_Package is
    end init;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.globals.Globals_Package");
    instance := Globals_Package.Create;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.globals.Globals_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.globals.Globals_Package;
 

@@ -27,6 +27,10 @@ with org.allbinary.math.AngleFactory_Package;
 with org.allbinary.math.FrameUtil_Package;
 with org.allbinary.logic.communication.log.LogUtil_Package;
 with org.allbinary.math.NamedAngle_Package;
+with org.allbinary.logic.math.SmallIntegerSingletonFactory_Package; pragma Elaborate (org.allbinary.logic.math.SmallIntegerSingletonFactory_Package);
+with org.allbinary.logic.string_Id.StringMaker_Package; pragma Elaborate (org.allbinary.logic.string_Id.StringMaker_Package);
+with org.allbinary.math.AngleFactory_Package; pragma Elaborate (org.allbinary.math.AngleFactory_Package);
+with org.allbinary.math.FrameUtil_Package; pragma Elaborate (org.allbinary.math.FrameUtil_Package);
 
 package body org.allbinary.math.AngleIncrementInfo_Package is
 
@@ -98,16 +102,16 @@ package body org.allbinary.math.AngleIncrementInfo_Package is
       closestDirection : Integer;
    begin
         closestDirection := SmallIntegerSingletonFactory_Package.getInstance.getAt (360);
-        if ((Integer (This.UP_FRAME)) - (Integer (angle))) < ((Integer (closestDirection)) - (Integer (angle))) then
+        if ((Integer (This.UP_FRAME)) - (Integer (Integer (angle)))) < ((Integer (closestDirection)) - (Integer (Integer (angle)))) then
             closestDirection := This.UP_FRAME;
         end if;
-        if ((Integer (This.DOWN_FRAME)) - (Integer (angle))) < ((Integer (closestDirection)) - (Integer (angle))) then
+        if ((Integer (This.DOWN_FRAME)) - (Integer (Integer (angle)))) < ((Integer (closestDirection)) - (Integer (Integer (angle)))) then
             closestDirection := This.DOWN_FRAME;
         end if;
-        if ((Integer (This.LEFT_FRAME)) - (Integer (angle))) < ((Integer (closestDirection)) - (Integer (angle))) then
+        if ((Integer (This.LEFT_FRAME)) - (Integer (Integer (angle)))) < ((Integer (closestDirection)) - (Integer (Integer (angle)))) then
             closestDirection := This.LEFT_FRAME;
         end if;
-        if ((Integer (This.RIGHT_FRAME)) - (Integer (angle))) < ((Integer (closestDirection)) - (Integer (angle))) then
+        if ((Integer (This.RIGHT_FRAME)) - (Integer (Integer (angle)))) < ((Integer (closestDirection)) - (Integer (Integer (angle)))) then
             closestDirection := This.RIGHT_FRAME;
         end if;
         return Integer (closestDirection);

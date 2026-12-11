@@ -13,10 +13,8 @@
 --  Generated Code Do Not Modify
 
 
-with org.allbinary.graphics.color.BasicColor_Package;
-with javax.microedition.lcdui.Font_Package;
 with javax.microedition.lcdui.Graphics_Package;
-with javax.microedition.lcdui.Image_Package;
+with org.allbinary.graphics.paint.Paintable_Package; pragma Elaborate (org.allbinary.graphics.paint.Paintable_Package);
 
 package body org.allbinary.graphics.paint.ProcessPaintable_Package is
 

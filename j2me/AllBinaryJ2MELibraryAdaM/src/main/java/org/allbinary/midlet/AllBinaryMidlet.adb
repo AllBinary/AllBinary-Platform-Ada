@@ -44,6 +44,20 @@ with javax.microedition.lcdui.Canvas_Package;
 with javax.microedition.lcdui.Item_Package;
 with javax.microedition.lcdui.ItemCommandListener_Package;
 with javax.microedition.lcdui.Screen_Package;
+with javax.microedition.lcdui.Display_Package; pragma Elaborate (javax.microedition.lcdui.Display_Package);
+with javax.microedition.lcdui.NullCanvas_Package; pragma Elaborate (javax.microedition.lcdui.NullCanvas_Package);
+with javax.microedition.midlet.MIDlet_Package; pragma Elaborate (javax.microedition.midlet.MIDlet_Package);
+with org.allbinary.logic.NullUtil_Package; pragma Elaborate (org.allbinary.logic.NullUtil_Package);
+with org.allbinary.logic.StdUtil_Package; pragma Elaborate (org.allbinary.logic.StdUtil_Package);
+with org.allbinary.logic.communication.log.ForcedLogUtil_Package; pragma Elaborate (org.allbinary.logic.communication.log.ForcedLogUtil_Package);
+with org.allbinary.logic.communication.log.LogUtil_Package; pragma Elaborate (org.allbinary.logic.communication.log.LogUtil_Package);
+with org.allbinary.logic.communication.log.PreLogUtil_Package; pragma Elaborate (org.allbinary.logic.communication.log.PreLogUtil_Package);
+with org.allbinary.logic.string_Id.StringMaker_Package; pragma Elaborate (org.allbinary.logic.string_Id.StringMaker_Package);
+with org.allbinary.logic.string_Id.StringUtil_Package; pragma Elaborate (org.allbinary.logic.string_Id.StringUtil_Package);
+with org.allbinary.logic.util.event.EventStrings_Package; pragma Elaborate (org.allbinary.logic.util.event.EventStrings_Package);
+with org.allbinary.string_Id.CommonLabels_Package; pragma Elaborate (org.allbinary.string_Id.CommonLabels_Package);
+with org.allbinary.string_Id.CommonStrings_Package; pragma Elaborate (org.allbinary.string_Id.CommonStrings_Package);
+with org.allbinary.system.Memory_Package; pragma Elaborate (org.allbinary.system.Memory_Package);
 
 package body org.allbinary.midlet.AllBinaryMidlet_Package is
 

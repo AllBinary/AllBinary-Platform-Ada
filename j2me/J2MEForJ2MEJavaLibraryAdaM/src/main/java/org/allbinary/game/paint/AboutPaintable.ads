@@ -41,8 +41,7 @@ with Ada.Numerics.Long_Elementary_Functions;
 with Ada.Tags;
 with Ada.Text_IO;
 with AllBinary_Java; use AllBinary_Java;
-limited with javax.microedition.lcdui.Graphics_Package;
-with javax.microedition.lcdui.Graphics_Package_References;
+with javax.microedition.lcdui.Graphics_Package; use javax.microedition.lcdui.Graphics_Package;
 limited with org.allbinary.graphics.displayable.DisplayInfoSingleton_Package;
 with org.allbinary.graphics.displayable.DisplayInfoSingleton_Package_References;
 limited with org.allbinary.graphics.font.MyFontProcessor_Package;
@@ -58,16 +57,6 @@ package org.allbinary.game.paint.AboutPaintable_Package is
    package UpdateMyFontInterface_Package renames Standard.org.allbinary.graphics.font.UpdateMyFontInterface_Package;
    package Paintable_Package renames Standard.org.allbinary.graphics.paint.Paintable_Package;
    package Reference_Types is
-   subtype Graphics_Access is javax.microedition.lcdui.Graphics_Package_References.Graphics_Access;
-   use type Graphics_Access;
-   subtype Graphics_Access_Array is javax.microedition.lcdui.Graphics_Package_References.Graphics_Access_Array;
-   use type Graphics_Access_Array;
-   subtype Graphics_Access_Array_Access is javax.microedition.lcdui.Graphics_Package_References.Graphics_Access_Array_Access;
-   use type Graphics_Access_Array_Access;
-   subtype Graphics_Access_Array_Access_Array is javax.microedition.lcdui.Graphics_Package_References.Graphics_Access_Array_Access_Array;
-   use type Graphics_Access_Array_Access_Array;
-   subtype Graphics_Access_Array_Access_Array_Access is javax.microedition.lcdui.Graphics_Package_References.Graphics_Access_Array_Access_Array_Access;
-   use type Graphics_Access_Array_Access_Array_Access;
    subtype DisplayInfoSingleton_Access is org.allbinary.graphics.displayable.DisplayInfoSingleton_Package_References.DisplayInfoSingleton_Access;
    use type DisplayInfoSingleton_Access;
    subtype DisplayInfoSingleton_Access_Array is org.allbinary.graphics.displayable.DisplayInfoSingleton_Package_References.DisplayInfoSingleton_Access_Array;

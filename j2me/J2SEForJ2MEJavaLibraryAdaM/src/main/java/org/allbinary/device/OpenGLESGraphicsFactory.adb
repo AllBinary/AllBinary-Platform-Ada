@@ -7,6 +7,7 @@ with org.allbinary.device.OpenGLESGraphics_Package_References;
 with javax.microedition.lcdui.Graphics_Package;
 with org.allbinary.device.OpenGLESGraphics_Package;
 with org.allbinary.device.OpenGLESNullGraphicsFactory_Package;
+with org.allbinary.device.OpenGLESNullGraphicsFactory_Package; pragma Elaborate (org.allbinary.device.OpenGLESNullGraphicsFactory_Package);
 
 package body org.allbinary.device.OpenGLESGraphicsFactory_Package is
 

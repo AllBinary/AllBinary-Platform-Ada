@@ -31,6 +31,8 @@ with org.allbinary.TsUtil_Package;
 
 package body org.allbinary.game.configuration.event.ChangedGameFeatureListener_Package is
 
+   pragma Suppress (Elaboration_Check);
+
    subtype GameConfiguration_Access is org.allbinary.game.configuration.GameConfiguration_Package_References.GameConfiguration_Access;
    function "=" (Left, Right : GameConfiguration_Access) return Boolean renames org.allbinary.game.configuration.GameConfiguration_Package_References."=";
    subtype GameConfiguration_Access_Array is org.allbinary.game.configuration.GameConfiguration_Package_References.GameConfiguration_Access_Array;

@@ -17,22 +17,21 @@ with org.allbinary.MIDPUtil_Package; use org.allbinary.MIDPUtil_Package;
 with org.allbinary.MIDPUtil_Package_References;
 with javax.microedition.lcdui.Image_Package; use javax.microedition.lcdui.Image_Package;
 with javax.microedition.lcdui.Image_Package_References;
-with javax.microedition.lcdui.Font_Package;
-with javax.microedition.lcdui.Graphics_Package;
 with javax.microedition.lcdui.Image_Package;
+with org.allbinary.MIDPUtil_Package; pragma Elaborate (org.allbinary.MIDPUtil_Package);
 
 package body javax.microedition.lcdui.ChoiceGroupImageFactory_Package is
 
-   subtype MIDPUtil_Access is org.allbinary.MIDPUtil_Package_References.MIDPUtil_Access;
-   function "=" (Left, Right : MIDPUtil_Access) return Boolean renames org.allbinary.MIDPUtil_Package_References."=";
-   subtype MIDPUtil_Access_Array is org.allbinary.MIDPUtil_Package_References.MIDPUtil_Access_Array;
-   function "=" (Left, Right : MIDPUtil_Access_Array) return Boolean renames org.allbinary.MIDPUtil_Package_References."=";
-   subtype MIDPUtil_Access_Array_Access is org.allbinary.MIDPUtil_Package_References.MIDPUtil_Access_Array_Access;
-   function "=" (Left, Right : MIDPUtil_Access_Array_Access) return Boolean renames org.allbinary.MIDPUtil_Package_References."=";
-   subtype MIDPUtil_Access_Array_Access_Array is org.allbinary.MIDPUtil_Package_References.MIDPUtil_Access_Array_Access_Array;
-   function "=" (Left, Right : MIDPUtil_Access_Array_Access_Array) return Boolean renames org.allbinary.MIDPUtil_Package_References."=";
-   subtype MIDPUtil_Access_Array_Access_Array_Access is org.allbinary.MIDPUtil_Package_References.MIDPUtil_Access_Array_Access_Array_Access;
-   function "=" (Left, Right : MIDPUtil_Access_Array_Access_Array_Access) return Boolean renames org.allbinary.MIDPUtil_Package_References."=";
+   subtype MIDPUtil_Access is Standard.org.allbinary.MIDPUtil_Package_References.MIDPUtil_Access;
+   function "=" (Left, Right : MIDPUtil_Access) return Boolean renames Standard.org.allbinary.MIDPUtil_Package_References."=";
+   subtype MIDPUtil_Access_Array is Standard.org.allbinary.MIDPUtil_Package_References.MIDPUtil_Access_Array;
+   function "=" (Left, Right : MIDPUtil_Access_Array) return Boolean renames Standard.org.allbinary.MIDPUtil_Package_References."=";
+   subtype MIDPUtil_Access_Array_Access is Standard.org.allbinary.MIDPUtil_Package_References.MIDPUtil_Access_Array_Access;
+   function "=" (Left, Right : MIDPUtil_Access_Array_Access) return Boolean renames Standard.org.allbinary.MIDPUtil_Package_References."=";
+   subtype MIDPUtil_Access_Array_Access_Array is Standard.org.allbinary.MIDPUtil_Package_References.MIDPUtil_Access_Array_Access_Array;
+   function "=" (Left, Right : MIDPUtil_Access_Array_Access_Array) return Boolean renames Standard.org.allbinary.MIDPUtil_Package_References."=";
+   subtype MIDPUtil_Access_Array_Access_Array_Access is Standard.org.allbinary.MIDPUtil_Package_References.MIDPUtil_Access_Array_Access_Array_Access;
+   function "=" (Left, Right : MIDPUtil_Access_Array_Access_Array_Access) return Boolean renames Standard.org.allbinary.MIDPUtil_Package_References."=";
    subtype Image_Access is javax.microedition.lcdui.Image_Package_References.Image_Access;
    function "=" (Left, Right : Image_Access) return Boolean renames javax.microedition.lcdui.Image_Package_References."=";
    subtype Image_Access_Array is javax.microedition.lcdui.Image_Package_References.Image_Access_Array;
@@ -98,8 +97,11 @@ package body javax.microedition.lcdui.ChoiceGroupImageFactory_Package is
    end init;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("javax.microedition.lcdui.ChoiceGroupImageFactory_Package");
    instance := ChoiceGroupImageFactory_Package.Create;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("javax.microedition.lcdui.ChoiceGroupImageFactory_Package", Java_Static_Initializer_Error);
 
 end javax.microedition.lcdui.ChoiceGroupImageFactory_Package;
 

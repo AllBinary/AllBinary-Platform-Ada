@@ -32,6 +32,10 @@ with org.allbinary.graphics.displayable.screen.AboutCommandProcessor_Package_Ref
 with org.allbinary.graphics.displayable.screen.AboutCommandProcessor_Package;
 with org.allbinary.util.BasicArrayListS_Package;
 with javax.microedition.lcdui.Displayable_Package;
+with org.allbinary.graphics.displayable.screen.AboutCommandProcessor_Package; pragma Elaborate (org.allbinary.graphics.displayable.screen.AboutCommandProcessor_Package);
+with org.allbinary.logic.communication.log.LogUtil_Package; pragma Elaborate (org.allbinary.logic.communication.log.LogUtil_Package);
+with org.allbinary.string_Id.CommonStrings_Package; pragma Elaborate (org.allbinary.string_Id.CommonStrings_Package);
+with org.allbinary.util.BasicArrayListD_Package; pragma Elaborate (org.allbinary.util.BasicArrayListD_Package);
 
 package body org.allbinary.graphics.displayable.screen.WebCommandProcessor_Package is
 

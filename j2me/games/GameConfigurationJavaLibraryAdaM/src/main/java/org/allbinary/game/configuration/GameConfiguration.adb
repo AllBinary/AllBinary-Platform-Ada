@@ -26,6 +26,13 @@ with org.allbinary.util.BasicArrayList_Package;
 with org.allbinary.logic.util.event.handler.BasicEventHandler_Package;
 with org.allbinary.logic.util.event.EventListenerInterface_Package;
 with org.allbinary.game.configuration.GameConfigurationSingleton_Package;
+with org.allbinary.game.configuration.GameConfigurationSingleton_Package; pragma Elaborate (org.allbinary.game.configuration.GameConfigurationSingleton_Package);
+with org.allbinary.game.configuration.event.GameFeatureEvent_Package; pragma Elaborate (org.allbinary.game.configuration.event.GameFeatureEvent_Package);
+with org.allbinary.game.configuration.event.GameFeatureEventHandler_Package; pragma Elaborate (org.allbinary.game.configuration.event.GameFeatureEventHandler_Package);
+with org.allbinary.logic.java.bool.BooleanFactory_Package; pragma Elaborate (org.allbinary.logic.java.bool.BooleanFactory_Package);
+with org.allbinary.logic.math.SmallIntegerSingletonFactory_Package; pragma Elaborate (org.allbinary.logic.math.SmallIntegerSingletonFactory_Package);
+with org.allbinary.logic.string_Id.StringMaker_Package; pragma Elaborate (org.allbinary.logic.string_Id.StringMaker_Package);
+with org.allbinary.logic.string_Id.StringUtil_Package; pragma Elaborate (org.allbinary.logic.string_Id.StringUtil_Package);
 
 package body org.allbinary.game.configuration.GameConfiguration_Package is
 

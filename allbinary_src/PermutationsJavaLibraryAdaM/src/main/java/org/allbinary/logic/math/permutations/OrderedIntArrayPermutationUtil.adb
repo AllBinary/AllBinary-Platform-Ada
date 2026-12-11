@@ -18,7 +18,8 @@ with org.allbinary.logic.util.visitor.Visitor_Package_References;
 with org.allbinary.logic.string_Id.StringMaker_Package; use org.allbinary.logic.string_Id.StringMaker_Package;
 with org.allbinary.logic.math.permutations.IntPermutationVisitor_Package; use org.allbinary.logic.math.permutations.IntPermutationVisitor_Package;
 with org.allbinary.logic.math.permutations.IntPermutationVisitor_Package;
-with org.allbinary.logic.NullUtil_Package;
+with org.allbinary.logic.math.permutations.IntPermutationVisitor_Package; pragma Elaborate (org.allbinary.logic.math.permutations.IntPermutationVisitor_Package);
+with org.allbinary.logic.string_Id.StringMaker_Package; pragma Elaborate (org.allbinary.logic.string_Id.StringMaker_Package);
 
 package body org.allbinary.logic.math.permutations.OrderedIntArrayPermutationUtil_Package is
 
@@ -146,8 +147,11 @@ package body org.allbinary.logic.math.permutations.OrderedIntArrayPermutationUti
    end factorial;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.logic.math.permutations.OrderedIntArrayPermutationUtil_Package");
    instance := OrderedIntArrayPermutationUtil_Package.Create;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.logic.math.permutations.OrderedIntArrayPermutationUtil_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.logic.math.permutations.OrderedIntArrayPermutationUtil_Package;
 

@@ -14,8 +14,14 @@ with org.allbinary.util.BasicArrayListS_Package; use org.allbinary.util.BasicArr
 with org.allbinary.util.ArrayUtil_Package;
 with org.allbinary.util.BasicArrayListS_Package;
 with org.allbinary.logic.math.MathUtil_Package;
+with org.allbinary.logic.string_Id.StringMaker_Package; pragma Elaborate (org.allbinary.logic.string_Id.StringMaker_Package);
+with org.allbinary.string_Id.CommonLabels_Package; pragma Elaborate (org.allbinary.string_Id.CommonLabels_Package);
+with org.allbinary.string_Id.CommonSeps_Package; pragma Elaborate (org.allbinary.string_Id.CommonSeps_Package);
+with org.allbinary.util.ArrayUtil_Package; pragma Elaborate (org.allbinary.util.ArrayUtil_Package);
 
 package body org.allbinary.util.BasicArrayList_Package is
+
+   pragma Suppress (Elaboration_Check);
 
    package JsType_Package renames Standard.jsinterop.annotations.JsType_Package;
    package StringMaker_Package renames Standard.org.allbinary.logic.string_Id.StringMaker_Package;

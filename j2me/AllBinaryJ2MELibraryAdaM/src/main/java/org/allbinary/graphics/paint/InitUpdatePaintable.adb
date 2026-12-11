@@ -18,6 +18,7 @@ with javax.microedition.lcdui.Graphics_Package;
 with org.allbinary.init.InitInterface_Package;
 with org.allbinary.graphics.paint.PaintableInterface_Package;
 with org.allbinary.init.UpdateInterface_Package;
+with org.allbinary.graphics.paint.Paintable_Package; pragma Elaborate (org.allbinary.graphics.paint.Paintable_Package);
 
 package body org.allbinary.graphics.paint.InitUpdatePaintable_Package is
 

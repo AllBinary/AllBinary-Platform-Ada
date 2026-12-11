@@ -91,6 +91,44 @@ package body org.allbinary.logic.io.file.CommonDataFileStrings_Package is
       This.U_EX := To_Unbounded_String (".ex");
       This.EXS := To_Unbounded_String ("exs");
       This.U_EXS := To_Unbounded_String (".exs");
+      This.M := To_Unbounded_String ("m");
+      This.U_M := To_Unbounded_String (".m");
+      This.SWIFT := To_Unbounded_String ("swift");
+      This.U_SWIFT := To_Unbounded_String (".swift");
+      This.ASM := To_Unbounded_String ("asm");
+      This.U_ASM := To_Unbounded_String (".asm");
+      This.S := To_Unbounded_String ("s");
+      This.U_S := To_Unbounded_String (".s");
+      This.NIM := To_Unbounded_String ("nim");
+      This.U_NIM := To_Unbounded_String (".nim");
+      This.VALA := To_Unbounded_String ("vala");
+      This.U_VALA := To_Unbounded_String (".vala");
+      This.LISP := To_Unbounded_String ("lisp");
+      This.U_LISP := To_Unbounded_String (".lisp");
+      This.RKT := To_Unbounded_String ("rkt");
+      This.U_RKT := To_Unbounded_String (".rkt");
+      This.SCM := To_Unbounded_String ("scm");
+      This.U_SCM := To_Unbounded_String (".scm");
+      This.AS := To_Unbounded_String ("as");
+      This.U_AS := To_Unbounded_String (".as");
+      This.OBX := To_Unbounded_String ("obx");
+      This.U_OBX := To_Unbounded_String (".obx");
+      This.SCALA := To_Unbounded_String ("scala");
+      This.U_SCALA := To_Unbounded_String (".scala");
+      This.GROOVY := To_Unbounded_String ("groovy");
+      This.U_GROOVY := To_Unbounded_String (".groovy");
+      This.JL := To_Unbounded_String ("jl");
+      This.U_JL := To_Unbounded_String (".jl");
+      This.TCL := To_Unbounded_String ("tcl");
+      This.U_TCL := To_Unbounded_String (".tcl");
+      This.WREN := To_Unbounded_String ("wren");
+      This.U_WREN := To_Unbounded_String (".wren");
+      This.JANET := To_Unbounded_String ("janet");
+      This.U_JANET := To_Unbounded_String (".janet");
+      This.GR := To_Unbounded_String ("gr");
+      This.U_GR := To_Unbounded_String (".gr");
+      This.ELM := To_Unbounded_String ("elm");
+      This.U_ELM := To_Unbounded_String (".elm");
       This.KOTLIN := To_Unbounded_String ("kotlin");
       This.TYPESCRIPT := To_Unbounded_String ("typescript");
       This.JAVASCRIPT := To_Unbounded_String ("javascript");
@@ -108,12 +146,25 @@ package body org.allbinary.logic.io.file.CommonDataFileStrings_Package is
       This.COBOL := To_Unbounded_String ("cobol");
       This.FORTRAN := To_Unbounded_String ("fortran");
       This.ELIXIR := To_Unbounded_String ("elixir");
+      This.OBJECTIVE_C := To_Unbounded_String ("objective-c");
+      This.RACKET := To_Unbounded_String ("racket");
+      This.SCHEME := To_Unbounded_String ("scheme");
+      This.ACTIONSCRIPT := To_Unbounded_String ("actionscript");
+      This.OBERON_PLUS := To_Unbounded_String ("oberon+");
+      This.JULIA := To_Unbounded_String ("julia");
+      This.GRAIN := To_Unbounded_String ("grain");
       This.CPLUSPLUS := To_Unbounded_String ("cplusplus");
       This.GOLANG := To_Unbounded_String ("golang");
       This.CSHARP_ALIAS := To_Unbounded_String ("csharp");
       This.C23 := To_Unbounded_String ("c23");
       This.PASCAL := To_Unbounded_String ("pascal");
       This.OBJECT_PASCAL_ALIAS := To_Unbounded_String ("object pascal");
+      This.OBJC := To_Unbounded_String ("objc");
+      This.OBJECTIVE_C_ALIAS := To_Unbounded_String ("objectivec");
+      This.ASSEMBLY := To_Unbounded_String ("assembly");
+      This.COMMON_LISP := To_Unbounded_String ("common lisp");
+      This.OBERON := To_Unbounded_String ("oberon");
+      This.OBERON_PLUS_ALIAS := To_Unbounded_String ("oberonplus");
       This.KT_SHORT_NAME := To_Unbounded_String ("Kt");
       This.TS_SHORT_NAME := To_Unbounded_String ("Ts");
       This.JS_SHORT_NAME := To_Unbounded_String ("Js");
@@ -137,6 +188,24 @@ package body org.allbinary.logic.io.file.CommonDataFileStrings_Package is
       This.F90_SHORT_NAME := To_Unbounded_String ("F90");
       This.DART_SHORT_NAME := To_Unbounded_String ("Dart");
       This.EX_SHORT_NAME := To_Unbounded_String ("Ex");
+      This.OBJC_SHORT_NAME := To_Unbounded_String ("ObjC");
+      This.SWIFT_SHORT_NAME := To_Unbounded_String ("Swift");
+      This.ASM_SHORT_NAME := To_Unbounded_String ("Asm");
+      This.NIM_SHORT_NAME := To_Unbounded_String ("Nim");
+      This.VALA_SHORT_NAME := To_Unbounded_String ("Vala");
+      This.LISP_SHORT_NAME := To_Unbounded_String ("Lisp");
+      This.RKT_SHORT_NAME := To_Unbounded_String ("Rkt");
+      This.SCM_SHORT_NAME := To_Unbounded_String ("Scm");
+      This.AS_SHORT_NAME := To_Unbounded_String ("As");
+      This.OBX_SHORT_NAME := To_Unbounded_String ("Obx");
+      This.SCALA_SHORT_NAME := To_Unbounded_String ("Scala");
+      This.GROOVY_SHORT_NAME := To_Unbounded_String ("Groovy");
+      This.JL_SHORT_NAME := To_Unbounded_String ("Jl");
+      This.TCL_SHORT_NAME := To_Unbounded_String ("Tcl");
+      This.WREN_SHORT_NAME := To_Unbounded_String ("Wren");
+      This.JANET_SHORT_NAME := To_Unbounded_String ("Janet");
+      This.GR_SHORT_NAME := To_Unbounded_String ("Gr");
+      This.ELM_SHORT_NAME := To_Unbounded_String ("Elm");
       This.UNCRYPTED_EXTENSION := This.XML;
       This.ENCRYPTED_EXTENSION := To_Unbounded_String ("abd");
    end Initialize_Fields;
@@ -160,8 +229,11 @@ package body org.allbinary.logic.io.file.CommonDataFileStrings_Package is
    end getInstance;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.logic.io.file.CommonDataFileStrings_Package");
    instance := CommonDataFileStrings_Package.Create;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.logic.io.file.CommonDataFileStrings_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.logic.io.file.CommonDataFileStrings_Package;
 

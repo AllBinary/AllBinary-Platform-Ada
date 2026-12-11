@@ -35,6 +35,11 @@ with org.allbinary.logic.communication.log.LogUtil_Package;
 with org.allbinary.graphics.paint.PaintableInterface_Package;
 with org.allbinary.graphics.displayable.ScalableListener_Package;
 with org.allbinary.logic.string_Id.StringMaker_Package;
+with org.allbinary.graphics.Anchor_Package; pragma Elaborate (org.allbinary.graphics.Anchor_Package);
+with org.allbinary.graphics.displayable.DisplayInfoSingleton_Package; pragma Elaborate (org.allbinary.graphics.displayable.DisplayInfoSingleton_Package);
+with org.allbinary.graphics.font.MyFontProcessor_Package; pragma Elaborate (org.allbinary.graphics.font.MyFontProcessor_Package);
+with org.allbinary.graphics.font.UpdateMyFontProcessor_Package; pragma Elaborate (org.allbinary.graphics.font.UpdateMyFontProcessor_Package);
+with org.allbinary.graphics.paint.Paintable_Package; pragma Elaborate (org.allbinary.graphics.paint.Paintable_Package);
 
 package body org.allbinary.graphics.paint.SimpleTextPaintable_Package is
 

@@ -37,6 +37,19 @@ with org.allbinary.logic.communication.log.config.type_Id.LogConfigType_Package;
 with org.allbinary.logic.system.os.NoOperatingSystem_Package;
 with org.allbinary.logic.system.os.OperatingSystems_Package;
 with org.allbinary.logic.system.os.SystemProperties_Package;
+with org.allbinary.logic.communication.log.LogFactory_Package; pragma Elaborate (org.allbinary.logic.communication.log.LogFactory_Package);
+with org.allbinary.logic.communication.log.LogUtil_Package; pragma Elaborate (org.allbinary.logic.communication.log.LogUtil_Package);
+with org.allbinary.logic.communication.log.config.type_Id.LogConfigTypeFactory_Package; pragma Elaborate (org.allbinary.logic.communication.log.config.type_Id.LogConfigTypeFactory_Package);
+with org.allbinary.logic.communication.log.config.type_Id.LogConfigTypes_Package; pragma Elaborate (org.allbinary.logic.communication.log.config.type_Id.LogConfigTypes_Package);
+with org.allbinary.logic.string_Id.StringMaker_Package; pragma Elaborate (org.allbinary.logic.string_Id.StringMaker_Package);
+with org.allbinary.logic.string_Id.StringUtil_Package; pragma Elaborate (org.allbinary.logic.string_Id.StringUtil_Package);
+with org.allbinary.logic.system.os.NoOperatingSystem_Package; pragma Elaborate (org.allbinary.logic.system.os.NoOperatingSystem_Package);
+with org.allbinary.logic.system.os.OperatingSystems_Package; pragma Elaborate (org.allbinary.logic.system.os.OperatingSystems_Package);
+with org.allbinary.logic.system.os.SystemProperties_Package; pragma Elaborate (org.allbinary.logic.system.os.SystemProperties_Package);
+with org.allbinary.logic.system.os.linux.LinuxOperatingSystemFactory_Package; pragma Elaborate (org.allbinary.logic.system.os.linux.LinuxOperatingSystemFactory_Package);
+with org.allbinary.logic.system.os.solaris.SolarisOperatingSystemFactory_Package; pragma Elaborate (org.allbinary.logic.system.os.solaris.SolarisOperatingSystemFactory_Package);
+with org.allbinary.logic.system.os.windows.WindowsOperatingSystemFactory_Package; pragma Elaborate (org.allbinary.logic.system.os.windows.WindowsOperatingSystemFactory_Package);
+with org.allbinary.string_Id.CommonStrings_Package; pragma Elaborate (org.allbinary.string_Id.CommonStrings_Package);
 
 package body org.allbinary.logic.system.os.OperatingSystemFactory_Package is
 

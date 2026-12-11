@@ -17,14 +17,13 @@ with org.allbinary.logic.util.cache.CacheableInterfaceFactoryInterface_Package; 
 with org.allbinary.logic.util.cache.CacheableInterfaceFactoryInterface_Package_References;
 with org.allbinary.logic.util.cache.CacheableInterface_Package; use org.allbinary.logic.util.cache.CacheableInterface_Package;
 with org.allbinary.logic.util.cache.CacheableInterface_Package_References;
-with org.allbinary.util.ArrayUtil_Package;
 with org.allbinary.util.BasicArrayList_Package;
 with org.allbinary.logic.util.cache.CacheInterface_Package;
 with org.allbinary.logic.util.cache.CacheableInterface_Package;
 with org.allbinary.logic.util.cache.CacheableInterfaceFactoryInterface_Package;
 with org.allbinary.string_Id.CommonStrings_Package;
-with org.allbinary.logic.math.MathUtil_Package;
 with org.allbinary.logic.util.cache.PoolInterface_Package;
+with org.allbinary.logic.util.cache.AbstractArrayListPool_Package; pragma Elaborate (org.allbinary.logic.util.cache.AbstractArrayListPool_Package);
 
 package body org.allbinary.logic.util.cache.BasicArrayListResetablePool_Package is
 

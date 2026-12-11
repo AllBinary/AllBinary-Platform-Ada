@@ -21,6 +21,7 @@ with jsinterop.annotations.JsConstructor_Package; use jsinterop.annotations.JsCo
 with org.allbinary.graphics.color.BasicColor_Package; use org.allbinary.graphics.color.BasicColor_Package;
 with org.allbinary.graphics.color.BasicColor_Package_References;
 with org.allbinary.graphics.color.BasicColor_Package;
+with org.allbinary.util.CircularIndexUtil_Package; pragma Elaborate (org.allbinary.util.CircularIndexUtil_Package);
 
 package body org.allbinary.graphics.color.BasicColorArrayIndexer_Package is
 

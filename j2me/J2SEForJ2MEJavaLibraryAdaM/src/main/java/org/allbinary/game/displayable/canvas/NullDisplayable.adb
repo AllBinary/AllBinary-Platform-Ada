@@ -8,6 +8,8 @@ with org.allbinary.canvas.BaseGameStatistics_Package; use org.allbinary.canvas.B
 with org.allbinary.canvas.BaseGameStatistics_Package_References;
 with org.allbinary.canvas.GameStatisticsFactory_Package; use org.allbinary.canvas.GameStatisticsFactory_Package;
 with javax.microedition.lcdui.Displayable_Package;
+with javax.microedition.lcdui.Canvas_Package; pragma Elaborate (javax.microedition.lcdui.Canvas_Package);
+with org.allbinary.canvas.GameStatisticsFactory_Package; pragma Elaborate (org.allbinary.canvas.GameStatisticsFactory_Package);
 
 package body org.allbinary.game.displayable.canvas.NullDisplayable_Package is
 

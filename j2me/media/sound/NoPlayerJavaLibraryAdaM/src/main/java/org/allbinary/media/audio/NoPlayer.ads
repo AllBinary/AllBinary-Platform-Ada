@@ -41,24 +41,13 @@ with Ada.Numerics.Long_Elementary_Functions;
 with Ada.Tags;
 with Ada.Text_IO;
 with AllBinary_Java; use AllBinary_Java;
-limited with javax.microedition.media.Control_Package;
-with javax.microedition.media.Control_Package_References;
+with javax.microedition.media.Control_Package; use javax.microedition.media.Control_Package;
 with org.allbinary.media.audio.BasicPlayer_Package; use org.allbinary.media.audio.BasicPlayer_Package;
 
 package org.allbinary.media.audio.NoPlayer_Package is
 
    package Control_Package renames Standard.javax.microedition.media.Control_Package;
    package Reference_Types is
-   subtype Control_Access is javax.microedition.media.Control_Package_References.Control_Access;
-   use type Control_Access;
-   subtype Control_Access_Array is javax.microedition.media.Control_Package_References.Control_Access_Array;
-   use type Control_Access_Array;
-   subtype Control_Access_Array_Access is javax.microedition.media.Control_Package_References.Control_Access_Array_Access;
-   use type Control_Access_Array_Access;
-   subtype Control_Access_Array_Access_Array is javax.microedition.media.Control_Package_References.Control_Access_Array_Access_Array;
-   use type Control_Access_Array_Access_Array;
-   subtype Control_Access_Array_Access_Array_Access is javax.microedition.media.Control_Package_References.Control_Access_Array_Access_Array_Access;
-   use type Control_Access_Array_Access_Array_Access;
    end Reference_Types;
    use Reference_Types;
 

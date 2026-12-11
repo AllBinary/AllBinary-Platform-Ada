@@ -20,6 +20,9 @@ with org.allbinary.graphics.font.MyFontProcessor_Package_References;
 with org.allbinary.graphics.font.UpdateMyFontInterface_Package; use org.allbinary.graphics.font.UpdateMyFontInterface_Package;
 with org.allbinary.graphics.font.UpdateMyFontProcessor_Package; use org.allbinary.graphics.font.UpdateMyFontProcessor_Package;
 with javax.microedition.lcdui.Font_Package;
+with org.allbinary.graphics.font.MyFontProcessor_Package; pragma Elaborate (org.allbinary.graphics.font.MyFontProcessor_Package);
+with org.allbinary.graphics.font.UpdateMyFontProcessor_Package; pragma Elaborate (org.allbinary.graphics.font.UpdateMyFontProcessor_Package);
+with org.allbinary.logic.java.character_Id.CharArrayFactory_Package; pragma Elaborate (org.allbinary.logic.java.character_Id.CharArrayFactory_Package);
 
 package body org.allbinary.graphics.draw.KeyValueDrawCharArray_Package is
 

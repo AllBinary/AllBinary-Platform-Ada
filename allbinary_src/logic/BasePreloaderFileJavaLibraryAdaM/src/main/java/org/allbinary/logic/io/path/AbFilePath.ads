@@ -69,6 +69,7 @@ package org.allbinary.logic.io.path.AbFilePath_Package is
 
    procedure Initialize (This : in out AbFilePath'Class; aPath : Unbounded_String);
    function Create (aPath : Unbounded_String) return AbFilePath_Access;
+   function createAbPath return AbPath_Access renames AbPath_Package.createAbPath;
 
 end org.allbinary.logic.io.path.AbFilePath_Package;
 

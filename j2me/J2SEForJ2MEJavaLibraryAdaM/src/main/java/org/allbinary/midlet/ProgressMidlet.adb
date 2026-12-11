@@ -31,6 +31,10 @@ with javax.microedition.midlet.MIDlet_Package;
 with org.allbinary.midlet.MidletExitProcessorFactory_Package;
 with org.allbinary.thread.PriorityRunnable_Package;
 with org.allbinary.thread.ThreadPoolStrings_Package;
+with org.allbinary.midlet.AllBinaryMidlet_Package; pragma Elaborate (org.allbinary.midlet.AllBinaryMidlet_Package);
+with org.allbinary.midlet.ExitRunnable_Package; pragma Elaborate (org.allbinary.midlet.ExitRunnable_Package);
+with org.allbinary.midlet.MidletExitProcessorFactory_Package; pragma Elaborate (org.allbinary.midlet.MidletExitProcessorFactory_Package);
+with org.allbinary.thread.PrimaryThreadPool_Package; pragma Elaborate (org.allbinary.thread.PrimaryThreadPool_Package);
 
 package body org.allbinary.midlet.ProgressMidlet_Package is
 

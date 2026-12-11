@@ -22,6 +22,9 @@ with org.allbinary.graphics.displayable.DisplayInfoSingleton_Package;
 with javax.microedition.lcdui.Graphics_Package;
 with org.allbinary.graphics.font.MyFontProcessor_Package;
 with org.allbinary.graphics.font.UpdateMyFontInterface_Package;
+with org.allbinary.game.paint.AboutPaintable_Package; pragma Elaborate (org.allbinary.game.paint.AboutPaintable_Package);
+with org.allbinary.graphics.paint.NullPaintable_Package; pragma Elaborate (org.allbinary.graphics.paint.NullPaintable_Package);
+with org.allbinary.logic.string_Id.StringUtil_Package; pragma Elaborate (org.allbinary.logic.string_Id.StringUtil_Package);
 
 package body org.allbinary.graphics.displayable.screen.AboutPaintableFactory_Package is
 

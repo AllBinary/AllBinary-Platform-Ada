@@ -20,6 +20,8 @@ with org.allbinary.game.configuration.feature.Feature_Package;
 
 package body org.allbinary.game.configuration.feature.MainFeatureFactory_Package is
 
+   pragma Suppress (Elaboration_Check);
+
    subtype Feature_Access is org.allbinary.game.configuration.feature.Feature_Package_References.Feature_Access;
    function "=" (Left, Right : Feature_Access) return Boolean renames org.allbinary.game.configuration.feature.Feature_Package_References."=";
    subtype Feature_Access_Array is org.allbinary.game.configuration.feature.Feature_Package_References.Feature_Access_Array;

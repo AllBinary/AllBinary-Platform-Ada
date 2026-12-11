@@ -21,6 +21,7 @@ with org.allbinary.game.configuration.event.GameFeatureEvent_Package; use org.al
 with org.allbinary.util.BasicArrayList_Package;
 with org.allbinary.game.configuration.event.GameFeatureEvent_Package;
 with org.allbinary.game.configuration.event.GameFeatureListenerInterface_Package;
+with org.allbinary.logic.util.event.handler.BasicEventHandler_Package; pragma Elaborate (org.allbinary.logic.util.event.handler.BasicEventHandler_Package);
 
 package body org.allbinary.game.configuration.event.GameFeatureEventHandler_Package is
 

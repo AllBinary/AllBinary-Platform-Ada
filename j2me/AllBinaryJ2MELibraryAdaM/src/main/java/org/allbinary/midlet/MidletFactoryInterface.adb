@@ -26,6 +26,7 @@ with javax.microedition.lcdui.Display_Package;
 with javax.microedition.lcdui.Displayable_Package;
 with org.allbinary.logic.communication.log.LogUtil_Package;
 with javax.microedition.midlet.MIDletStateChangeException_Package;
+with org.allbinary.midlet.AllBinaryMidlet_Package; pragma Elaborate (org.allbinary.midlet.AllBinaryMidlet_Package);
 
 package body org.allbinary.midlet.MidletFactoryInterface_Package is
 

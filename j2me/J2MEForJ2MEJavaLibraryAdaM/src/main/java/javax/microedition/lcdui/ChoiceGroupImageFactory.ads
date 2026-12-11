@@ -50,15 +50,15 @@ package javax.microedition.lcdui.ChoiceGroupImageFactory_Package is
 
    package MIDPUtil_Package renames Standard.org.allbinary.MIDPUtil_Package;
    package Reference_Types is
-   subtype MIDPUtil_Access is org.allbinary.MIDPUtil_Package_References.MIDPUtil_Access;
+   subtype MIDPUtil_Access is Standard.org.allbinary.MIDPUtil_Package_References.MIDPUtil_Access;
    use type MIDPUtil_Access;
-   subtype MIDPUtil_Access_Array is org.allbinary.MIDPUtil_Package_References.MIDPUtil_Access_Array;
+   subtype MIDPUtil_Access_Array is Standard.org.allbinary.MIDPUtil_Package_References.MIDPUtil_Access_Array;
    use type MIDPUtil_Access_Array;
-   subtype MIDPUtil_Access_Array_Access is org.allbinary.MIDPUtil_Package_References.MIDPUtil_Access_Array_Access;
+   subtype MIDPUtil_Access_Array_Access is Standard.org.allbinary.MIDPUtil_Package_References.MIDPUtil_Access_Array_Access;
    use type MIDPUtil_Access_Array_Access;
-   subtype MIDPUtil_Access_Array_Access_Array is org.allbinary.MIDPUtil_Package_References.MIDPUtil_Access_Array_Access_Array;
+   subtype MIDPUtil_Access_Array_Access_Array is Standard.org.allbinary.MIDPUtil_Package_References.MIDPUtil_Access_Array_Access_Array;
    use type MIDPUtil_Access_Array_Access_Array;
-   subtype MIDPUtil_Access_Array_Access_Array_Access is org.allbinary.MIDPUtil_Package_References.MIDPUtil_Access_Array_Access_Array_Access;
+   subtype MIDPUtil_Access_Array_Access_Array_Access is Standard.org.allbinary.MIDPUtil_Package_References.MIDPUtil_Access_Array_Access_Array_Access;
    use type MIDPUtil_Access_Array_Access_Array_Access;
    subtype Image_Access is javax.microedition.lcdui.Image_Package_References.Image_Access;
    use type Image_Access;

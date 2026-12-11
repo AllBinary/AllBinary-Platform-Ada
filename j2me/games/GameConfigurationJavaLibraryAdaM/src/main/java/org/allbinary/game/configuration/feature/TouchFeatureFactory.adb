@@ -21,6 +21,8 @@ with org.allbinary.game.configuration.feature.TouchFeature_Package;
 
 package body org.allbinary.game.configuration.feature.TouchFeatureFactory_Package is
 
+   pragma Suppress (Elaboration_Check);
+
    subtype TouchFeature_Access is org.allbinary.game.configuration.feature.TouchFeature_Package_References.TouchFeature_Access;
    function "=" (Left, Right : TouchFeature_Access) return Boolean renames org.allbinary.game.configuration.feature.TouchFeature_Package_References."=";
    subtype TouchFeature_Access_Array is org.allbinary.game.configuration.feature.TouchFeature_Package_References.TouchFeature_Access_Array;

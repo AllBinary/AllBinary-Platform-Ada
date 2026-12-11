@@ -14,6 +14,7 @@
 
 
 with org.allbinary.util.ABHashtable_Package;
+with org.allbinary.game.configuration.feature.Feature_Package; pragma Elaborate (org.allbinary.game.configuration.feature.Feature_Package);
 
 package body org.allbinary.game.configuration.feature.GraphicsFeature_Package is
 

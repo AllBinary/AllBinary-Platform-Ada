@@ -4,6 +4,7 @@
 with org.allbinary.graphics.color.BasicColor_Package; use org.allbinary.graphics.color.BasicColor_Package;
 with org.allbinary.graphics.color.BasicColor_Package_References;
 with org.allbinary.graphics.color.BasicColorFactory_Package; use org.allbinary.graphics.color.BasicColorFactory_Package;
+with org.allbinary.graphics.color.BasicColorFactory_Package; pragma Elaborate (org.allbinary.graphics.color.BasicColorFactory_Package);
 
 package body org.allbinary.graphics.form.item.ABStringComponent_Package is
 
@@ -56,8 +57,11 @@ package body org.allbinary.graphics.form.item.ABStringComponent_Package is
    end setForegroundBasicColor;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.graphics.form.item.ABStringComponent_Package");
    NULL_STRING_COMPONENT := ABStringComponent_Package.Create (BasicColorFactory_Package.getInstance.BLACK, BasicColorFactory_Package.getInstance.WHITE);
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.graphics.form.item.ABStringComponent_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.graphics.form.item.ABStringComponent_Package;
 

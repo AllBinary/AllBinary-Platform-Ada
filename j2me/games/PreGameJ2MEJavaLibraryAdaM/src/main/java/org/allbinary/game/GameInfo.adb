@@ -32,19 +32,22 @@ with org.allbinary.game.GameType_Package; use org.allbinary.game.GameType_Packag
 with org.allbinary.game.GameType_Package_References;
 with org.allbinary.game.PlayerType_Package; use org.allbinary.game.PlayerType_Package;
 with org.allbinary.game.PlayerType_Package_References;
-with org.allbinary.util.ABStack_Package;
-with org.allbinary.util.ABVector_Package;
-with org.allbinary.logic.java.exception_Id.ExceptionUtil_Package;
 with org.allbinary.game.GameInfoData_Package;
 with org.allbinary.game.GameMode_Package;
 with org.allbinary.game.GameType_Package;
 with org.allbinary.game.GameTypeFactory_Package;
-with org.allbinary.logic.communication.log.Log_Package;
-with org.allbinary.logic.communication.log.LogFormatUtil_Package;
-with org.allbinary.logic.NullUtil_Package;
 with org.allbinary.game.PlayerType_Package;
 with org.allbinary.game.PlayerTypesFactory_Package;
-with org.allbinary.time.TimeStampUtil_Package;
+with org.allbinary.game.GameInfoData_Package; pragma Elaborate (org.allbinary.game.GameInfoData_Package);
+with org.allbinary.game.GameMode_Package; pragma Elaborate (org.allbinary.game.GameMode_Package);
+with org.allbinary.game.GameTypeFactory_Package; pragma Elaborate (org.allbinary.game.GameTypeFactory_Package);
+with org.allbinary.game.PlayerTypesFactory_Package; pragma Elaborate (org.allbinary.game.PlayerTypesFactory_Package);
+with org.allbinary.logic.StdUtil_Package; pragma Elaborate (org.allbinary.logic.StdUtil_Package);
+with org.allbinary.logic.communication.log.LogUtil_Package; pragma Elaborate (org.allbinary.logic.communication.log.LogUtil_Package);
+with org.allbinary.logic.string_Id.StringMaker_Package; pragma Elaborate (org.allbinary.logic.string_Id.StringMaker_Package);
+with org.allbinary.logic.string_Id.StringUtil_Package; pragma Elaborate (org.allbinary.logic.string_Id.StringUtil_Package);
+with org.allbinary.string_Id.CommonLabels_Package; pragma Elaborate (org.allbinary.string_Id.CommonLabels_Package);
+with org.allbinary.string_Id.CommonSeps_Package; pragma Elaborate (org.allbinary.string_Id.CommonSeps_Package);
 
 package body org.allbinary.game.GameInfo_Package is
 
@@ -216,8 +219,8 @@ package body org.allbinary.game.GameInfo_Package is
         hashtable.put (Java_Box (This.gameInfoData.GAME_TYPE), Java_Box (GameInfo'Class (This).getGameType.toString));
         hashtable.put (Java_Box (This.gameInfoData.GAME_MODE), Java_Box (This.gameMode.toString));
         hashtable.put (Java_Box (This.gameInfoData.PLAYER_TYPE), Java_Box (This.playerType.toString));
-        hashtable.put (Java_Box (This.gameInfoData.HIGHEST_LEVEL), Java_Box (To_Unbounded_String (Java_Image (GameInfo'Class (This).getHighestLevel))));
-        hashtable.put (Java_Box (This.gameInfoData.CURRENT_LEVEL), Java_Box (To_Unbounded_String (Java_Image (This.currentLevel))));
+        hashtable.put (Java_Box (This.gameInfoData.HIGHEST_LEVEL), Java_Box (To_Unbounded_String (Java_Image (Integer (GameInfo'Class (This).getHighestLevel)))));
+        hashtable.put (Java_Box (This.gameInfoData.CURRENT_LEVEL), Java_Box (To_Unbounded_String (Java_Image (Integer (This.currentLevel)))));
         return hashtable;
    end toHashtable;
 
@@ -250,9 +253,12 @@ package body org.allbinary.game.GameInfo_Package is
    end toString;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.game.GameInfo_Package");
    NONE := GameInfo_Package.Create (GameTypeFactory_Package.getInstance.NONE, GameMode_Package.NONE, PlayerTypesFactory_Package.getInstance.PLAYER_TYPE_ONE, -(1), -(1));
    LEVEL_NAME := To_Unbounded_String ("LEVEL");
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.game.GameInfo_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.game.GameInfo_Package;
 

@@ -32,8 +32,17 @@ with org.allbinary.math.FrameUtil_Package_References;
 with org.allbinary.math.Angle_Package;
 with org.allbinary.math.FrameUtil_Package;
 with org.allbinary.math.NamedAngle_Package;
+with org.allbinary.logic.communication.log.LogUtil_Package; pragma Elaborate (org.allbinary.logic.communication.log.LogUtil_Package);
+with org.allbinary.logic.string_Id.StringMaker_Package; pragma Elaborate (org.allbinary.logic.string_Id.StringMaker_Package);
+with org.allbinary.math.Angle_Package; pragma Elaborate (org.allbinary.math.Angle_Package);
+with org.allbinary.math.NamedAngle_Package; pragma Elaborate (org.allbinary.math.NamedAngle_Package);
+with org.allbinary.string_Id.CommonPhoneStrings_Package; pragma Elaborate (org.allbinary.string_Id.CommonPhoneStrings_Package);
+with org.allbinary.string_Id.CommonSeps_Package; pragma Elaborate (org.allbinary.string_Id.CommonSeps_Package);
+with org.allbinary.string_Id.CommonStrings_Package; pragma Elaborate (org.allbinary.string_Id.CommonStrings_Package);
 
 package body org.allbinary.math.AngleFactory_Package is
+
+   pragma Suppress (Elaboration_Check);
 
    package JsType_Package renames Standard.jsinterop.annotations.JsType_Package;
    package StringMaker_Package renames Standard.org.allbinary.logic.string_Id.StringMaker_Package;
@@ -112,26 +121,26 @@ package body org.allbinary.math.AngleFactory_Package is
    begin
       Initialize_Fields (This);
         commonPhoneStrings := CommonPhoneStrings_Package.getInstance;
-        total := Short_Integer (This.angleArray'Length);
-        This.UP := NamedAngle_Package.Create (Short_Integer (0), commonPhoneStrings.UP);
+        total := Java_To_Short (Long_Long_Integer (This.angleArray'Length));
+        This.UP := NamedAngle_Package.Create (Java_To_Short (Long_Long_Integer (0)), commonPhoneStrings.UP);
         This.angleArray (0) := Angle_Access (This.UP);
         for index in 1 .. (90) - 1 loop
-            This.angleArray (index) := Angle_Package.Create (Short_Integer (index));
+            This.angleArray (index) := Angle_Package.Create (Java_To_Short (Long_Long_Integer (index)));
         end loop;
-        This.RIGHT := NamedAngle_Package.Create (Short_Integer (90), commonPhoneStrings.RIGHT);
+        This.RIGHT := NamedAngle_Package.Create (Java_To_Short (Long_Long_Integer (90)), commonPhoneStrings.RIGHT);
         This.angleArray (90) := Angle_Access (This.RIGHT);
         for index in 91 .. (180) - 1 loop
-            This.angleArray (index) := Angle_Package.Create (Short_Integer (index));
+            This.angleArray (index) := Angle_Package.Create (Java_To_Short (Long_Long_Integer (index)));
         end loop;
-        This.DOWN := NamedAngle_Package.Create (Short_Integer (180), commonPhoneStrings.DOWN);
+        This.DOWN := NamedAngle_Package.Create (Java_To_Short (Long_Long_Integer (180)), commonPhoneStrings.DOWN);
         This.angleArray (180) := Angle_Access (This.DOWN);
         for index in 181 .. (270) - 1 loop
-            This.angleArray (index) := Angle_Package.Create (Short_Integer (index));
+            This.angleArray (index) := Angle_Package.Create (Java_To_Short (Long_Long_Integer (index)));
         end loop;
-        This.LEFT := NamedAngle_Package.Create (Short_Integer (270), commonPhoneStrings.LEFT);
+        This.LEFT := NamedAngle_Package.Create (Java_To_Short (Long_Long_Integer (270)), commonPhoneStrings.LEFT);
         This.angleArray (270) := Angle_Access (This.LEFT);
         for index in 271 .. (Integer (total)) - 1 loop
-            This.angleArray (index) := Angle_Package.Create (Short_Integer (index));
+            This.angleArray (index) := Angle_Package.Create (Java_To_Short (Long_Long_Integer (index)));
         end loop;
    end Initialize;
 

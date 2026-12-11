@@ -27,6 +27,11 @@ with org.allbinary.math.FrameUtil_Package_References;
 with org.allbinary.math.AngleIncrementInfo_Package;
 with org.allbinary.math.AngleIncrementInfoFactory_Package;
 with org.allbinary.math.FrameUtil_Package;
+with org.allbinary.logic.string_Id.StringMaker_Package; pragma Elaborate (org.allbinary.logic.string_Id.StringMaker_Package);
+with org.allbinary.logic.string_Id.StringUtil_Package; pragma Elaborate (org.allbinary.logic.string_Id.StringUtil_Package);
+with org.allbinary.math.AngleIncrementInfoFactory_Package; pragma Elaborate (org.allbinary.math.AngleIncrementInfoFactory_Package);
+with org.allbinary.math.FrameUtil_Package; pragma Elaborate (org.allbinary.math.FrameUtil_Package);
+with org.allbinary.string_Id.CommonSeps_Package; pragma Elaborate (org.allbinary.string_Id.CommonSeps_Package);
 
 package body org.allbinary.math.AngleInfo_Package is
 
@@ -87,8 +92,8 @@ package body org.allbinary.math.AngleInfo_Package is
    procedure adjustAngle (This : in out AngleInfo; frame : Integer) is
       newAngle : Integer;
    begin
-        newAngle := ((Integer (This.angleIncrementInfo.getAngleIncrement)) * (frame)) - (90);
-        AngleInfo'Class (This).setAngle (Short_Integer (This.frameUtil.adjustAngleToFrameAngle (newAngle)));
+        newAngle := ((Integer (Integer (This.angleIncrementInfo.getAngleIncrement))) * (frame)) - (90);
+        AngleInfo'Class (This).setAngle (Java_To_Short (Long_Long_Integer (This.frameUtil.adjustAngleToFrameAngle (newAngle))));
    end adjustAngle;
 
    function getAngle (This : in out AngleInfo) return Short_Integer is

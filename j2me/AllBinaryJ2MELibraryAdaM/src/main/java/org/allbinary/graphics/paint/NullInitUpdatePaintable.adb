@@ -20,6 +20,7 @@ with org.allbinary.graphics.paint.InitUpdatePaintableInterface_Package;
 with org.allbinary.graphics.paint.Paintable_Package;
 with org.allbinary.graphics.paint.PaintableInterface_Package;
 with org.allbinary.init.UpdateInterface_Package;
+with org.allbinary.graphics.paint.InitUpdatePaintable_Package; pragma Elaborate (org.allbinary.graphics.paint.InitUpdatePaintable_Package);
 
 package body org.allbinary.graphics.paint.NullInitUpdatePaintable_Package is
 

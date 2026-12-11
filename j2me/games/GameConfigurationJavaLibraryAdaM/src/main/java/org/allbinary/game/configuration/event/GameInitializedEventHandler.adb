@@ -22,6 +22,7 @@ with org.allbinary.util.BasicArrayList_Package;
 with org.allbinary.game.configuration.event.GameInitializedEvent_Package;
 with org.allbinary.game.configuration.event.GameInitializedListenerInterface_Package;
 with org.allbinary.game.resource.ResourceLoadingLevel_Package;
+with org.allbinary.logic.util.event.handler.BasicEventHandler_Package; pragma Elaborate (org.allbinary.logic.util.event.handler.BasicEventHandler_Package);
 
 package body org.allbinary.game.configuration.event.GameInitializedEventHandler_Package is
 

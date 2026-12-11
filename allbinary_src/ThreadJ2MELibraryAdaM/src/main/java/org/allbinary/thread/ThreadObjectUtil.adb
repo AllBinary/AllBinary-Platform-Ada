@@ -8,6 +8,8 @@ with org.allbinary.thread.PriorityRunnable_Package_References;
 with java.lang.Thread_Package; use java.lang.Thread_Package;
 with org.allbinary.thread.NullPriorityRunnable_Package;
 with org.allbinary.thread.PriorityRunnable_Package;
+with org.allbinary.TsUtil_Package; pragma Elaborate (org.allbinary.TsUtil_Package);
+with org.allbinary.thread.NullPriorityRunnable_Package; pragma Elaborate (org.allbinary.thread.NullPriorityRunnable_Package);
 
 package body org.allbinary.thread.ThreadObjectUtil_Package is
 

@@ -14,6 +14,7 @@
 
 
 with org.allbinary.thread.RunnableInterface_Package;
+with org.allbinary.thread.ABRunnable_Package; pragma Elaborate (org.allbinary.thread.ABRunnable_Package);
 
 package body org.allbinary.thread.NullABRunnable_Package is
 

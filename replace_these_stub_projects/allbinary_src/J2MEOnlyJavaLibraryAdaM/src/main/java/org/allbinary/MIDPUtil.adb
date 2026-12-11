@@ -26,6 +26,8 @@ with javax.microedition.media.Player_Package; use javax.microedition.media.Playe
 with javax.microedition.media.Player_Package_References;
 with javax.microedition.lcdui.Displayable_Package;
 with javax.microedition.lcdui.Screen_Package;
+with javax.microedition.lcdui.Image_Package; pragma Elaborate (javax.microedition.lcdui.Image_Package);
+with javax.microedition.media.Manager_Package; pragma Elaborate (javax.microedition.media.Manager_Package);
 
 package body org.allbinary.MIDPUtil_Package is
 

@@ -21,21 +21,25 @@ with org.allbinary.canvas.Processor_Package; use org.allbinary.canvas.Processor_
 with org.allbinary.canvas.Processor_Package_References;
 with org.allbinary.midlet.MidletExitProcessor_Package; use org.allbinary.midlet.MidletExitProcessor_Package;
 with org.allbinary.midlet.MidletExitProcessor_Package;
+with org.allbinary.AppletUtil_Package; pragma Elaborate (org.allbinary.AppletUtil_Package);
+with org.allbinary.J2MEUtil_Package; pragma Elaborate (org.allbinary.J2MEUtil_Package);
+with org.allbinary.canvas.Processor_Package; pragma Elaborate (org.allbinary.canvas.Processor_Package);
+with org.allbinary.midlet.MidletExitProcessor_Package; pragma Elaborate (org.allbinary.midlet.MidletExitProcessor_Package);
 
 package body org.allbinary.midlet.MidletExitProcessorFactory_Package is
 
    package AppletUtil_Package renames Standard.org.allbinary.AppletUtil_Package;
    package J2MEUtil_Package renames Standard.org.allbinary.J2MEUtil_Package;
-   subtype MIDlet_Access is javax.microedition.midlet.MIDlet_Package_References.MIDlet_Access;
-   function "=" (Left, Right : MIDlet_Access) return Boolean renames javax.microedition.midlet.MIDlet_Package_References."=";
-   subtype MIDlet_Access_Array is javax.microedition.midlet.MIDlet_Package_References.MIDlet_Access_Array;
-   function "=" (Left, Right : MIDlet_Access_Array) return Boolean renames javax.microedition.midlet.MIDlet_Package_References."=";
-   subtype MIDlet_Access_Array_Access is javax.microedition.midlet.MIDlet_Package_References.MIDlet_Access_Array_Access;
-   function "=" (Left, Right : MIDlet_Access_Array_Access) return Boolean renames javax.microedition.midlet.MIDlet_Package_References."=";
-   subtype MIDlet_Access_Array_Access_Array is javax.microedition.midlet.MIDlet_Package_References.MIDlet_Access_Array_Access_Array;
-   function "=" (Left, Right : MIDlet_Access_Array_Access_Array) return Boolean renames javax.microedition.midlet.MIDlet_Package_References."=";
-   subtype MIDlet_Access_Array_Access_Array_Access is javax.microedition.midlet.MIDlet_Package_References.MIDlet_Access_Array_Access_Array_Access;
-   function "=" (Left, Right : MIDlet_Access_Array_Access_Array_Access) return Boolean renames javax.microedition.midlet.MIDlet_Package_References."=";
+   subtype MIDlet_Access is Standard.javax.microedition.midlet.MIDlet_Package_References.MIDlet_Access;
+   function "=" (Left, Right : MIDlet_Access) return Boolean renames Standard.javax.microedition.midlet.MIDlet_Package_References."=";
+   subtype MIDlet_Access_Array is Standard.javax.microedition.midlet.MIDlet_Package_References.MIDlet_Access_Array;
+   function "=" (Left, Right : MIDlet_Access_Array) return Boolean renames Standard.javax.microedition.midlet.MIDlet_Package_References."=";
+   subtype MIDlet_Access_Array_Access is Standard.javax.microedition.midlet.MIDlet_Package_References.MIDlet_Access_Array_Access;
+   function "=" (Left, Right : MIDlet_Access_Array_Access) return Boolean renames Standard.javax.microedition.midlet.MIDlet_Package_References."=";
+   subtype MIDlet_Access_Array_Access_Array is Standard.javax.microedition.midlet.MIDlet_Package_References.MIDlet_Access_Array_Access_Array;
+   function "=" (Left, Right : MIDlet_Access_Array_Access_Array) return Boolean renames Standard.javax.microedition.midlet.MIDlet_Package_References."=";
+   subtype MIDlet_Access_Array_Access_Array_Access is Standard.javax.microedition.midlet.MIDlet_Package_References.MIDlet_Access_Array_Access_Array_Access;
+   function "=" (Left, Right : MIDlet_Access_Array_Access_Array_Access) return Boolean renames Standard.javax.microedition.midlet.MIDlet_Package_References."=";
    subtype Processor_Access is org.allbinary.canvas.Processor_Package_References.Processor_Access;
    function "=" (Left, Right : Processor_Access) return Boolean renames org.allbinary.canvas.Processor_Package_References."=";
    subtype Processor_Access_Array is org.allbinary.canvas.Processor_Package_References.Processor_Access_Array;
@@ -72,7 +76,7 @@ package body org.allbinary.midlet.MidletExitProcessorFactory_Package is
    function getExitInstance (This : in out MidletExitProcessorFactory; midlet_Param : access MIDlet_Package.MIDlet'Class) return Processor_Access is
       midlet : constant MIDlet_Access := MIDlet_Access (midlet_Param);
    begin
-        if (AppletUtil_Package.isAppletLoader (midlet)) or else (J2MEUtil_Package.isJ2ME) then
+        if (AppletUtil_Package.isAppletLoader (Java_Object_Access (midlet))) or else (J2MEUtil_Package.isJ2ME) then
             return Processor_Package.getInstance;
         else
             return Processor_Access (MidletExitProcessor_Package.Create (midlet));
@@ -87,8 +91,11 @@ package body org.allbinary.midlet.MidletExitProcessorFactory_Package is
    end getExitInstance;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.midlet.MidletExitProcessorFactory_Package");
    instance := MidletExitProcessorFactory_Package.Create;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.midlet.MidletExitProcessorFactory_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.midlet.MidletExitProcessorFactory_Package;
 

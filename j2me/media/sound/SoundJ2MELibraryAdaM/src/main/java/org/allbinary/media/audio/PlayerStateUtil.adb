@@ -16,7 +16,8 @@
 with javax.microedition.media.Player_Package; use javax.microedition.media.Player_Package;
 with org.allbinary.string_Id.CommonStrings_Package; use org.allbinary.string_Id.CommonStrings_Package;
 with org.allbinary.string_Id.CommonStrings_Package_References;
-with javax.microedition.media.PlayerListener_Package;
+with javax.microedition.media.Player_Package; pragma Elaborate (javax.microedition.media.Player_Package);
+with org.allbinary.string_Id.CommonStrings_Package; pragma Elaborate (org.allbinary.string_Id.CommonStrings_Package);
 
 package body org.allbinary.media.audio.PlayerStateUtil_Package is
 
@@ -84,8 +85,11 @@ package body org.allbinary.media.audio.PlayerStateUtil_Package is
    end convert;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.media.audio.PlayerStateUtil_Package");
    instance := PlayerStateUtil_Package.Create;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.media.audio.PlayerStateUtil_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.media.audio.PlayerStateUtil_Package;
 

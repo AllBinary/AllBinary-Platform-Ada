@@ -26,36 +26,39 @@ with org.allbinary.util.BasicArrayList_Package; use org.allbinary.util.BasicArra
 with org.allbinary.util.BasicArrayList_Package_References;
 with org.allbinary.util.BasicArrayListD_Package; use org.allbinary.util.BasicArrayListD_Package;
 with org.allbinary.media.audio.NullControl_Package; use org.allbinary.media.audio.NullControl_Package;
-with org.allbinary.util.ArrayUtil_Package;
 with org.allbinary.util.BasicArrayListS_Package;
-with org.allbinary.logic.math.MathUtil_Package;
 with org.allbinary.media.audio.NullControl_Package;
+with javax.microedition.media.Player_Package; pragma Elaborate (javax.microedition.media.Player_Package);
+with org.allbinary.logic.string_Id.StringUtil_Package; pragma Elaborate (org.allbinary.logic.string_Id.StringUtil_Package);
+with org.allbinary.media.audio.NullControl_Package; pragma Elaborate (org.allbinary.media.audio.NullControl_Package);
+with org.allbinary.string_Id.CommonStrings_Package; pragma Elaborate (org.allbinary.string_Id.CommonStrings_Package);
+with org.allbinary.util.BasicArrayListD_Package; pragma Elaborate (org.allbinary.util.BasicArrayListD_Package);
 
 package body org.allbinary.media.audio.BasicPlayer_Package is
 
    package MediaException_Package renames Standard.javax.microedition.media.MediaException_Package;
    package StringUtil_Package renames Standard.org.allbinary.logic.string_Id.StringUtil_Package;
    package BasicArrayListD_Package renames Standard.org.allbinary.util.BasicArrayListD_Package;
-   subtype Control_Access is javax.microedition.media.Control_Package_References.Control_Access;
-   function "=" (Left, Right : Control_Access) return Boolean renames javax.microedition.media.Control_Package_References."=";
-   subtype Control_Access_Array is javax.microedition.media.Control_Package_References.Control_Access_Array;
-   function "=" (Left, Right : Control_Access_Array) return Boolean renames javax.microedition.media.Control_Package_References."=";
-   subtype Control_Access_Array_Access is javax.microedition.media.Control_Package_References.Control_Access_Array_Access;
-   function "=" (Left, Right : Control_Access_Array_Access) return Boolean renames javax.microedition.media.Control_Package_References."=";
-   subtype Control_Access_Array_Access_Array is javax.microedition.media.Control_Package_References.Control_Access_Array_Access_Array;
-   function "=" (Left, Right : Control_Access_Array_Access_Array) return Boolean renames javax.microedition.media.Control_Package_References."=";
-   subtype Control_Access_Array_Access_Array_Access is javax.microedition.media.Control_Package_References.Control_Access_Array_Access_Array_Access;
-   function "=" (Left, Right : Control_Access_Array_Access_Array_Access) return Boolean renames javax.microedition.media.Control_Package_References."=";
-   subtype PlayerListener_Access is javax.microedition.media.PlayerListener_Package_References.PlayerListener_Access;
-   function "=" (Left, Right : PlayerListener_Access) return Boolean renames javax.microedition.media.PlayerListener_Package_References."=";
-   subtype PlayerListener_Access_Array is javax.microedition.media.PlayerListener_Package_References.PlayerListener_Access_Array;
-   function "=" (Left, Right : PlayerListener_Access_Array) return Boolean renames javax.microedition.media.PlayerListener_Package_References."=";
-   subtype PlayerListener_Access_Array_Access is javax.microedition.media.PlayerListener_Package_References.PlayerListener_Access_Array_Access;
-   function "=" (Left, Right : PlayerListener_Access_Array_Access) return Boolean renames javax.microedition.media.PlayerListener_Package_References."=";
-   subtype PlayerListener_Access_Array_Access_Array is javax.microedition.media.PlayerListener_Package_References.PlayerListener_Access_Array_Access_Array;
-   function "=" (Left, Right : PlayerListener_Access_Array_Access_Array) return Boolean renames javax.microedition.media.PlayerListener_Package_References."=";
-   subtype PlayerListener_Access_Array_Access_Array_Access is javax.microedition.media.PlayerListener_Package_References.PlayerListener_Access_Array_Access_Array_Access;
-   function "=" (Left, Right : PlayerListener_Access_Array_Access_Array_Access) return Boolean renames javax.microedition.media.PlayerListener_Package_References."=";
+   subtype Control_Access is Standard.javax.microedition.media.Control_Package_References.Control_Access;
+   function "=" (Left, Right : Control_Access) return Boolean renames Standard.javax.microedition.media.Control_Package_References."=";
+   subtype Control_Access_Array is Standard.javax.microedition.media.Control_Package_References.Control_Access_Array;
+   function "=" (Left, Right : Control_Access_Array) return Boolean renames Standard.javax.microedition.media.Control_Package_References."=";
+   subtype Control_Access_Array_Access is Standard.javax.microedition.media.Control_Package_References.Control_Access_Array_Access;
+   function "=" (Left, Right : Control_Access_Array_Access) return Boolean renames Standard.javax.microedition.media.Control_Package_References."=";
+   subtype Control_Access_Array_Access_Array is Standard.javax.microedition.media.Control_Package_References.Control_Access_Array_Access_Array;
+   function "=" (Left, Right : Control_Access_Array_Access_Array) return Boolean renames Standard.javax.microedition.media.Control_Package_References."=";
+   subtype Control_Access_Array_Access_Array_Access is Standard.javax.microedition.media.Control_Package_References.Control_Access_Array_Access_Array_Access;
+   function "=" (Left, Right : Control_Access_Array_Access_Array_Access) return Boolean renames Standard.javax.microedition.media.Control_Package_References."=";
+   subtype PlayerListener_Access is Standard.javax.microedition.media.PlayerListener_Package_References.PlayerListener_Access;
+   function "=" (Left, Right : PlayerListener_Access) return Boolean renames Standard.javax.microedition.media.PlayerListener_Package_References."=";
+   subtype PlayerListener_Access_Array is Standard.javax.microedition.media.PlayerListener_Package_References.PlayerListener_Access_Array;
+   function "=" (Left, Right : PlayerListener_Access_Array) return Boolean renames Standard.javax.microedition.media.PlayerListener_Package_References."=";
+   subtype PlayerListener_Access_Array_Access is Standard.javax.microedition.media.PlayerListener_Package_References.PlayerListener_Access_Array_Access;
+   function "=" (Left, Right : PlayerListener_Access_Array_Access) return Boolean renames Standard.javax.microedition.media.PlayerListener_Package_References."=";
+   subtype PlayerListener_Access_Array_Access_Array is Standard.javax.microedition.media.PlayerListener_Package_References.PlayerListener_Access_Array_Access_Array;
+   function "=" (Left, Right : PlayerListener_Access_Array_Access_Array) return Boolean renames Standard.javax.microedition.media.PlayerListener_Package_References."=";
+   subtype PlayerListener_Access_Array_Access_Array_Access is Standard.javax.microedition.media.PlayerListener_Package_References.PlayerListener_Access_Array_Access_Array_Access;
+   function "=" (Left, Right : PlayerListener_Access_Array_Access_Array_Access) return Boolean renames Standard.javax.microedition.media.PlayerListener_Package_References."=";
    subtype CommonStrings_Access is org.allbinary.string_Id.CommonStrings_Package_References.CommonStrings_Access;
    function "=" (Left, Right : CommonStrings_Access) return Boolean renames org.allbinary.string_Id.CommonStrings_Package_References."=";
    subtype CommonStrings_Access_Array is org.allbinary.string_Id.CommonStrings_Package_References.CommonStrings_Access_Array;
@@ -123,15 +126,15 @@ package body org.allbinary.media.audio.BasicPlayer_Package is
    procedure addPlayerListener (This : in out BasicPlayer; playerListener_Param : access PlayerListener_Package.PlayerListener'Class) is
       playerListener : constant PlayerListener_Access := PlayerListener_Access (playerListener_Param);
    begin
-        if not (This.listenersList.contains (Java_Object_Access (playerListener))) then
-            This.listenersList.add (Java_Object_Access (playerListener));
+        if not (This.listenersList.contains (PlayerListener_Package.Java_Object_Access_From_PlayerListener (playerListener))) then
+            This.listenersList.add (PlayerListener_Package.Java_Object_Access_From_PlayerListener (playerListener));
         end if;
    end addPlayerListener;
 
    procedure removePlayerListener (This : in out BasicPlayer; playerListener_Param : access PlayerListener_Package.PlayerListener'Class) is
       playerListener : constant PlayerListener_Access := PlayerListener_Access (playerListener_Param);
    begin
-        This.listenersList.remove (Java_Object_Access (playerListener));
+        This.listenersList.remove (PlayerListener_Package.Java_Object_Access_From_PlayerListener (playerListener));
    end removePlayerListener;
 
    function getState (This : in out BasicPlayer) return Integer is
@@ -219,8 +222,11 @@ package body org.allbinary.media.audio.BasicPlayer_Package is
    end setMediaTime;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.media.audio.BasicPlayer_Package");
    CONTROL_TYPE := To_Unbounded_String ("ToneControl");
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.media.audio.BasicPlayer_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.media.audio.BasicPlayer_Package;
 

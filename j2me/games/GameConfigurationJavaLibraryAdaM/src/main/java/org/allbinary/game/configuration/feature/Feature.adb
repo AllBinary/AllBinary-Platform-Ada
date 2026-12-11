@@ -30,8 +30,11 @@ with org.allbinary.game.configuration.feature.GameFeatureUtil_Package;
 with javax.microedition.lcdui.Item_Package;
 with org.allbinary.logic.communication.log.LogUtil_Package;
 with org.allbinary.TsUtil_Package;
+with org.allbinary.logic.StdUtil_Package; pragma Elaborate (org.allbinary.logic.StdUtil_Package);
 
 package body org.allbinary.game.configuration.feature.Feature_Package is
+
+   pragma Suppress (Elaboration_Check);
 
    package ChangedGameFeatureListener_Package renames Standard.org.allbinary.game.configuration.event.ChangedGameFeatureListener_Package;
    package StdUtil_Package renames Standard.org.allbinary.logic.StdUtil_Package;

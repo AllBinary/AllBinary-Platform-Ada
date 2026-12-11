@@ -41,10 +41,8 @@ with Ada.Numerics.Long_Elementary_Functions;
 with Ada.Tags;
 with Ada.Text_IO;
 with AllBinary_Java; use AllBinary_Java;
-limited with javax.microedition.lcdui.Displayable_Package;
-with javax.microedition.lcdui.Displayable_Package_References;
-limited with javax.microedition.midlet.MIDlet_Package;
-with javax.microedition.midlet.MIDlet_Package_References;
+with javax.microedition.lcdui.Displayable_Package; use javax.microedition.lcdui.Displayable_Package;
+with javax.microedition.midlet.MIDlet_Package; use javax.microedition.midlet.MIDlet_Package;
 with org.allbinary.view.EmulatorViewInterface_Package; use org.allbinary.view.EmulatorViewInterface_Package;
 
 package org.allbinary.view.NullEmulatorView_Package is
@@ -52,26 +50,6 @@ package org.allbinary.view.NullEmulatorView_Package is
    package Displayable_Package renames Standard.javax.microedition.lcdui.Displayable_Package;
    package MIDlet_Package renames Standard.javax.microedition.midlet.MIDlet_Package;
    package Reference_Types is
-   subtype Displayable_Access is javax.microedition.lcdui.Displayable_Package_References.Displayable_Access;
-   use type Displayable_Access;
-   subtype Displayable_Access_Array is javax.microedition.lcdui.Displayable_Package_References.Displayable_Access_Array;
-   use type Displayable_Access_Array;
-   subtype Displayable_Access_Array_Access is javax.microedition.lcdui.Displayable_Package_References.Displayable_Access_Array_Access;
-   use type Displayable_Access_Array_Access;
-   subtype Displayable_Access_Array_Access_Array is javax.microedition.lcdui.Displayable_Package_References.Displayable_Access_Array_Access_Array;
-   use type Displayable_Access_Array_Access_Array;
-   subtype Displayable_Access_Array_Access_Array_Access is javax.microedition.lcdui.Displayable_Package_References.Displayable_Access_Array_Access_Array_Access;
-   use type Displayable_Access_Array_Access_Array_Access;
-   subtype MIDlet_Access is javax.microedition.midlet.MIDlet_Package_References.MIDlet_Access;
-   use type MIDlet_Access;
-   subtype MIDlet_Access_Array is javax.microedition.midlet.MIDlet_Package_References.MIDlet_Access_Array;
-   use type MIDlet_Access_Array;
-   subtype MIDlet_Access_Array_Access is javax.microedition.midlet.MIDlet_Package_References.MIDlet_Access_Array_Access;
-   use type MIDlet_Access_Array_Access;
-   subtype MIDlet_Access_Array_Access_Array is javax.microedition.midlet.MIDlet_Package_References.MIDlet_Access_Array_Access_Array;
-   use type MIDlet_Access_Array_Access_Array;
-   subtype MIDlet_Access_Array_Access_Array_Access is javax.microedition.midlet.MIDlet_Package_References.MIDlet_Access_Array_Access_Array_Access;
-   use type MIDlet_Access_Array_Access_Array_Access;
    end Reference_Types;
    use Reference_Types;
 

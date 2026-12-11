@@ -18,6 +18,7 @@ with org.allbinary.game.configuration.GameConfiguration_Package; use org.allbina
 with org.allbinary.game.configuration.GameConfiguration_Package_References;
 with org.allbinary.game.configuration.GameConfiguration_Package;
 with javax.microedition.lcdui.Item_Package;
+with javax.microedition.lcdui.Gauge_Package; pragma Elaborate (javax.microedition.lcdui.Gauge_Package);
 
 package body org.allbinary.game.configuration.GameConfigurationGauge_Package is
 

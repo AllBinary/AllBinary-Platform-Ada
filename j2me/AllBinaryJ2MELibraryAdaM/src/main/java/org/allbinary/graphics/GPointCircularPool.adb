@@ -18,6 +18,9 @@ with org.allbinary.util.CircularIndexUtil_Package; use org.allbinary.util.Circul
 with org.allbinary.graphics.CustomGPoint_Package; use org.allbinary.graphics.CustomGPoint_Package;
 with org.allbinary.graphics.CustomGPoint_Package;
 with org.allbinary.graphics.GPoint_Package;
+with org.allbinary.graphics.CustomGPoint_Package; pragma Elaborate (org.allbinary.graphics.CustomGPoint_Package);
+with org.allbinary.logic.util.cache.BaseCircularPool_Package; pragma Elaborate (org.allbinary.logic.util.cache.BaseCircularPool_Package);
+with org.allbinary.util.CircularIndexUtil_Package; pragma Elaborate (org.allbinary.util.CircularIndexUtil_Package);
 
 package body org.allbinary.graphics.GPointCircularPool_Package is
 

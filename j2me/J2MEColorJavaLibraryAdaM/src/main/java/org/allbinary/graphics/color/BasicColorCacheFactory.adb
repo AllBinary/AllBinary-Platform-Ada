@@ -22,6 +22,8 @@ with org.allbinary.graphics.color.BasicColorFactory_Package; use org.allbinary.g
 with org.allbinary.graphics.color.BasicColor_Package;
 with org.allbinary.graphics.color.BasicColorFactory_Package;
 with org.allbinary.graphics.color.BasicColor_Package_References;
+with org.allbinary.graphics.color.BasicColorFactory_Package; pragma Elaborate (org.allbinary.graphics.color.BasicColorFactory_Package);
+with org.allbinary.logic.StdUtil_Package; pragma Elaborate (org.allbinary.logic.StdUtil_Package);
 
 package body org.allbinary.graphics.color.BasicColorCacheFactory_Package is
 
@@ -74,7 +76,7 @@ package body org.allbinary.graphics.color.BasicColorCacheFactory_Package is
    procedure add (This : in out BasicColorCacheFactory; basicDefaultColor_Param : access BasicColor_Package.BasicColor'Class) is
       basicDefaultColor : constant BasicColor_Access := BasicColor_Access (basicDefaultColor_Param);
    begin
-        This.hashtable.put (Java_Box (basicDefaultColor.intValue), basicDefaultColor);
+        This.hashtable.put (Java_Box (Integer (basicDefaultColor.intValue)), basicDefaultColor);
    end add;
 
    function getAndOrCreate (This : in out BasicColorCacheFactory; integer_Id : Integer) return BasicColor_Access is

@@ -47,7 +47,7 @@ package body org.allbinary.time.GameTickTimeDelayHelper_Package is
 
    procedure loop_Id (This : in out GameTickTimeDelayHelper) is
    begin
-        if (This.lastStartTime) = (Long_Long_Integer'First) then
+        if (This.lastStartTime) = (Long_Long_Integer (Long_Long_Integer'First)) then
             This.timeDelta := 0;
         else
             This.timeDelta := (Java_Current_Time_Millis) - (This.lastStartTime);

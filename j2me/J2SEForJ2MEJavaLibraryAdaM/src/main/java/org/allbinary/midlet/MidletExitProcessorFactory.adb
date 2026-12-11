@@ -21,6 +21,10 @@ with org.allbinary.canvas.Processor_Package; use org.allbinary.canvas.Processor_
 with org.allbinary.canvas.Processor_Package_References;
 with org.allbinary.midlet.MidletExitProcessor_Package; use org.allbinary.midlet.MidletExitProcessor_Package;
 with org.allbinary.midlet.MidletExitProcessor_Package;
+with org.allbinary.AppletUtil_Package; pragma Elaborate (org.allbinary.AppletUtil_Package);
+with org.allbinary.J2MEUtil_Package; pragma Elaborate (org.allbinary.J2MEUtil_Package);
+with org.allbinary.canvas.Processor_Package; pragma Elaborate (org.allbinary.canvas.Processor_Package);
+with org.allbinary.midlet.MidletExitProcessor_Package; pragma Elaborate (org.allbinary.midlet.MidletExitProcessor_Package);
 
 package body org.allbinary.midlet.MidletExitProcessorFactory_Package is
 
@@ -72,7 +76,7 @@ package body org.allbinary.midlet.MidletExitProcessorFactory_Package is
    function getExitInstance (This : in out MidletExitProcessorFactory; midlet_Param : access MIDlet_Package.MIDlet'Class) return Processor_Access is
       midlet : constant MIDlet_Access := MIDlet_Access (midlet_Param);
    begin
-        if (AppletUtil_Package.isAppletLoader (midlet)) or else (J2MEUtil_Package.isJ2ME) then
+        if (AppletUtil_Package.isAppletLoader (Java_Object_Access (midlet))) or else (J2MEUtil_Package.isJ2ME) then
             return Processor_Package.getInstance;
         else
             return Processor_Access (MidletExitProcessor_Package.Create (midlet));

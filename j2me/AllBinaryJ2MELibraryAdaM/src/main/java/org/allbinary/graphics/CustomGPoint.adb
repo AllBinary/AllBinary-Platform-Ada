@@ -13,6 +13,7 @@
 --  Generated Code Do Not Modify
 
 
+with org.allbinary.graphics.GPoint_Package; pragma Elaborate (org.allbinary.graphics.GPoint_Package);
 
 package body org.allbinary.graphics.CustomGPoint_Package is
 

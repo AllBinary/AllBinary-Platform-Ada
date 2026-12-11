@@ -24,6 +24,13 @@ with org.allbinary.time.GameTickTimeDelayHelper_Package_References;
 with org.allbinary.time.GameTickTimeDelayHelperFactory_Package; use org.allbinary.time.GameTickTimeDelayHelperFactory_Package;
 with org.allbinary.time.TimeDelayHelper_Package; use org.allbinary.time.TimeDelayHelper_Package;
 with org.allbinary.time.TimeDelayHelper_Package_References;
+with org.allbinary.logic.math.PrimitiveLongSingleton_Package; pragma Elaborate (org.allbinary.logic.math.PrimitiveLongSingleton_Package);
+with org.allbinary.logic.math.ScaleFactorFactory_Package; pragma Elaborate (org.allbinary.logic.math.ScaleFactorFactory_Package);
+with org.allbinary.logic.string_Id.StringMaker_Package; pragma Elaborate (org.allbinary.logic.string_Id.StringMaker_Package);
+with org.allbinary.logic.string_Id.StringUtil_Package; pragma Elaborate (org.allbinary.logic.string_Id.StringUtil_Package);
+with org.allbinary.string_Id.CommonSeps_Package; pragma Elaborate (org.allbinary.string_Id.CommonSeps_Package);
+with org.allbinary.time.GameTickTimeDelayHelperFactory_Package; pragma Elaborate (org.allbinary.time.GameTickTimeDelayHelperFactory_Package);
+with org.allbinary.time.TimeDelayHelper_Package; pragma Elaborate (org.allbinary.time.TimeDelayHelper_Package);
 
 package body org.allbinary.canvas.BaseGameStatistics_Package is
 
@@ -128,7 +135,7 @@ package body org.allbinary.canvas.BaseGameStatistics_Package is
    begin
         elapsed := This.timeDelayHelper.getElapsed (This.gameTickTimeDelayHelper.startTime);
         if (elapsed) > (1) then
-            time := Short_Integer (((This.totalRefreshes) / ((Java_Shift_Right_Arithmetic (elapsed, This.DEFAULT_SCALE_FACTOR)))));
+            time := Java_To_Short (Long_Long_Integer (((This.totalRefreshes) / ((Java_Shift_Right_Arithmetic (elapsed, This.DEFAULT_SCALE_FACTOR))))));
             return time;
         else
             return 0;

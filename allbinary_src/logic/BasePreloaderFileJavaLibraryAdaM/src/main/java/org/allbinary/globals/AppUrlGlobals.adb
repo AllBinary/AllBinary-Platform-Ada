@@ -14,6 +14,8 @@
 
 
 with org.allbinary.logic.string_Id.StringUtil_Package; use org.allbinary.logic.string_Id.StringUtil_Package;
+with org.allbinary.globals.UrlGlobalsInterface_Package; pragma Elaborate (org.allbinary.globals.UrlGlobalsInterface_Package);
+with org.allbinary.logic.string_Id.StringUtil_Package; pragma Elaborate (org.allbinary.logic.string_Id.StringUtil_Package);
 
 package body org.allbinary.globals.AppUrlGlobals_Package is
 
@@ -68,8 +70,11 @@ package body org.allbinary.globals.AppUrlGlobals_Package is
    end getMainPath;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.globals.AppUrlGlobals_Package");
    NULL_APP_URL_GLOBALS := AppUrlGlobals_Package.Create;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.globals.AppUrlGlobals_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.globals.AppUrlGlobals_Package;
 

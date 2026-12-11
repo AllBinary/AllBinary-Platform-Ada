@@ -20,6 +20,7 @@ with org.allbinary.business.user.role.BasicUserRole_Package; use org.allbinary.b
 with org.allbinary.business.user.role.BasicUserRole_Package_References;
 with org.allbinary.util.BasicArrayListS_Package;
 with org.allbinary.business.user.role.BasicUserRole_Package;
+with org.allbinary.util.BasicArrayListD_Package; pragma Elaborate (org.allbinary.util.BasicArrayListD_Package);
 
 package body org.allbinary.business.user.role.BasicUserRoles_Package is
 

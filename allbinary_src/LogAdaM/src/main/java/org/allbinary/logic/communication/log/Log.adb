@@ -18,6 +18,8 @@ with org.allbinary.logic.communication.log.LogFormatUtil_Package; use org.allbin
 with org.allbinary.logic.communication.log.LogFormatUtil_Package_References;
 with org.allbinary.logic.java.exception_Id.ExceptionUtil_Package;
 with org.allbinary.logic.string_Id.StringUtil_Package;
+with org.allbinary.logic.communication.log.LogFormatUtil_Package; pragma Elaborate (org.allbinary.logic.communication.log.LogFormatUtil_Package);
+with org.allbinary.string_Id.CommonStrings_Package; pragma Elaborate (org.allbinary.string_Id.CommonStrings_Package);
 
 package body org.allbinary.logic.communication.log.Log_Package is
 

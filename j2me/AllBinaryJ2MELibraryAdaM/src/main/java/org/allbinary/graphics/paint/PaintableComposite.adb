@@ -17,6 +17,7 @@ with javax.microedition.lcdui.Graphics_Package; use javax.microedition.lcdui.Gra
 with org.allbinary.graphics.paint.PaintableInterface_Package; use org.allbinary.graphics.paint.PaintableInterface_Package;
 with org.allbinary.graphics.color.BasicColor_Package;
 with org.allbinary.graphics.paint.PaintableInterface_Package;
+with org.allbinary.graphics.paint.Paintable_Package; pragma Elaborate (org.allbinary.graphics.paint.Paintable_Package);
 
 package body org.allbinary.graphics.paint.PaintableComposite_Package is
 

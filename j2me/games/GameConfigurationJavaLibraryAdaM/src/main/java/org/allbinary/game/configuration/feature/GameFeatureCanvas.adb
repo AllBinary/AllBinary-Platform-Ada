@@ -17,6 +17,7 @@ with javax.microedition.lcdui.Canvas_Package; use javax.microedition.lcdui.Canva
 with javax.microedition.lcdui.Graphics_Package; use javax.microedition.lcdui.Graphics_Package;
 with javax.microedition.lcdui.Graphics_Package_References;
 with javax.microedition.lcdui.Displayable_Package;
+with javax.microedition.lcdui.Canvas_Package; pragma Elaborate (javax.microedition.lcdui.Canvas_Package);
 
 package body org.allbinary.game.configuration.feature.GameFeatureCanvas_Package is
 

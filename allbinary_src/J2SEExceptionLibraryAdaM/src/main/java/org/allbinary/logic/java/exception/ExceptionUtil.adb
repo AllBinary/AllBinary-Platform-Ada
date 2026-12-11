@@ -15,6 +15,7 @@
 
 with java.io.ByteArrayOutputStream_Package; use java.io.ByteArrayOutputStream_Package;
 with java.io.PrintStream_Package; use java.io.PrintStream_Package;
+with java.io.PrintStream_Package;
 
 package body org.allbinary.logic.java.exception_Id.ExceptionUtil_Package is
 
@@ -54,7 +55,7 @@ package body org.allbinary.logic.java.exception_Id.ExceptionUtil_Package is
         if (e) /= (null) then
             byteArrayOutputStream := ByteArrayOutputStream_Package.Create;
             printStream := PrintStream_Package.Create (byteArrayOutputStream);
-            Java_Print_Stack_Trace (e, printStream);
+            Standard.java.io.PrintStream_Package.Java_Print_Stack_Trace (e, printStream);
             output := byteArrayOutputStream.toString;
             return Java_New_String (output);
         end if;

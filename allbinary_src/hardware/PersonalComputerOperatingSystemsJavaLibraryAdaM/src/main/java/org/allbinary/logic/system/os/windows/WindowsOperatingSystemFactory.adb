@@ -27,6 +27,14 @@ with org.allbinary.logic.system.os.windows.WindowsOS_Package; use org.allbinary.
 with org.allbinary.util.BasicArrayList_Package;
 with org.allbinary.logic.communication.log.config.type_Id.LogConfigType_Package;
 with org.allbinary.logic.system.os.windows.WindowsOS_Package;
+with org.allbinary.logic.communication.log.LogUtil_Package; pragma Elaborate (org.allbinary.logic.communication.log.LogUtil_Package);
+with org.allbinary.logic.communication.log.config.type_Id.LogConfigTypeFactory_Package; pragma Elaborate (org.allbinary.logic.communication.log.config.type_Id.LogConfigTypeFactory_Package);
+with org.allbinary.logic.communication.log.config.type_Id.LogConfigTypes_Package; pragma Elaborate (org.allbinary.logic.communication.log.config.type_Id.LogConfigTypes_Package);
+with org.allbinary.logic.system.os.NoOperatingSystem_Package; pragma Elaborate (org.allbinary.logic.system.os.NoOperatingSystem_Package);
+with org.allbinary.logic.system.os.OperatingSystems_Package; pragma Elaborate (org.allbinary.logic.system.os.OperatingSystems_Package);
+with org.allbinary.logic.system.os.SystemProperties_Package; pragma Elaborate (org.allbinary.logic.system.os.SystemProperties_Package);
+with org.allbinary.logic.system.os.windows.WindowsOS_Package; pragma Elaborate (org.allbinary.logic.system.os.windows.WindowsOS_Package);
+with org.allbinary.string_Id.CommonStrings_Package; pragma Elaborate (org.allbinary.string_Id.CommonStrings_Package);
 
 package body org.allbinary.logic.system.os.windows.WindowsOperatingSystemFactory_Package is
 

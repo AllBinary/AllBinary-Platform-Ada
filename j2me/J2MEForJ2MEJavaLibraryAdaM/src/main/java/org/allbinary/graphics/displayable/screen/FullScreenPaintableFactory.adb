@@ -16,10 +16,7 @@
 with org.allbinary.graphics.paint.NullPaintable_Package; use org.allbinary.graphics.paint.NullPaintable_Package;
 with org.allbinary.graphics.paint.Paintable_Package; use org.allbinary.graphics.paint.Paintable_Package;
 with org.allbinary.graphics.paint.Paintable_Package_References;
-with org.allbinary.graphics.color.BasicColor_Package;
-with javax.microedition.lcdui.Font_Package;
-with javax.microedition.lcdui.Graphics_Package;
-with javax.microedition.lcdui.Image_Package;
+with org.allbinary.graphics.paint.NullPaintable_Package; pragma Elaborate (org.allbinary.graphics.paint.NullPaintable_Package);
 
 package body org.allbinary.graphics.displayable.screen.FullScreenPaintableFactory_Package is
 
@@ -59,8 +56,11 @@ package body org.allbinary.graphics.displayable.screen.FullScreenPaintableFactor
    end getInstance;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.graphics.displayable.screen.FullScreenPaintableFactory_Package");
    instance := FullScreenPaintableFactory_Package.Create;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.graphics.displayable.screen.FullScreenPaintableFactory_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.graphics.displayable.screen.FullScreenPaintableFactory_Package;
 

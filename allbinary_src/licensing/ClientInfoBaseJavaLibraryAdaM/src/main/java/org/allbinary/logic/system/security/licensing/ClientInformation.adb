@@ -26,6 +26,14 @@ with org.allbinary.logic.StdUtil_Package; use org.allbinary.logic.StdUtil_Packag
 with org.allbinary.util.ABHashtable_Package; use org.allbinary.util.ABHashtable_Package;
 with org.allbinary.logic.system.security.licensing.AbeClientInformationData_Package; use org.allbinary.logic.system.security.licensing.AbeClientInformationData_Package;
 with org.allbinary.logic.system.security.licensing.AbeClientInformationData_Package;
+with org.allbinary.logic.StdUtil_Package; pragma Elaborate (org.allbinary.logic.StdUtil_Package);
+with org.allbinary.logic.string_Id.StringMaker_Package; pragma Elaborate (org.allbinary.logic.string_Id.StringMaker_Package);
+with org.allbinary.logic.string_Id.StringUtil_Package; pragma Elaborate (org.allbinary.logic.string_Id.StringUtil_Package);
+with org.allbinary.logic.system.hardware.SystemHardwareFactory_Package; pragma Elaborate (org.allbinary.logic.system.hardware.SystemHardwareFactory_Package);
+with org.allbinary.logic.system.os.NoOperatingSystem_Package; pragma Elaborate (org.allbinary.logic.system.os.NoOperatingSystem_Package);
+with org.allbinary.logic.system.security.licensing.AbeClientInformationData_Package; pragma Elaborate (org.allbinary.logic.system.security.licensing.AbeClientInformationData_Package);
+with org.allbinary.string_Id.CommonSeps_Package; pragma Elaborate (org.allbinary.string_Id.CommonSeps_Package);
+with org.allbinary.util.BasicArrayListUtil_Package; pragma Elaborate (org.allbinary.util.BasicArrayListUtil_Package);
 
 package body org.allbinary.logic.system.security.licensing.ClientInformation_Package is
 

@@ -21,6 +21,10 @@ with org.allbinary.util.ABStack_Package; use org.allbinary.util.ABStack_Package;
 with org.allbinary.util.ABStack_Package_References;
 with org.allbinary.util.ABVector_Package; use org.allbinary.util.ABVector_Package;
 with org.allbinary.util.ABVector_Package_References;
+with org.allbinary.util.ABHashMap_Package; pragma Elaborate (org.allbinary.util.ABHashMap_Package);
+with org.allbinary.util.ABHashtable_Package; pragma Elaborate (org.allbinary.util.ABHashtable_Package);
+with org.allbinary.util.ABStack_Package; pragma Elaborate (org.allbinary.util.ABStack_Package);
+with org.allbinary.util.ABVector_Package; pragma Elaborate (org.allbinary.util.ABVector_Package);
 
 package body org.allbinary.logic.StdUtil_Package is
 

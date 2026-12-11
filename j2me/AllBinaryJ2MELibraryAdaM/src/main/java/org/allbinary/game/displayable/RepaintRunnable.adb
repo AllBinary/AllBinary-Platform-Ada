@@ -28,6 +28,10 @@ with org.allbinary.graphics.displayable.event.DisplayChangeEvent_Package;
 with javax.microedition.lcdui.Displayable_Package;
 with org.allbinary.graphics.displayable.ScalableListener_Package;
 with org.allbinary.logic.string_Id.StringMaker_Package;
+with org.allbinary.graphics.displayable.DisplayInfoSingleton_Package; pragma Elaborate (org.allbinary.graphics.displayable.DisplayInfoSingleton_Package);
+with org.allbinary.logic.communication.log.LogUtil_Package; pragma Elaborate (org.allbinary.logic.communication.log.LogUtil_Package);
+with org.allbinary.string_Id.CommonStrings_Package; pragma Elaborate (org.allbinary.string_Id.CommonStrings_Package);
+with org.allbinary.thread.ARunnable_Package; pragma Elaborate (org.allbinary.thread.ARunnable_Package);
 
 package body org.allbinary.game.displayable.RepaintRunnable_Package is
 

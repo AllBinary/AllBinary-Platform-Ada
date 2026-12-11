@@ -108,9 +108,12 @@ package body org.allbinary.time.TimeUtil_Package is
    end getTotalTime;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.time.TimeUtil_Package");
    instance := TimeUtil_Package.Create;
    calendar := Calendar_Package.getInstance;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.time.TimeUtil_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.time.TimeUtil_Package;
 

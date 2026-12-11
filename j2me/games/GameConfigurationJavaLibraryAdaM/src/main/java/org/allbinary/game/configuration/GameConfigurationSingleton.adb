@@ -23,6 +23,8 @@ with org.allbinary.game.configuration.GameConfiguration_Package; use org.allbina
 with org.allbinary.game.configuration.GameConfiguration_Package_References;
 with org.allbinary.util.BasicArrayListS_Package;
 with org.allbinary.game.configuration.GameConfiguration_Package;
+with org.allbinary.logic.StdUtil_Package; pragma Elaborate (org.allbinary.logic.StdUtil_Package);
+with org.allbinary.util.BasicArrayListD_Package; pragma Elaborate (org.allbinary.util.BasicArrayListD_Package);
 
 package body org.allbinary.game.configuration.GameConfigurationSingleton_Package is
 

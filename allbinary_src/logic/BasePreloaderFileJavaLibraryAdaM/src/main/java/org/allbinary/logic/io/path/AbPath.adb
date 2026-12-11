@@ -27,8 +27,17 @@ with org.allbinary.logic.io.path.PathUtil_Package_References;
 with org.allbinary.logic.io.path.AbFilePath_Package;
 with org.allbinary.logic.io.path.AbPathData_Package;
 with org.allbinary.logic.io.path.PathUtil_Package;
+with org.allbinary.logic.io.file.FilePathData_Package; pragma Elaborate (org.allbinary.logic.io.file.FilePathData_Package);
+with org.allbinary.logic.io.file.FilePathUtil_Package; pragma Elaborate (org.allbinary.logic.io.file.FilePathUtil_Package);
+with org.allbinary.logic.io.path.AbPathData_Package; pragma Elaborate (org.allbinary.logic.io.path.AbPathData_Package);
+with org.allbinary.logic.string_Id.StringMaker_Package; pragma Elaborate (org.allbinary.logic.string_Id.StringMaker_Package);
+with org.allbinary.logic.string_Id.StringUtil_Package; pragma Elaborate (org.allbinary.logic.string_Id.StringUtil_Package);
+with org.allbinary.logic.string_Id.StringValidationUtil_Package; pragma Elaborate (org.allbinary.logic.string_Id.StringValidationUtil_Package);
+with org.allbinary.string_Id.CommonSeps_Package; pragma Elaborate (org.allbinary.string_Id.CommonSeps_Package);
 
 package body org.allbinary.logic.io.path.AbPath_Package is
+
+   pragma Suppress (Elaboration_Check);
 
    package FilePathData_Package renames Standard.org.allbinary.logic.io.file.FilePathData_Package;
    package FilePathUtil_Package renames Standard.org.allbinary.logic.io.file.FilePathUtil_Package;
@@ -158,7 +167,7 @@ package body org.allbinary.logic.io.path.AbPath_Package is
             beginIndex := Java_Index_Of (tempPath, Java_Image (This.commonSeps.COLON));
             if (beginIndex) >= (0) then
                 beginIndex := beginIndex + 1;
-                while ((Element (tempPath, (beginIndex) + 1)) = (This.abPathData.SEPARATORCHAR)) or else ((Element (tempPath, (beginIndex) + 1)) = (filePathData.SEPARATORCHAR)) loop
+                while ((Integer (Character'Pos (Element (tempPath, (beginIndex) + 1)))) = (Integer (Character'Pos (This.abPathData.SEPARATORCHAR)))) or else ((Integer (Character'Pos (Element (tempPath, (beginIndex) + 1)))) = (Integer (Character'Pos (filePathData.SEPARATORCHAR)))) loop
                     beginIndex := beginIndex + 1;
                     This.numberOfSeps := This.numberOfSeps + 1;
                     if (This.numberOfSeps) > (2) then
@@ -237,8 +246,11 @@ package body org.allbinary.logic.io.path.AbPath_Package is
    end getPathFromPath;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.logic.io.path.AbPath_Package");
    NETWORK_SEP := To_Unbounded_String (":/");
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.logic.io.path.AbPath_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.logic.io.path.AbPath_Package;
 

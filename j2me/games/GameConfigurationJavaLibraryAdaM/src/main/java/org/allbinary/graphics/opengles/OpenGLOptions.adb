@@ -25,6 +25,10 @@ with org.allbinary.game.configuration.feature.Feature_Package;
 with org.allbinary.logic.communication.log.LogUtil_Package;
 with org.allbinary.graphics.opengles.OpenGLFeature_Package;
 with org.allbinary.graphics.opengles.OpenGLFeatureFactory_Package;
+with org.allbinary.game.configuration.feature.Features_Package; pragma Elaborate (org.allbinary.game.configuration.feature.Features_Package);
+with org.allbinary.game.configuration.feature.GameFeatureChoiceGroups_Package; pragma Elaborate (org.allbinary.game.configuration.feature.GameFeatureChoiceGroups_Package);
+with org.allbinary.graphics.opengles.OpenGLFeatureFactory_Package; pragma Elaborate (org.allbinary.graphics.opengles.OpenGLFeatureFactory_Package);
+with org.allbinary.util.BasicArrayListD_Package; pragma Elaborate (org.allbinary.util.BasicArrayListD_Package);
 
 package body org.allbinary.graphics.opengles.OpenGLOptions_Package is
 

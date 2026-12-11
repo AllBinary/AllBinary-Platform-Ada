@@ -21,6 +21,7 @@ with org.allbinary.graphics.displayable.event.DisplayChangeEvent_Package; use or
 with org.allbinary.util.BasicArrayList_Package;
 with org.allbinary.graphics.displayable.event.DisplayChangeEvent_Package;
 with org.allbinary.graphics.displayable.event.DisplayChangeEventListener_Package;
+with org.allbinary.logic.util.event.handler.BasicEventHandler_Package; pragma Elaborate (org.allbinary.logic.util.event.handler.BasicEventHandler_Package);
 
 package body org.allbinary.graphics.displayable.event.LastDisplayChangeEventHandler_Package is
 

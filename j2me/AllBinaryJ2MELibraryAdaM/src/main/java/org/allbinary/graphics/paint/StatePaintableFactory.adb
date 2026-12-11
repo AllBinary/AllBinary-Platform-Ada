@@ -21,6 +21,7 @@ with org.allbinary.graphics.paint.Paintable_Package;
 with org.allbinary.graphics.paint.PaintableInterface_Package;
 with org.allbinary.graphics.displayable.StateControlledInterface_Package;
 with org.allbinary.graphics.paint.StatePaintable_Package;
+with org.allbinary.graphics.paint.StatePaintable_Package; pragma Elaborate (org.allbinary.graphics.paint.StatePaintable_Package);
 
 package body org.allbinary.graphics.paint.StatePaintableFactory_Package is
 

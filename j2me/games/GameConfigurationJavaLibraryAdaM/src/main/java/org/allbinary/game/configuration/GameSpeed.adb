@@ -19,6 +19,7 @@ with org.allbinary.logic.system.security.licensing.AbeClientInformationInterface
 with org.allbinary.game.configuration.GameConfiguration_Package;
 with org.allbinary.game.configuration.GameConfigurationCentral_Package;
 with org.allbinary.logic.communication.log.LogUtil_Package;
+with org.allbinary.game.configuration.GameConfigurationCentral_Package; pragma Elaborate (org.allbinary.game.configuration.GameConfigurationCentral_Package);
 
 package body org.allbinary.game.configuration.GameSpeed_Package is
 

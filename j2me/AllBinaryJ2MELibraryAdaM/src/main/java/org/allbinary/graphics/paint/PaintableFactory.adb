@@ -21,6 +21,7 @@ with javax.microedition.lcdui.Graphics_Package;
 with org.allbinary.graphics.paint.NullPaintable_Package;
 with org.allbinary.graphics.paint.Paintable_Package;
 with org.allbinary.graphics.paint.PaintableInterface_Package;
+with org.allbinary.graphics.paint.NullPaintable_Package; pragma Elaborate (org.allbinary.graphics.paint.NullPaintable_Package);
 
 package body org.allbinary.graphics.paint.PaintableFactory_Package is
 

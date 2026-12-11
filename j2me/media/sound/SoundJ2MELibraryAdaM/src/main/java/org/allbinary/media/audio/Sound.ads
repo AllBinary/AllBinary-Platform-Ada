@@ -41,8 +41,7 @@ with Ada.Numerics.Long_Elementary_Functions;
 with Ada.Tags;
 with Ada.Text_IO;
 with AllBinary_Java; use AllBinary_Java;
-limited with javax.microedition.media.Player_Package;
-with javax.microedition.media.Player_Package_References;
+with javax.microedition.media.Player_Package; use javax.microedition.media.Player_Package;
 with org.allbinary.media.audio.SoundInterface_Package; use org.allbinary.media.audio.SoundInterface_Package;
 with java.lang.Runnable_Package; use java.lang.Runnable_Package;
 
@@ -51,16 +50,6 @@ package org.allbinary.media.audio.Sound_Package is
    package Player_Package renames Standard.javax.microedition.media.Player_Package;
    package Runnable_Package renames Standard.java.lang.Runnable_Package;
    package Reference_Types is
-   subtype Player_Access is javax.microedition.media.Player_Package_References.Player_Access;
-   use type Player_Access;
-   subtype Player_Access_Array is javax.microedition.media.Player_Package_References.Player_Access_Array;
-   use type Player_Access_Array;
-   subtype Player_Access_Array_Access is javax.microedition.media.Player_Package_References.Player_Access_Array_Access;
-   use type Player_Access_Array_Access;
-   subtype Player_Access_Array_Access_Array is javax.microedition.media.Player_Package_References.Player_Access_Array_Access_Array;
-   use type Player_Access_Array_Access_Array;
-   subtype Player_Access_Array_Access_Array_Access is javax.microedition.media.Player_Package_References.Player_Access_Array_Access_Array_Access;
-   use type Player_Access_Array_Access_Array_Access;
    end Reference_Types;
    use Reference_Types;
 

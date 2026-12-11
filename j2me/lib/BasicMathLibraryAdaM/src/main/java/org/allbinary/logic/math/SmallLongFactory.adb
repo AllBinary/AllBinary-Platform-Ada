@@ -84,7 +84,7 @@ package body org.allbinary.logic.math.SmallLongFactory_Package is
 
    function getInstanceNoThrow (This : in out SmallLongFactory; index : Long_Long_Integer) return Long_Long_Integer is
    begin
-        if ((index) + (Long_Long_Integer (This.NEGATIVE_MAX))) > (Long_Long_Integer ((This.INTEGER_ARRAY'Length) - (1))) then
+        if ((index) + (Long_Long_Integer (Long_Long_Integer (This.NEGATIVE_MAX)))) > (Long_Long_Integer (Long_Long_Integer ((This.INTEGER_ARRAY'Length) - (1)))) then
             return This.INTEGER_ARRAY ((-(1)) + (This.NEGATIVE_MAX));
         end if;
         return This.INTEGER_ARRAY (((Integer (index))) + (This.NEGATIVE_MAX));

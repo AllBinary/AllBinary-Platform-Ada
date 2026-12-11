@@ -14,6 +14,7 @@
 
 
 with javax.microedition.rms.RecordStore_Package; use javax.microedition.rms.RecordStore_Package;
+with javax.microedition.rms.RecordStore_Package; pragma Elaborate (javax.microedition.rms.RecordStore_Package);
 
 package body org.allbinary.game.configuration.persistance.NullRecordStore_Package is
 

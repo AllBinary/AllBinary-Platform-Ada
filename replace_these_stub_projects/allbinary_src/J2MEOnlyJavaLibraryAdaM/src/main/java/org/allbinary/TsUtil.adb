@@ -22,6 +22,7 @@ with javax.microedition.rms.RecordStoreException_Package; use javax.microedition
 with javax.microedition.rms.RecordStoreNotOpenException_Package; use javax.microedition.rms.RecordStoreNotOpenException_Package;
 with org.allbinary.logic.NullUtil_Package; use org.allbinary.logic.NullUtil_Package;
 with javax.microedition.lcdui.Screen_Package;
+with org.allbinary.logic.NullUtil_Package; pragma Elaborate (org.allbinary.logic.NullUtil_Package);
 
 package body org.allbinary.TsUtil_Package is
 

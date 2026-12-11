@@ -42,24 +42,13 @@ with Ada.Tags;
 with Ada.Text_IO;
 with AllBinary_Java; use AllBinary_Java;
 --  with java.io.FileNotFoundException_Package; use java.io.FileNotFoundException_Package;
-limited with org.allbinary.logic.io.file.AbFile_Package;
-with org.allbinary.logic.io.file.AbFile_Package_References;
+with org.allbinary.logic.io.file.AbFile_Package; use org.allbinary.logic.io.file.AbFile_Package;
 with org.allbinary.logic.io.AbFileInputStream_Package; use org.allbinary.logic.io.AbFileInputStream_Package;
 
 package org.allbinary.logic.io.AbFileLocalInputStream_Package is
 
    package AbFile_Package renames Standard.org.allbinary.logic.io.file.AbFile_Package;
    package Reference_Types is
-   subtype AbFile_Access is org.allbinary.logic.io.file.AbFile_Package_References.AbFile_Access;
-   use type AbFile_Access;
-   subtype AbFile_Access_Array is org.allbinary.logic.io.file.AbFile_Package_References.AbFile_Access_Array;
-   use type AbFile_Access_Array;
-   subtype AbFile_Access_Array_Access is org.allbinary.logic.io.file.AbFile_Package_References.AbFile_Access_Array_Access;
-   use type AbFile_Access_Array_Access;
-   subtype AbFile_Access_Array_Access_Array is org.allbinary.logic.io.file.AbFile_Package_References.AbFile_Access_Array_Access_Array;
-   use type AbFile_Access_Array_Access_Array;
-   subtype AbFile_Access_Array_Access_Array_Access is org.allbinary.logic.io.file.AbFile_Package_References.AbFile_Access_Array_Access_Array_Access;
-   use type AbFile_Access_Array_Access_Array_Access;
    end Reference_Types;
    use Reference_Types;
 
@@ -83,6 +72,8 @@ package org.allbinary.logic.io.AbFileLocalInputStream_Package is
 
    procedure Initialize (This : in out AbFileLocalInputStream'Class; file_Param : access AbFile_Package.AbFile'Class);
    function Create (file_Param : access AbFile_Package.AbFile'Class) return AbFileLocalInputStream_Access;
+   function createFromAbFile (file_Param : access AbFile_Package.AbFile'Class) return AbFileInputStream_Access renames AbFileInputStream_Package.createFromAbFile;
+   procedure createFromAbFile (file_Param : access AbFile_Package.AbFile'Class) renames AbFileInputStream_Package.createFromAbFile;
 
 end org.allbinary.logic.io.AbFileLocalInputStream_Package;
 

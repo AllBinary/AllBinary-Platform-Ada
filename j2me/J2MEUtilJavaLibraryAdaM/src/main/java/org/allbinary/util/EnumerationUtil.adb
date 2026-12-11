@@ -23,6 +23,7 @@ with org.allbinary.util.BasicArrayList_Package;
 with org.allbinary.util.BasicArrayListD_Package;
 with org.allbinary.util.BasicArrayListS_Package;
 with org.allbinary.logic.math.MathUtil_Package;
+with org.allbinary.util.BasicArrayListD_Package; pragma Elaborate (org.allbinary.util.BasicArrayListD_Package);
 
 package body org.allbinary.util.EnumerationUtil_Package is
 
@@ -67,7 +68,7 @@ package body org.allbinary.util.EnumerationUtil_Package is
       enumeration : constant Enumeration_Access := Enumeration_Access (enumeration_Param);
       basicArrayList : BasicArrayList_Access;
    begin
-        basicArrayList := BasicArrayList_Access (BasicArrayListD_Package.Create);
+        basicArrayList := org.allbinary.util.BasicArrayList_Package.BasicArrayList_Access (BasicArrayListD_Package.Create);
         while EnumerationUtil'Class (This).hasMoreElements (enumeration) loop
             basicArrayList.add (EnumerationUtil'Class (This).nextElement (enumeration));
         end loop;

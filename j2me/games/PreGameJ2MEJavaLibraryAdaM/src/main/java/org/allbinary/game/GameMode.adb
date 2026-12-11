@@ -14,6 +14,7 @@
 
 
 with org.allbinary.logic.string_Id.StringUtil_Package; use org.allbinary.logic.string_Id.StringUtil_Package;
+with org.allbinary.logic.string_Id.StringUtil_Package; pragma Elaborate (org.allbinary.logic.string_Id.StringUtil_Package);
 
 package body org.allbinary.game.GameMode_Package is
 
@@ -54,10 +55,13 @@ package body org.allbinary.game.GameMode_Package is
    end toString;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.game.GameMode_Package");
    NONE := GameMode_Package.Create (StringUtil_Package.getInstance.NULL_STRING);
    SERVER := GameMode_Package.Create (To_Unbounded_String ("Server"));
    CLIENT := GameMode_Package.Create (To_Unbounded_String ("Client"));
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.game.GameMode_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.game.GameMode_Package;
 

@@ -15,6 +15,7 @@
 
 with org.allbinary.logic.math.MathUtil_Package; use org.allbinary.logic.math.MathUtil_Package;
 with org.allbinary.logic.math.MathUtil_Package_References;
+with org.allbinary.logic.math.MathUtil_Package; pragma Elaborate (org.allbinary.logic.math.MathUtil_Package);
 
 package body org.allbinary.math.DistanceUtil_Package is
 

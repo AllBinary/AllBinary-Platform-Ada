@@ -32,6 +32,9 @@ with javax.microedition.lcdui.Display_Package;
 with javax.microedition.lcdui.Displayable_Package;
 with javax.microedition.midlet.MIDlet_Package;
 with javax.microedition.midlet.MIDletStateChangeException_Package;
+with javax.microedition.lcdui.NullCanvas_Package; pragma Elaborate (javax.microedition.lcdui.NullCanvas_Package);
+with org.allbinary.logic.communication.log.LogUtil_Package; pragma Elaborate (org.allbinary.logic.communication.log.LogUtil_Package);
+with org.allbinary.string_Id.CommonStrings_Package; pragma Elaborate (org.allbinary.string_Id.CommonStrings_Package);
 
 package body org.allbinary.midlet.ExitRunnable_Package is
 

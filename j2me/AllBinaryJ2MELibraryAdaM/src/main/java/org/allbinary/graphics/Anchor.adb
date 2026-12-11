@@ -14,6 +14,7 @@
 
 
 with javax.microedition.lcdui.Graphics_Package; use javax.microedition.lcdui.Graphics_Package;
+with javax.microedition.lcdui.Graphics_Package; pragma Elaborate (javax.microedition.lcdui.Graphics_Package);
 
 package body org.allbinary.graphics.Anchor_Package is
 

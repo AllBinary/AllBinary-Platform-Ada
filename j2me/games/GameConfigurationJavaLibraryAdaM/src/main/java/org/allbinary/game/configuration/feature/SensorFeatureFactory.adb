@@ -21,6 +21,8 @@ with org.allbinary.game.configuration.feature.SensorFeature_Package;
 
 package body org.allbinary.game.configuration.feature.SensorFeatureFactory_Package is
 
+   pragma Suppress (Elaboration_Check);
+
    subtype SensorFeature_Access is org.allbinary.game.configuration.feature.SensorFeature_Package_References.SensorFeature_Access;
    function "=" (Left, Right : SensorFeature_Access) return Boolean renames org.allbinary.game.configuration.feature.SensorFeature_Package_References."=";
    subtype SensorFeature_Access_Array is org.allbinary.game.configuration.feature.SensorFeature_Package_References.SensorFeature_Access_Array;

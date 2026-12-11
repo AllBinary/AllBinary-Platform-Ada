@@ -22,6 +22,11 @@ with org.allbinary.logic.math.PrimitiveLongSingleton_Package_References;
 with org.allbinary.logic.math.MathUtil_Package; use org.allbinary.logic.math.MathUtil_Package;
 with org.allbinary.logic.math.MathUtil_Package;
 with org.allbinary.logic.math.PrimitiveLongSingleton_Package;
+with org.allbinary.logic.NullUtil_Package; pragma Elaborate (org.allbinary.logic.NullUtil_Package);
+with org.allbinary.logic.communication.log.LogUtil_Package; pragma Elaborate (org.allbinary.logic.communication.log.LogUtil_Package);
+with org.allbinary.logic.math.MathUtil_Package; pragma Elaborate (org.allbinary.logic.math.MathUtil_Package);
+with org.allbinary.logic.math.PrimitiveLongSingleton_Package; pragma Elaborate (org.allbinary.logic.math.PrimitiveLongSingleton_Package);
+with org.allbinary.string_Id.CommonStrings_Package; pragma Elaborate (org.allbinary.string_Id.CommonStrings_Package);
 
 package body org.allbinary.logic.math.PrimitiveLongUtil_Package is
 

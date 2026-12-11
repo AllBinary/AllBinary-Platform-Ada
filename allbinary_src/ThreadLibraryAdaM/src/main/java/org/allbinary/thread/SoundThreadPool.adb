@@ -18,6 +18,7 @@ with org.allbinary.thread.ThreadPool_Package_References;
 with org.allbinary.thread.ThreadObjectUtil_Package;
 with org.allbinary.thread.ThreadPool_Package;
 with org.allbinary.thread.ThreadPoolStrings_Package;
+with org.allbinary.thread.ThreadPool_Package; pragma Elaborate (org.allbinary.thread.ThreadPool_Package);
 
 package body org.allbinary.thread.SoundThreadPool_Package is
 

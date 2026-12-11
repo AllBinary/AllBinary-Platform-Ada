@@ -16,6 +16,9 @@
 with org.allbinary.logic.string_Id.StringMaker_Package; use org.allbinary.logic.string_Id.StringMaker_Package;
 with org.allbinary.logic.string_Id.StringUtil_Package; use org.allbinary.logic.string_Id.StringUtil_Package;
 with org.allbinary.string_Id.CommonLabels_Package; use org.allbinary.string_Id.CommonLabels_Package;
+with org.allbinary.logic.string_Id.StringMaker_Package; pragma Elaborate (org.allbinary.logic.string_Id.StringMaker_Package);
+with org.allbinary.logic.string_Id.StringUtil_Package; pragma Elaborate (org.allbinary.logic.string_Id.StringUtil_Package);
+with org.allbinary.string_Id.CommonLabels_Package; pragma Elaborate (org.allbinary.string_Id.CommonLabels_Package);
 
 package body org.allbinary.time.TimeDelayHelper_Package is
 
@@ -49,7 +52,7 @@ package body org.allbinary.time.TimeDelayHelper_Package is
       currentTime : Long_Long_Integer;
    begin
         currentTime := Java_Current_Time_Millis;
-        if ((currentTime) - (This.startTime)) > (Long_Long_Integer (This.delay_Id)) then
+        if ((currentTime) - (This.startTime)) > (Long_Long_Integer (Long_Long_Integer (This.delay_Id))) then
             This.startTime := currentTime;
             return True;
         end if;
@@ -60,7 +63,7 @@ package body org.allbinary.time.TimeDelayHelper_Package is
       currentTime : Long_Long_Integer;
    begin
         currentTime := Java_Current_Time_Millis;
-        if ((currentTime) - (This.startTime)) > (Long_Long_Integer (delay_Id)) then
+        if ((currentTime) - (This.startTime)) > (Long_Long_Integer (Long_Long_Integer (delay_Id))) then
             This.startTime := currentTime;
             return True;
         end if;
@@ -69,7 +72,7 @@ package body org.allbinary.time.TimeDelayHelper_Package is
 
    function isTime (This : in out TimeDelayHelper; currentTime : Long_Long_Integer) return Boolean is
    begin
-        if ((currentTime) - (This.startTime)) > (Long_Long_Integer (This.delay_Id)) then
+        if ((currentTime) - (This.startTime)) > (Long_Long_Integer (Long_Long_Integer (This.delay_Id))) then
             This.startTime := currentTime;
             return True;
         end if;
@@ -78,7 +81,7 @@ package body org.allbinary.time.TimeDelayHelper_Package is
 
    function isTimeWithoutReset (This : in out TimeDelayHelper; currentTime : Long_Long_Integer) return Boolean is
    begin
-        if ((currentTime) - (This.startTime)) > (Long_Long_Integer (This.delay_Id)) then
+        if ((currentTime) - (This.startTime)) > (Long_Long_Integer (Long_Long_Integer (This.delay_Id))) then
             return True;
         end if;
         return False;
@@ -86,7 +89,7 @@ package body org.allbinary.time.TimeDelayHelper_Package is
 
    function isTimeSince (This : in out TimeDelayHelper; delay_Id : Integer; currentTime : Long_Long_Integer) return Boolean is
    begin
-        if ((currentTime) - (This.startTime)) > (Long_Long_Integer (This.delay_Id)) then
+        if ((currentTime) - (This.startTime)) > (Long_Long_Integer (Long_Long_Integer (This.delay_Id))) then
             This.startTime := currentTime;
             return True;
         end if;
@@ -144,7 +147,7 @@ package body org.allbinary.time.TimeDelayHelper_Package is
 
    function resume (This : in out TimeDelayHelper) return Boolean is
    begin
-        if (This.elapsedTimeAtPause) /= (Long_Long_Integer'First) then
+        if (This.elapsedTimeAtPause) /= (Long_Long_Integer (Long_Long_Integer'First)) then
             This.startTime := (Java_Current_Time_Millis) + (This.elapsedTimeAtPause);
             This.elapsedTimeAtPause := Long_Long_Integer'First;
             TimeDelayHelper'Class (This).setStartTimeTNT;

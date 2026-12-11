@@ -22,6 +22,7 @@ with org.allbinary.time.StupidTimer_Package;
 with org.allbinary.thread.ThreadObjectUtil_Package;
 with org.allbinary.time.TimeDelayHelper_Package;
 with org.allbinary.logic.util.visitor.Visitor_Package;
+with org.allbinary.time.StupidTimer_Package; pragma Elaborate (org.allbinary.time.StupidTimer_Package);
 
 package body org.allbinary.time.RendererInitializedStupidTimerFactory_Package is
 

@@ -27,8 +27,14 @@ with org.allbinary.logic.io.path.AbFilePath_Package;
 with org.allbinary.logic.io.path.AbPath_Package;
 with org.allbinary.logic.io.path.AbPathData_Package;
 with org.allbinary.string_Id.CommonSeps_Package;
+with org.allbinary.logic.io.file.FilePathData_Package; pragma Elaborate (org.allbinary.logic.io.file.FilePathData_Package);
+with org.allbinary.logic.io.path.AbPathData_Package; pragma Elaborate (org.allbinary.logic.io.path.AbPathData_Package);
+with org.allbinary.logic.string_Id.StringUtil_Package; pragma Elaborate (org.allbinary.logic.string_Id.StringUtil_Package);
+with org.allbinary.logic.string_Id.StringValidationUtil_Package; pragma Elaborate (org.allbinary.logic.string_Id.StringValidationUtil_Package);
 
 package body org.allbinary.logic.io.path.PathUtil_Package is
+
+   pragma Suppress (Elaboration_Check);
 
    package StringUtil_Package renames Standard.org.allbinary.logic.string_Id.StringUtil_Package;
    package StringValidationUtil_Package renames Standard.org.allbinary.logic.string_Id.StringValidationUtil_Package;
@@ -149,7 +155,7 @@ package body org.allbinary.logic.io.path.PathUtil_Package is
 
    function isValidStart (This : in out PathUtil; path : Unbounded_String) return Boolean is
    begin
-        if ((Element (path, (0) + 1)) = (This.abPathData.SEPARATORCHAR)) or else ((Element (path, (0) + 1)) = ('.')) then
+        if ((Integer (Character'Pos (Element (path, (0) + 1)))) = (Integer (Character'Pos (This.abPathData.SEPARATORCHAR)))) or else ((Integer (Character'Pos (Element (path, (0) + 1)))) = (Integer (Character'Pos ('.')))) then
             return True;
         else
             return False;
@@ -163,7 +169,7 @@ package body org.allbinary.logic.io.path.PathUtil_Package is
         if stringValidationUtil.isEmpty (path) then
             return False;
         end if;
-        if (Element (path, ((Ada.Strings.Unbounded.Length (path)) - (1)) + 1)) = (This.abPathData.SEPARATORCHAR) then
+        if (Integer (Character'Pos (Element (path, ((Ada.Strings.Unbounded.Length (path)) - (1)) + 1)))) = (Integer (Character'Pos (This.abPathData.SEPARATORCHAR))) then
             return True;
         else
             return False;
@@ -307,8 +313,11 @@ package body org.allbinary.logic.io.path.PathUtil_Package is
    end removeNameFromPath;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.logic.io.path.PathUtil_Package");
    instance := PathUtil_Package.Create;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.logic.io.path.PathUtil_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.logic.io.path.PathUtil_Package;
 

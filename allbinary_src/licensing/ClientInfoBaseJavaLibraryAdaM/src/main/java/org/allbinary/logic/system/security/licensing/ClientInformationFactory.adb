@@ -23,6 +23,10 @@ with org.allbinary.logic.system.security.licensing.AbeClientInformationInterface
 with org.allbinary.util.BasicArrayList_Package;
 with org.allbinary.logic.system.security.licensing.ClientInformation_Package;
 with org.allbinary.logic.system.os.GenericOperatingSystem_Package;
+with org.allbinary.logic.communication.log.LogUtil_Package; pragma Elaborate (org.allbinary.logic.communication.log.LogUtil_Package);
+with org.allbinary.logic.string_Id.StringUtil_Package; pragma Elaborate (org.allbinary.logic.string_Id.StringUtil_Package);
+with org.allbinary.logic.system.security.licensing.ClientInformation_Package; pragma Elaborate (org.allbinary.logic.system.security.licensing.ClientInformation_Package);
+with org.allbinary.string_Id.CommonStrings_Package; pragma Elaborate (org.allbinary.string_Id.CommonStrings_Package);
 
 package body org.allbinary.logic.system.security.licensing.ClientInformationFactory_Package is
 

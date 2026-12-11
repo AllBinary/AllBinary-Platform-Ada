@@ -43,6 +43,19 @@ with org.allbinary.persistance.PlatformRecordIdUtil_Package;
 with javax.microedition.rms.RecordComparator_Package;
 with javax.microedition.rms.RecordFilter_Package;
 with javax.microedition.rms.RecordListener_Package;
+with javax.microedition.rms.RecordStore_Package; pragma Elaborate (javax.microedition.rms.RecordStore_Package);
+with org.allbinary.TsUtil_Package; pragma Elaborate (org.allbinary.TsUtil_Package);
+with org.allbinary.game.configuration.persistance.BasicPersitance_Package; pragma Elaborate (org.allbinary.game.configuration.persistance.BasicPersitance_Package);
+with org.allbinary.game.configuration.persistance.NullRecordComparator_Package; pragma Elaborate (org.allbinary.game.configuration.persistance.NullRecordComparator_Package);
+with org.allbinary.game.configuration.persistance.NullRecordFilter_Package; pragma Elaborate (org.allbinary.game.configuration.persistance.NullRecordFilter_Package);
+with org.allbinary.game.configuration.persistance.NullRecordStore_Package; pragma Elaborate (org.allbinary.game.configuration.persistance.NullRecordStore_Package);
+with org.allbinary.logic.communication.log.PreLogUtil_Package; pragma Elaborate (org.allbinary.logic.communication.log.PreLogUtil_Package);
+with org.allbinary.logic.math.SmallIntegerSingletonFactory_Package; pragma Elaborate (org.allbinary.logic.math.SmallIntegerSingletonFactory_Package);
+with org.allbinary.logic.string_Id.StringMaker_Package; pragma Elaborate (org.allbinary.logic.string_Id.StringMaker_Package);
+with org.allbinary.logic.string_Id.StringUtil_Package; pragma Elaborate (org.allbinary.logic.string_Id.StringUtil_Package);
+with org.allbinary.string_Id.CommonSeps_Package; pragma Elaborate (org.allbinary.string_Id.CommonSeps_Package);
+with org.allbinary.util.ABHashtable_Package; pragma Elaborate (org.allbinary.util.ABHashtable_Package);
+with org.allbinary.util.HashtableUtil_Package; pragma Elaborate (org.allbinary.util.HashtableUtil_Package);
 
 package body org.allbinary.game.configuration.persistance.KeyValuePersistance_Package is
 

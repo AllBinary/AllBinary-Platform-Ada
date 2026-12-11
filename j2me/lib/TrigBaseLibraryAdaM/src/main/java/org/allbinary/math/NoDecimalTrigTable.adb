@@ -32,6 +32,13 @@ with org.allbinary.math.FrameUtil_Package;
 with org.allbinary.logic.communication.log.LogUtil_Package;
 with org.allbinary.math.NamedAngle_Package;
 with org.allbinary.math.PositionStrings_Package;
+with org.allbinary.logic.communication.log.PreLogUtil_Package; pragma Elaborate (org.allbinary.logic.communication.log.PreLogUtil_Package);
+with org.allbinary.logic.math.MathUtil_Package; pragma Elaborate (org.allbinary.logic.math.MathUtil_Package);
+with org.allbinary.logic.string_Id.StringMaker_Package; pragma Elaborate (org.allbinary.logic.string_Id.StringMaker_Package);
+with org.allbinary.math.AngleFactory_Package; pragma Elaborate (org.allbinary.math.AngleFactory_Package);
+with org.allbinary.math.PositionStrings_Package; pragma Elaborate (org.allbinary.math.PositionStrings_Package);
+with org.allbinary.string_Id.CommonLabels_Package; pragma Elaborate (org.allbinary.string_Id.CommonLabels_Package);
+with org.allbinary.string_Id.CommonSeps_Package; pragma Elaborate (org.allbinary.string_Id.CommonSeps_Package);
 
 package body org.allbinary.math.NoDecimalTrigTable_Package is
 
@@ -1198,7 +1205,7 @@ package body org.allbinary.math.NoDecimalTrigTable_Package is
         ratio := ((MAX_VALUE) - (1));
         if (dy) /= (0) then
             dxl := (Long_Long_Integer (dx));
-            ratio := ((Long_Long_Integer (This.SCALE)) * (dxl)) / (Long_Long_Integer (dy));
+            ratio := ((Long_Long_Integer (Long_Long_Integer (This.SCALE))) * (dxl)) / (Long_Long_Integer (Long_Long_Integer (dy)));
             if ((dx) <= (0)) and then ((dy) < (0)) then
                 ratio := This.mathUtil.abslong (ratio);
             end if;
@@ -1207,32 +1214,32 @@ package body org.allbinary.math.NoDecimalTrigTable_Package is
             for index in reverse (90) + 1 .. 180 loop
                 if (ratio) <= (This.noDecimalTan (index)) then
                     if (ratio) > (This.noDecimalTan ((index) - (1))) then
-                        return (Short_Integer (index));
+                        return (Java_To_Short (Long_Long_Integer (index)));
                     elsif ((This.noDecimalTan ((index) - (1))) = (MAX_VALUE)) and then ((ratio) > (MIN_VALUE)) then
-                        return (Short_Integer (index));
+                        return (Java_To_Short (Long_Long_Integer (index)));
                     end if;
                 end if;
             end loop;
         elsif (((dx) < (0)) and then ((dy) <= (0))) then
             for index in reverse (180) + 1 .. 270 loop
                 if ((ratio) < (This.noDecimalTan (index))) and then ((ratio) >= (This.noDecimalTan ((index) - (1)))) then
-                    return (Short_Integer (index));
+                    return (Java_To_Short (Long_Long_Integer (index)));
                 end if;
             end loop;
         elsif (((dx) < (0)) and then ((dy) > (0))) then
             for index in reverse (270) + 1 .. ((This.noDecimalTan'Length) - (1)) loop
                 if (ratio) < (This.noDecimalTan (index)) then
                     if (ratio) >= (This.noDecimalTan ((index) - (1))) then
-                        return (Short_Integer (index));
+                        return (Java_To_Short (Long_Long_Integer (index)));
                     elsif ((This.noDecimalTan ((index) - (1))) = (MAX_VALUE)) and then ((ratio) >= (MIN_VALUE)) then
-                        return (Short_Integer (index));
+                        return (Java_To_Short (Long_Long_Integer (index)));
                     end if;
                 end if;
             end loop;
         elsif (((dx) >= (0)) and then ((dy) >= (0))) then
             for index in reverse (0) + 1 .. 90 loop
                 if ((ratio) < (This.noDecimalTan (index))) and then ((ratio) >= (This.noDecimalTan ((index) - (1)))) then
-                    return (Short_Integer (index));
+                    return (Java_To_Short (Long_Long_Integer (index)));
                 end if;
             end loop;
         end if;

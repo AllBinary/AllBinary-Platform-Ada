@@ -19,6 +19,8 @@ with org.allbinary.logic.communication.log.config.type_Id.LogConfigTypes_Package
 with org.allbinary.util.BasicArrayList_Package;
 with org.allbinary.logic.communication.log.config.type_Id.LogConfigType_Package;
 with org.allbinary.logic.communication.log.config.type_Id.LogConfigTypes_Package;
+with org.allbinary.logic.communication.log.config.type_Id.LogConfigType_Package; pragma Elaborate (org.allbinary.logic.communication.log.config.type_Id.LogConfigType_Package);
+with org.allbinary.logic.communication.log.config.type_Id.LogConfigTypes_Package; pragma Elaborate (org.allbinary.logic.communication.log.config.type_Id.LogConfigTypes_Package);
 
 package body org.allbinary.logic.communication.log.config.type_Id.LogConfigTypeFactory_Package is
 

@@ -19,6 +19,8 @@ with org.allbinary.graphics.PointFactory_Package; use org.allbinary.graphics.Poi
 with org.allbinary.graphics.GPoint_Package;
 with org.allbinary.graphics.PointFactory_Package;
 with org.allbinary.graphics.Rectangle_Package;
+with org.allbinary.graphics.PointFactory_Package; pragma Elaborate (org.allbinary.graphics.PointFactory_Package);
+with org.allbinary.graphics.Rectangle_Package; pragma Elaborate (org.allbinary.graphics.Rectangle_Package);
 
 package body org.allbinary.graphics.RectangleFactory_Package is
 

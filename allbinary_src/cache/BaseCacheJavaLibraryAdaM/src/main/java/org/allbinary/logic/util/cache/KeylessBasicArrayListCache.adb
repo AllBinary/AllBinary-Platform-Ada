@@ -23,6 +23,10 @@ with org.allbinary.logic.util.cache.BaseBasicArrayListCache_Package;
 with org.allbinary.logic.util.cache.CacheInterface_Package;
 with org.allbinary.logic.util.cache.CacheableInterface_Package;
 with org.allbinary.string_Id.CommonStrings_Package;
+with org.allbinary.logic.communication.log.LogUtil_Package; pragma Elaborate (org.allbinary.logic.communication.log.LogUtil_Package);
+with org.allbinary.logic.string_Id.StringMaker_Package; pragma Elaborate (org.allbinary.logic.string_Id.StringMaker_Package);
+with org.allbinary.logic.util.cache.IndexedBasicArrayListCache_Package; pragma Elaborate (org.allbinary.logic.util.cache.IndexedBasicArrayListCache_Package);
+with org.allbinary.util.BasicArrayListUtil_Package; pragma Elaborate (org.allbinary.util.BasicArrayListUtil_Package);
 
 package body org.allbinary.logic.util.cache.KeylessBasicArrayListCache_Package is
 

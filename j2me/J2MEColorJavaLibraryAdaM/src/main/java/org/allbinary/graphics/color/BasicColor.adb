@@ -20,6 +20,8 @@ with jsinterop.annotations.JsConstructor_Package; use jsinterop.annotations.JsCo
 with jsinterop.annotations.JsProperty_Package; use jsinterop.annotations.JsProperty_Package;
 with org.allbinary.graphics.color.BasicColorUtil_Package; use org.allbinary.graphics.color.BasicColorUtil_Package;
 with org.allbinary.graphics.color.BasicColorUtil_Package;
+with org.allbinary.graphics.color.BasicColorUtil_Package; pragma Elaborate (org.allbinary.graphics.color.BasicColorUtil_Package);
+with org.allbinary.logic.string_Id.StringMaker_Package; pragma Elaborate (org.allbinary.logic.string_Id.StringMaker_Package);
 
 package body org.allbinary.graphics.color.BasicColor_Package is
 
@@ -66,16 +68,16 @@ package body org.allbinary.graphics.color.BasicColor_Package is
             tempValue := value;
         end if;
         alphaInt := (Java_And ((Java_Shift_Right_Arithmetic (tempValue, 24)), 255));
-        This.alpha := Short_Integer (alphaInt);
+        This.alpha := Java_To_Short (Long_Long_Integer (alphaInt));
         This.alphaComponent := ((Float (alphaInt))) / (255.0);
         redInt := (Java_And ((Java_Shift_Right_Arithmetic (tempValue, 16)), 255));
-        This.red := Short_Integer (redInt);
+        This.red := Java_To_Short (Long_Long_Integer (redInt));
         This.redComponent := ((Float (redInt))) / (255.0);
         greenInt := (Java_And ((Java_Shift_Right_Arithmetic (tempValue, 8)), 255));
-        This.green := Short_Integer (greenInt);
+        This.green := Java_To_Short (Long_Long_Integer (greenInt));
         This.greenComponent := ((Float (greenInt))) / (255.0);
         blueInt := (Java_And ((tempValue), 255));
-        This.blue := Short_Integer (blueInt);
+        This.blue := Java_To_Short (Long_Long_Integer (blueInt));
         This.blueComponent := ((Float (blueInt))) / (255.0);
         This.value := tempValue;
    end Initialize;

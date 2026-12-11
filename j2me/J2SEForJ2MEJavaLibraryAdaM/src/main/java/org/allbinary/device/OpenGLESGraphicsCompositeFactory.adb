@@ -19,6 +19,7 @@ with javax.microedition.khronos.opengles.GL_Package;
 with javax.microedition.lcdui.Graphics_Package;
 with org.allbinary.device.OpenGLESGraphics_Package;
 with org.allbinary.device.OpenGLESGraphicsFactory_Package;
+with org.allbinary.device.OpenGLESGraphicsFactory_Package; pragma Elaborate (org.allbinary.device.OpenGLESGraphicsFactory_Package);
 
 package body org.allbinary.device.OpenGLESGraphicsCompositeFactory_Package is
 

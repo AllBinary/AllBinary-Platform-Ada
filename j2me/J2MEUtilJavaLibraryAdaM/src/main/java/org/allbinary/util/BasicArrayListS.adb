@@ -19,8 +19,12 @@ with org.allbinary.logic.string_Id.StringMaker_Package; use org.allbinary.logic.
 with jsinterop.annotations.JsConstructor_Package; use jsinterop.annotations.JsConstructor_Package;
 with org.allbinary.util.ArrayUtil_Package;
 with org.allbinary.logic.math.MathUtil_Package;
+with org.allbinary.logic.NullUtil_Package; pragma Elaborate (org.allbinary.logic.NullUtil_Package);
+with org.allbinary.logic.string_Id.StringMaker_Package; pragma Elaborate (org.allbinary.logic.string_Id.StringMaker_Package);
 
 package body org.allbinary.util.BasicArrayListS_Package is
+
+   pragma Suppress (Elaboration_Check);
 
    package JsType_Package renames Standard.jsinterop.annotations.JsType_Package;
    package NullUtil_Package renames Standard.org.allbinary.logic.NullUtil_Package;

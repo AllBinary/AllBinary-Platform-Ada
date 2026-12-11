@@ -52,6 +52,16 @@ with org.allbinary.graphics.displayable.DisplayInfoSingleton_Package;
 with javax.microedition.lcdui.Displayable_Package;
 with org.allbinary.graphics.displayable.ScalableListener_Package;
 with org.allbinary.logic.string_Id.StringMaker_Package;
+with javax.microedition.lcdui.Canvas_Package; pragma Elaborate (javax.microedition.lcdui.Canvas_Package);
+with javax.microedition.lcdui.NullCommandListener_Package; pragma Elaborate (javax.microedition.lcdui.NullCommandListener_Package);
+with org.allbinary.graphics.displayable.CanvasStrings_Package; pragma Elaborate (org.allbinary.graphics.displayable.CanvasStrings_Package);
+with org.allbinary.graphics.displayable.DisplayInfoSingleton_Package; pragma Elaborate (org.allbinary.graphics.displayable.DisplayInfoSingleton_Package);
+with org.allbinary.graphics.displayable.command.MyCommandsFactory_Package; pragma Elaborate (org.allbinary.graphics.displayable.command.MyCommandsFactory_Package);
+with org.allbinary.input.TouchJ2ME_Package; pragma Elaborate (org.allbinary.input.TouchJ2ME_Package);
+with org.allbinary.logic.StdUtil_Package; pragma Elaborate (org.allbinary.logic.StdUtil_Package);
+with org.allbinary.logic.communication.log.LogUtil_Package; pragma Elaborate (org.allbinary.logic.communication.log.LogUtil_Package);
+with org.allbinary.logic.string_Id.StringUtil_Package; pragma Elaborate (org.allbinary.logic.string_Id.StringUtil_Package);
+with org.allbinary.string_Id.CommonStrings_Package; pragma Elaborate (org.allbinary.string_Id.CommonStrings_Package);
 
 package body org.allbinary.graphics.displayable.MyCanvas_Package is
 

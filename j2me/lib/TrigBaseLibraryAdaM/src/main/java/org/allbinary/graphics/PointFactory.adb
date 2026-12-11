@@ -20,6 +20,7 @@ with jsinterop.annotations.JsProperty_Package; use jsinterop.annotations.JsPrope
 with org.allbinary.graphics.GPoint_Package; use org.allbinary.graphics.GPoint_Package;
 with org.allbinary.graphics.GPoint_Package_References;
 with org.allbinary.graphics.GPoint_Package;
+with org.allbinary.graphics.GPoint_Package; pragma Elaborate (org.allbinary.graphics.GPoint_Package);
 
 package body org.allbinary.graphics.PointFactory_Package is
 

@@ -35,6 +35,11 @@ with org.allbinary.graphics.opengles.OpenGLFeature_Package;
 with org.allbinary.game.displayable.RepaintRunnable_Package;
 with org.allbinary.graphics.displayable.ScalableListener_Package;
 with org.allbinary.logic.string_Id.StringMaker_Package;
+with org.allbinary.game.configuration.feature.Features_Package; pragma Elaborate (org.allbinary.game.configuration.feature.Features_Package);
+with org.allbinary.game.displayable.RepaintBehavior_Package; pragma Elaborate (org.allbinary.game.displayable.RepaintBehavior_Package);
+with org.allbinary.game.displayable.RepaintRunnable_Package; pragma Elaborate (org.allbinary.game.displayable.RepaintRunnable_Package);
+with org.allbinary.graphics.displayable.DisplayInfoSingleton_Package; pragma Elaborate (org.allbinary.graphics.displayable.DisplayInfoSingleton_Package);
+with org.allbinary.graphics.opengles.OpenGLFeatureFactory_Package; pragma Elaborate (org.allbinary.graphics.opengles.OpenGLFeatureFactory_Package);
 
 package body org.allbinary.game.displayable.AlwaysRepaintBehavior_Package is
 

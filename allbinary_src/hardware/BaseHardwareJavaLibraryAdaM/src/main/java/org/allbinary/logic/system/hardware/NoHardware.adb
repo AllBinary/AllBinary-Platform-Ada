@@ -17,6 +17,8 @@ with org.allbinary.logic.StdUtil_Package; use org.allbinary.logic.StdUtil_Packag
 with org.allbinary.logic.system.hardware.components.interfaces.HardwareComponentInterface_Package; use org.allbinary.logic.system.hardware.components.interfaces.HardwareComponentInterface_Package;
 with org.allbinary.logic.system.hardware.components.interfaces.NoHardwareComponent_Package; use org.allbinary.logic.system.hardware.components.interfaces.NoHardwareComponent_Package;
 with org.allbinary.util.ABHashtable_Package; use org.allbinary.util.ABHashtable_Package;
+with org.allbinary.logic.StdUtil_Package; pragma Elaborate (org.allbinary.logic.StdUtil_Package);
+with org.allbinary.logic.system.hardware.components.interfaces.NoHardwareComponent_Package; pragma Elaborate (org.allbinary.logic.system.hardware.components.interfaces.NoHardwareComponent_Package);
 
 package body org.allbinary.logic.system.hardware.NoHardware_Package is
 

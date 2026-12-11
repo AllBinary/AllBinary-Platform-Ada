@@ -16,6 +16,7 @@
 with org.allbinary.business.user.role.BasicUserRoles_Package; use org.allbinary.business.user.role.BasicUserRoles_Package;
 with org.allbinary.util.BasicArrayList_Package;
 with org.allbinary.business.user.role.BasicUserRoles_Package;
+with org.allbinary.business.user.role.BasicUserRoles_Package; pragma Elaborate (org.allbinary.business.user.role.BasicUserRoles_Package);
 
 package body org.allbinary.business.user.role.BasicUserRole_Package is
 

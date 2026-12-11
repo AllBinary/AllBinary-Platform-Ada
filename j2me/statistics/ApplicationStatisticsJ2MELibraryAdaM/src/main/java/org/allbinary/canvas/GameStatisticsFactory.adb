@@ -15,6 +15,8 @@
 
 with org.allbinary.logic.string_Id.StringMaker_Package; use org.allbinary.logic.string_Id.StringMaker_Package;
 with org.allbinary.logic.string_Id.StringMaker_Package_References;
+with org.allbinary.canvas.BaseGameStatistics_Package; pragma Elaborate (org.allbinary.canvas.BaseGameStatistics_Package);
+with org.allbinary.logic.string_Id.StringMaker_Package; pragma Elaborate (org.allbinary.logic.string_Id.StringMaker_Package);
 
 package body org.allbinary.canvas.GameStatisticsFactory_Package is
 

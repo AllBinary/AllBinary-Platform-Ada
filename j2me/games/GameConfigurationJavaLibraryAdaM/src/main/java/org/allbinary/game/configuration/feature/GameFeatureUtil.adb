@@ -37,8 +37,17 @@ with org.allbinary.game.configuration.feature.Features_Package;
 with org.allbinary.game.configuration.feature.GameFeatureChoiceGroups_Package;
 with javax.microedition.lcdui.Image_Package;
 with javax.microedition.lcdui.Item_Package;
+with org.allbinary.TsUtil_Package; pragma Elaborate (org.allbinary.TsUtil_Package);
+with org.allbinary.game.configuration.feature.GameFeatureChoiceGroups_Package; pragma Elaborate (org.allbinary.game.configuration.feature.GameFeatureChoiceGroups_Package);
+with org.allbinary.logic.communication.log.LogUtil_Package; pragma Elaborate (org.allbinary.logic.communication.log.LogUtil_Package);
+with org.allbinary.logic.string_Id.StringMaker_Package; pragma Elaborate (org.allbinary.logic.string_Id.StringMaker_Package);
+with org.allbinary.string_Id.CommonLabels_Package; pragma Elaborate (org.allbinary.string_Id.CommonLabels_Package);
+with org.allbinary.util.EnumerationUtil_Package; pragma Elaborate (org.allbinary.util.EnumerationUtil_Package);
+with org.allbinary.util.HashtableUtil_Package; pragma Elaborate (org.allbinary.util.HashtableUtil_Package);
 
 package body org.allbinary.game.configuration.feature.GameFeatureUtil_Package is
+
+   pragma Suppress (Elaboration_Check);
 
    package Enumeration_Package renames Standard.java.util.Enumeration_Package;
    package StringMaker_Package renames Standard.org.allbinary.logic.string_Id.StringMaker_Package;

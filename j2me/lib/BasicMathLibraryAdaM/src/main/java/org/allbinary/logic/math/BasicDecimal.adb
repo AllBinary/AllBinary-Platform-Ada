@@ -15,6 +15,7 @@
 
 with org.allbinary.logic.math.ScaleFactorFactory_Package; use org.allbinary.logic.math.ScaleFactorFactory_Package;
 with org.allbinary.logic.math.ScaleFactorFactory_Package;
+with org.allbinary.logic.math.ScaleFactorFactory_Package; pragma Elaborate (org.allbinary.logic.math.ScaleFactorFactory_Package);
 
 package body org.allbinary.logic.math.BasicDecimal_Package is
 
@@ -69,7 +70,7 @@ package body org.allbinary.logic.math.BasicDecimal_Package is
 
    procedure addint (This : in out BasicDecimal; value : Integer) is
    begin
-        This.units := (This.units) + (Long_Long_Integer (value));
+        This.units := (This.units) + (Long_Long_Integer (Long_Long_Integer (value)));
         BasicDecimal'Class (This).updateScaled;
    end addint;
 
@@ -88,7 +89,7 @@ package body org.allbinary.logic.math.BasicDecimal_Package is
 
    procedure subtractint (This : in out BasicDecimal; value : Integer) is
    begin
-        This.units := (This.units) - (Long_Long_Integer (value));
+        This.units := (This.units) - (Long_Long_Integer (Long_Long_Integer (value)));
         BasicDecimal'Class (This).updateScaled;
    end subtractint;
 
@@ -107,7 +108,7 @@ package body org.allbinary.logic.math.BasicDecimal_Package is
 
    procedure multiplyint (This : in out BasicDecimal; value : Integer) is
    begin
-        This.units := (This.units) * (Long_Long_Integer (value));
+        This.units := (This.units) * (Long_Long_Integer (Long_Long_Integer (value)));
         BasicDecimal'Class (This).updateScaled;
    end multiplyint;
 
@@ -126,7 +127,7 @@ package body org.allbinary.logic.math.BasicDecimal_Package is
 
    procedure divideint (This : in out BasicDecimal; value : Integer) is
    begin
-        This.units := (This.units) / (Long_Long_Integer (value));
+        This.units := (This.units) / (Long_Long_Integer (Long_Long_Integer (value)));
         BasicDecimal'Class (This).updateScaled;
    end divideint;
 
@@ -150,7 +151,7 @@ package body org.allbinary.logic.math.BasicDecimal_Package is
 
    procedure updateScaled (This : in out BasicDecimal) is
    begin
-        This.scaled := Integer (((This.units) / (Long_Long_Integer (This.factorValue))));
+        This.scaled := Integer (((This.units) / (Long_Long_Integer (Long_Long_Integer (This.factorValue)))));
    end updateScaled;
 
    function getScaled (This : in out BasicDecimal) return Integer is

@@ -18,6 +18,7 @@ with org.allbinary.graphics.font.UpdateMyFontInterface_Package; use org.allbinar
 with org.allbinary.graphics.font.UpdateMyFontInterface_Package_References;
 with javax.microedition.lcdui.Font_Package;
 with org.allbinary.graphics.font.UpdateMyFontInterface_Package;
+with org.allbinary.graphics.font.MyFontProcessor_Package; pragma Elaborate (org.allbinary.graphics.font.MyFontProcessor_Package);
 
 package body org.allbinary.graphics.font.UpdateMyFontProcessor_Package is
 

@@ -26,6 +26,8 @@ with org.allbinary.logic.communication.log.LogUtil_Package;
 
 package body org.allbinary.game.configuration.feature.InputFeatureFactory_Package is
 
+   pragma Suppress (Elaboration_Check);
+
    subtype InputFeature_Access is org.allbinary.game.configuration.feature.InputFeature_Package_References.InputFeature_Access;
    function "=" (Left, Right : InputFeature_Access) return Boolean renames org.allbinary.game.configuration.feature.InputFeature_Package_References."=";
    subtype InputFeature_Access_Array is org.allbinary.game.configuration.feature.InputFeature_Package_References.InputFeature_Access_Array;

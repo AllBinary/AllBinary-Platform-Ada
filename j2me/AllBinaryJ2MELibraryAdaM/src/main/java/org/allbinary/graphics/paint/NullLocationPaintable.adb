@@ -15,6 +15,7 @@
 
 with javax.microedition.lcdui.Graphics_Package;
 with org.allbinary.graphics.paint.LocationPaintableInterface_Package;
+with org.allbinary.graphics.paint.LocationPaintable_Package; pragma Elaborate (org.allbinary.graphics.paint.LocationPaintable_Package);
 
 package body org.allbinary.graphics.paint.NullLocationPaintable_Package is
 

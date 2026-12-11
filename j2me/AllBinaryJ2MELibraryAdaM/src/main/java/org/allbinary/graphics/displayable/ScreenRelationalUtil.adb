@@ -16,6 +16,7 @@ with javax.microedition.lcdui.Displayable_Package;
 with org.allbinary.logic.communication.log.LogUtil_Package;
 with org.allbinary.graphics.displayable.ScalableListener_Package;
 with org.allbinary.logic.string_Id.StringMaker_Package;
+with org.allbinary.graphics.displayable.DisplayInfoSingleton_Package; pragma Elaborate (org.allbinary.graphics.displayable.DisplayInfoSingleton_Package);
 
 package body org.allbinary.graphics.displayable.ScreenRelationalUtil_Package is
 

@@ -50,8 +50,20 @@ with org.allbinary.game.configuration.feature.SensorFeature_Package;
 with org.allbinary.game.configuration.feature.SensorFeatureFactory_Package;
 with org.allbinary.game.configuration.feature.TouchFeature_Package;
 with org.allbinary.game.configuration.feature.TouchFeatureFactory_Package;
+with org.allbinary.game.configuration.event.GameFeatureEvent_Package; pragma Elaborate (org.allbinary.game.configuration.event.GameFeatureEvent_Package);
+with org.allbinary.game.configuration.event.GameFeatureEventHandler_Package; pragma Elaborate (org.allbinary.game.configuration.event.GameFeatureEventHandler_Package);
+with org.allbinary.logic.NullUtil_Package; pragma Elaborate (org.allbinary.logic.NullUtil_Package);
+with org.allbinary.logic.communication.log.LogUtil_Package; pragma Elaborate (org.allbinary.logic.communication.log.LogUtil_Package);
+with org.allbinary.logic.communication.log.PreLogUtil_Package; pragma Elaborate (org.allbinary.logic.communication.log.PreLogUtil_Package);
+with org.allbinary.logic.string_Id.StringMaker_Package; pragma Elaborate (org.allbinary.logic.string_Id.StringMaker_Package);
+with org.allbinary.logic.system.os.OperatingSystemFactory_Package; pragma Elaborate (org.allbinary.logic.system.os.OperatingSystemFactory_Package);
+with org.allbinary.string_Id.CommonLabels_Package; pragma Elaborate (org.allbinary.string_Id.CommonLabels_Package);
+with org.allbinary.string_Id.CommonStrings_Package; pragma Elaborate (org.allbinary.string_Id.CommonStrings_Package);
+with org.allbinary.util.BasicArrayListD_Package; pragma Elaborate (org.allbinary.util.BasicArrayListD_Package);
 
 package body org.allbinary.game.configuration.feature.Features_Package is
+
+   pragma Suppress (Elaboration_Check);
 
    package GameFeatureEvent_Package renames Standard.org.allbinary.game.configuration.event.GameFeatureEvent_Package;
    package GameFeatureEventHandler_Package renames Standard.org.allbinary.game.configuration.event.GameFeatureEventHandler_Package;

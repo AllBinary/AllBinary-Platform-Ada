@@ -22,6 +22,8 @@ with jsinterop.annotations.JsProperty_Package; use jsinterop.annotations.JsPrope
 with org.allbinary.logic.util.cache.AllBinaryObjectFactoryInterface_Package; use org.allbinary.logic.util.cache.AllBinaryObjectFactoryInterface_Package;
 with org.allbinary.logic.util.cache.AllBinaryObjectFactoryInterface_Package_References;
 with org.allbinary.logic.util.cache.AllBinaryObjectFactoryInterface_Package;
+with org.allbinary.logic.NullUtil_Package; pragma Elaborate (org.allbinary.logic.NullUtil_Package);
+with org.allbinary.util.CircularIndexUtil_Package; pragma Elaborate (org.allbinary.util.CircularIndexUtil_Package);
 
 package body org.allbinary.logic.util.cache.BaseCircularPool_Package is
 

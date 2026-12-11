@@ -23,6 +23,8 @@ with org.allbinary.logic.util.cache.CacheableInterface_Package; use org.allbinar
 with org.allbinary.logic.util.cache.CacheableInterface_Package_References;
 with org.allbinary.util.BasicArrayList_Package;
 with org.allbinary.logic.util.cache.CacheableInterface_Package;
+with org.allbinary.logic.util.cache.BaseBasicArrayListCache_Package; pragma Elaborate (org.allbinary.logic.util.cache.BaseBasicArrayListCache_Package);
+with org.allbinary.string_Id.CommonStrings_Package; pragma Elaborate (org.allbinary.string_Id.CommonStrings_Package);
 
 package body org.allbinary.logic.util.cache.IndexedBasicArrayListCache_Package is
 

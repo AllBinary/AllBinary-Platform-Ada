@@ -18,6 +18,7 @@ with org.allbinary.graphics.ScreenListenerInterface_Package; use org.allbinary.g
 with org.allbinary.graphics.ScreenListenerInterface_Package_References;
 with org.allbinary.graphics.ScreenEmptyListener_Package;
 with org.allbinary.graphics.ScreenListenerInterface_Package;
+with org.allbinary.graphics.ScreenEmptyListener_Package; pragma Elaborate (org.allbinary.graphics.ScreenEmptyListener_Package);
 
 package body org.allbinary.graphics.ScreenListenerHandler_Package is
 

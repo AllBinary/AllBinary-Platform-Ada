@@ -48,15 +48,15 @@ package org.allbinary.media.audio.SoundInterface_Package is
 
    package Player_Package renames Standard.javax.microedition.media.Player_Package;
    package Reference_Types is
-   subtype Player_Access is javax.microedition.media.Player_Package_References.Player_Access;
+   subtype Player_Access is Standard.javax.microedition.media.Player_Package_References.Player_Access;
    use type Player_Access;
-   subtype Player_Access_Array is javax.microedition.media.Player_Package_References.Player_Access_Array;
+   subtype Player_Access_Array is Standard.javax.microedition.media.Player_Package_References.Player_Access_Array;
    use type Player_Access_Array;
-   subtype Player_Access_Array_Access is javax.microedition.media.Player_Package_References.Player_Access_Array_Access;
+   subtype Player_Access_Array_Access is Standard.javax.microedition.media.Player_Package_References.Player_Access_Array_Access;
    use type Player_Access_Array_Access;
-   subtype Player_Access_Array_Access_Array is javax.microedition.media.Player_Package_References.Player_Access_Array_Access_Array;
+   subtype Player_Access_Array_Access_Array is Standard.javax.microedition.media.Player_Package_References.Player_Access_Array_Access_Array;
    use type Player_Access_Array_Access_Array;
-   subtype Player_Access_Array_Access_Array_Access is javax.microedition.media.Player_Package_References.Player_Access_Array_Access_Array_Access;
+   subtype Player_Access_Array_Access_Array_Access is Standard.javax.microedition.media.Player_Package_References.Player_Access_Array_Access_Array_Access;
    use type Player_Access_Array_Access_Array_Access;
    end Reference_Types;
    use Reference_Types;

@@ -51,15 +51,15 @@ package org.allbinary.graphics.displayable.screen.ScreenRepaintProcessorFactory_
    package Displayable_Package renames Standard.javax.microedition.lcdui.Displayable_Package;
    package Processor_Package renames Standard.org.allbinary.canvas.Processor_Package;
    package Reference_Types is
-   subtype Displayable_Access is javax.microedition.lcdui.Displayable_Package_References.Displayable_Access;
+   subtype Displayable_Access is Standard.javax.microedition.lcdui.Displayable_Package_References.Displayable_Access;
    use type Displayable_Access;
-   subtype Displayable_Access_Array is javax.microedition.lcdui.Displayable_Package_References.Displayable_Access_Array;
+   subtype Displayable_Access_Array is Standard.javax.microedition.lcdui.Displayable_Package_References.Displayable_Access_Array;
    use type Displayable_Access_Array;
-   subtype Displayable_Access_Array_Access is javax.microedition.lcdui.Displayable_Package_References.Displayable_Access_Array_Access;
+   subtype Displayable_Access_Array_Access is Standard.javax.microedition.lcdui.Displayable_Package_References.Displayable_Access_Array_Access;
    use type Displayable_Access_Array_Access;
-   subtype Displayable_Access_Array_Access_Array is javax.microedition.lcdui.Displayable_Package_References.Displayable_Access_Array_Access_Array;
+   subtype Displayable_Access_Array_Access_Array is Standard.javax.microedition.lcdui.Displayable_Package_References.Displayable_Access_Array_Access_Array;
    use type Displayable_Access_Array_Access_Array;
-   subtype Displayable_Access_Array_Access_Array_Access is javax.microedition.lcdui.Displayable_Package_References.Displayable_Access_Array_Access_Array_Access;
+   subtype Displayable_Access_Array_Access_Array_Access is Standard.javax.microedition.lcdui.Displayable_Package_References.Displayable_Access_Array_Access_Array_Access;
    use type Displayable_Access_Array_Access_Array_Access;
    subtype Processor_Access is org.allbinary.canvas.Processor_Package_References.Processor_Access;
    use type Processor_Access;

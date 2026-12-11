@@ -18,6 +18,7 @@ with jsinterop.annotations.JsConstructor_Package; use jsinterop.annotations.JsCo
 with org.allbinary.util.ArrayUtil_Package;
 with org.allbinary.util.BasicArrayList_Package;
 with org.allbinary.logic.math.MathUtil_Package;
+with org.allbinary.util.BasicArrayListS_Package; pragma Elaborate (org.allbinary.util.BasicArrayListS_Package);
 
 package body org.allbinary.util.BasicArrayListD_Package is
 

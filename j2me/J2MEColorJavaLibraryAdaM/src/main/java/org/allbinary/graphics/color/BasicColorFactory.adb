@@ -22,6 +22,9 @@ with org.allbinary.graphics.color.BasicColor_Package_References;
 with org.allbinary.graphics.color.BasicColorUtil_Package; use org.allbinary.graphics.color.BasicColorUtil_Package;
 with org.allbinary.graphics.color.BasicColor_Package;
 with org.allbinary.graphics.color.BasicColorUtil_Package;
+with org.allbinary.graphics.color.BasicColor_Package; pragma Elaborate (org.allbinary.graphics.color.BasicColor_Package);
+with org.allbinary.graphics.color.BasicColorUtil_Package; pragma Elaborate (org.allbinary.graphics.color.BasicColorUtil_Package);
+with org.allbinary.logic.string_Id.StringUtil_Package; pragma Elaborate (org.allbinary.logic.string_Id.StringUtil_Package);
 
 package body org.allbinary.graphics.color.BasicColorFactory_Package is
 

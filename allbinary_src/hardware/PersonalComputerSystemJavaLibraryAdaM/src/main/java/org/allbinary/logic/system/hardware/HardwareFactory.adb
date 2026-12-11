@@ -22,6 +22,9 @@ with org.allbinary.logic.system.hardware.HardwareInterface_Package; use org.allb
 with org.allbinary.logic.system.hardware.HardwareInterface_Package_References;
 with org.allbinary.logic.system.hardware.HardwareInterface_Package;
 with org.allbinary.logic.system.os.OperatingSystemInterface_Package;
+with org.allbinary.logic.system.hardware.linux.LinuxHardware_Package; pragma Elaborate (org.allbinary.logic.system.hardware.linux.LinuxHardware_Package);
+with org.allbinary.logic.system.hardware.windows.WindowsHardware_Package; pragma Elaborate (org.allbinary.logic.system.hardware.windows.WindowsHardware_Package);
+with org.allbinary.logic.system.os.OperatingSystems_Package; pragma Elaborate (org.allbinary.logic.system.os.OperatingSystems_Package);
 
 package body org.allbinary.logic.system.hardware.HardwareFactory_Package is
 

@@ -17,6 +17,8 @@ with org.allbinary.game.configuration.persistance.GamePersistanceStrings_Package
 with org.allbinary.game.configuration.persistance.BasicPersitance_Package;
 with org.allbinary.game.configuration.persistance.GamePersistanceStrings_Package;
 with org.allbinary.game.configuration.persistance.PersistanceStrings_Package;
+with org.allbinary.game.configuration.persistance.GamePersistanceStrings_Package; pragma Elaborate (org.allbinary.game.configuration.persistance.GamePersistanceStrings_Package);
+with org.allbinary.game.configuration.persistance.KeyValuePersistance_Package; pragma Elaborate (org.allbinary.game.configuration.persistance.KeyValuePersistance_Package);
 
 package body org.allbinary.game.configuration.persistance.GamePersistanceSingleton_Package is
 
