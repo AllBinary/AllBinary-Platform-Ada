@@ -38,31 +38,29 @@ with org.allbinary.input.motion.gesture.TouchMotionGestureFactory_Package; use o
 with org.allbinary.input.motion.gesture.MotionGestureInput_Package; use org.allbinary.input.motion.gesture.MotionGestureInput_Package;
 with org.allbinary.logic.util.event.AllBinaryEventCircularPool_Package;
 with org.allbinary.logic.util.event.AllBinaryEventObject_Package;
-with org.allbinary.logic.util.event.AllBinaryEventObjectFactoryInterface_Package;
-with org.allbinary.logic.util.cache.AllBinaryObjectFactoryInterface_Package;
-with org.allbinary.util.ArrayUtil_Package;
 with org.allbinary.logic.util.cache.BaseCircularPool_Package;
 with org.allbinary.util.BasicArrayList_Package;
 with org.allbinary.graphics.color.BasicColor_Package;
-with org.allbinary.util.CircularIndexUtil_Package;
 with org.allbinary.string_Id.CommonLabels_Package;
-with org.allbinary.string_Id.CommonSeps_Package;
 with org.allbinary.game.input.CompleteMotionGestureInputEvent_Package;
 with org.allbinary.game.input.CompleteMotionGestureInputInterface_Package;
 with org.allbinary.logic.util.event.EventListenerInterface_Package;
-with org.allbinary.logic.util.event.EventStrings_Package;
-with org.allbinary.logic.java.exception_Id.ExceptionUtil_Package;
 with org.allbinary.game.input.Input_Package;
-with org.allbinary.logic.communication.log.Log_Package;
-with org.allbinary.logic.communication.log.LogFormatUtil_Package;
-with org.allbinary.logic.math.MathUtil_Package;
 with org.allbinary.input.motion.gesture.MotionGestureInput_Package;
 with org.allbinary.layer.NamedInterface_Package;
-with org.allbinary.logic.NullUtil_Package;
-with org.allbinary.logic.string_Id.StringMaker_Package;
-with org.allbinary.logic.string_Id.StringUtil_Package;
-with org.allbinary.time.TimeStampUtil_Package;
 with org.allbinary.input.motion.gesture.TouchMotionGestureFactory_Package;
+with org.allbinary.graphics.Line_Package; pragma Elaborate (org.allbinary.graphics.Line_Package);
+with org.allbinary.graphics.PointFactory_Package; pragma Elaborate (org.allbinary.graphics.PointFactory_Package);
+with org.allbinary.input.motion.gesture.TouchMotionGestureFactory_Package; pragma Elaborate (org.allbinary.input.motion.gesture.TouchMotionGestureFactory_Package);
+with org.allbinary.input.motion.gesture.configuration.MotionGestureConfigurationFactory_Package; pragma Elaborate (org.allbinary.input.motion.gesture.configuration.MotionGestureConfigurationFactory_Package);
+with org.allbinary.input.motion.gesture.observer.BasicMotionGesturesHandler_Package; pragma Elaborate (org.allbinary.input.motion.gesture.observer.BasicMotionGesturesHandler_Package);
+with org.allbinary.input.motion.gesture.observer.MotionEventCircularPool_Package; pragma Elaborate (org.allbinary.input.motion.gesture.observer.MotionEventCircularPool_Package);
+with org.allbinary.input.motion.gesture.observer.MovedMotionGesturesHandler_Package; pragma Elaborate (org.allbinary.input.motion.gesture.observer.MovedMotionGesturesHandler_Package);
+with org.allbinary.input.motion.gesture.observer.ScrolledMotionGesturesHandler_Package; pragma Elaborate (org.allbinary.input.motion.gesture.observer.ScrolledMotionGesturesHandler_Package);
+with org.allbinary.logic.communication.log.LogUtil_Package; pragma Elaborate (org.allbinary.logic.communication.log.LogUtil_Package);
+with org.allbinary.logic.math.J2SEMath_Package; pragma Elaborate (org.allbinary.logic.math.J2SEMath_Package);
+with org.allbinary.logic.util.event.handler.BasicEventHandler_Package; pragma Elaborate (org.allbinary.logic.util.event.handler.BasicEventHandler_Package);
+with org.allbinary.string_Id.CommonStrings_Package; pragma Elaborate (org.allbinary.string_Id.CommonStrings_Package);
 
 package body org.allbinary.input.motion.gesture.MotionGestureRecognizer_Package is
 
@@ -257,14 +255,14 @@ package body org.allbinary.input.motion.gesture.MotionGestureRecognizer_Package 
             diagonalToleranceHigher := Long_Float (((90) - (conf.getDiagonalTolerance)));
             diagonalToleranceLower := Long_Float (conf.getDiagonalTolerance);
         end if;
-        if (absGradient) > (Ada.Numerics.Long_Elementary_Functions.Tan ((Long_Float (diagonalToleranceHigher) * Ada.Numerics.Pi / 180.0))) then
+        if (absGradient) > (Ada.Numerics.Long_Elementary_Functions.Tan (Long_Float ((Long_Float (diagonalToleranceHigher) * Ada.Numerics.Pi / 180.0)))) then
             if (This.line.getDeltaY) > (0.0) then
                 newMotionGesture := MotionGestureInput_Access (touchMotionGestureFactory.UP);
             else
                 newMotionGesture := MotionGestureInput_Access (touchMotionGestureFactory.DOWN);
             end if;
         else
-            if (absGradient) < (Ada.Numerics.Long_Elementary_Functions.Tan ((Long_Float (diagonalToleranceLower) * Ada.Numerics.Pi / 180.0))) then
+            if (absGradient) < (Ada.Numerics.Long_Elementary_Functions.Tan (Long_Float ((Long_Float (diagonalToleranceLower) * Ada.Numerics.Pi / 180.0)))) then
                 if (This.line.getDeltaX) > (0.0) then
                     newMotionGesture := MotionGestureInput_Access (touchMotionGestureFactory.LEFT);
                 else

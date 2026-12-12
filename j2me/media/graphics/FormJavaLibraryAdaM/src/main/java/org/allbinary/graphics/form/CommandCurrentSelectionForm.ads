@@ -41,18 +41,16 @@ with Ada.Numerics.Long_Elementary_Functions;
 with Ada.Tags;
 with Ada.Text_IO;
 with AllBinary_Java; use AllBinary_Java;
-limited with javax.microedition.lcdui.Command_Package;
-with javax.microedition.lcdui.Command_Package_References;
-limited with javax.microedition.lcdui.Graphics_Package;
-with javax.microedition.lcdui.Graphics_Package_References;
+with javax.microedition.lcdui.Command_Package; use javax.microedition.lcdui.Command_Package;
+with javax.microedition.lcdui.Graphics_Package; use javax.microedition.lcdui.Graphics_Package;
 limited with org.allbinary.animation.Animation_Package;
 with org.allbinary.animation.Animation_Package_References;
-limited with org.allbinary.graphics.color.BasicColor_Package;
-with org.allbinary.graphics.color.BasicColor_Package_References;
+with org.allbinary.graphics.color.BasicColor_Package; use org.allbinary.graphics.color.BasicColor_Package;
 with org.allbinary.graphics.font.UpdateMyFontInterface_Package; use org.allbinary.graphics.font.UpdateMyFontInterface_Package;
-limited with org.allbinary.graphics.form.item.ABCustomItem_Package;
-with org.allbinary.graphics.form.item.ABCustomItem_Package_References;
+with org.allbinary.graphics.form.item.ABCustomItem_Package; use org.allbinary.graphics.form.item.ABCustomItem_Package;
 with org.allbinary.graphics.form.ScrollCurrentSelectionForm_Package; use org.allbinary.graphics.form.ScrollCurrentSelectionForm_Package;
+with org.allbinary.graphics.form.ScrollSelectionForm_Package; use org.allbinary.graphics.form.ScrollSelectionForm_Package;
+with org.allbinary.graphics.form.PaintableForm_Package; use org.allbinary.graphics.form.PaintableForm_Package;
 
 package org.allbinary.graphics.form.CommandCurrentSelectionForm_Package is
 
@@ -63,26 +61,6 @@ package org.allbinary.graphics.form.CommandCurrentSelectionForm_Package is
    package UpdateMyFontInterface_Package renames Standard.org.allbinary.graphics.font.UpdateMyFontInterface_Package;
    package ABCustomItem_Package renames Standard.org.allbinary.graphics.form.item.ABCustomItem_Package;
    package Reference_Types is
-   subtype Command_Access is javax.microedition.lcdui.Command_Package_References.Command_Access;
-   use type Command_Access;
-   subtype Command_Access_Array is javax.microedition.lcdui.Command_Package_References.Command_Access_Array;
-   use type Command_Access_Array;
-   subtype Command_Access_Array_Access is javax.microedition.lcdui.Command_Package_References.Command_Access_Array_Access;
-   use type Command_Access_Array_Access;
-   subtype Command_Access_Array_Access_Array is javax.microedition.lcdui.Command_Package_References.Command_Access_Array_Access_Array;
-   use type Command_Access_Array_Access_Array;
-   subtype Command_Access_Array_Access_Array_Access is javax.microedition.lcdui.Command_Package_References.Command_Access_Array_Access_Array_Access;
-   use type Command_Access_Array_Access_Array_Access;
-   subtype Graphics_Access is javax.microedition.lcdui.Graphics_Package_References.Graphics_Access;
-   use type Graphics_Access;
-   subtype Graphics_Access_Array is javax.microedition.lcdui.Graphics_Package_References.Graphics_Access_Array;
-   use type Graphics_Access_Array;
-   subtype Graphics_Access_Array_Access is javax.microedition.lcdui.Graphics_Package_References.Graphics_Access_Array_Access;
-   use type Graphics_Access_Array_Access;
-   subtype Graphics_Access_Array_Access_Array is javax.microedition.lcdui.Graphics_Package_References.Graphics_Access_Array_Access_Array;
-   use type Graphics_Access_Array_Access_Array;
-   subtype Graphics_Access_Array_Access_Array_Access is javax.microedition.lcdui.Graphics_Package_References.Graphics_Access_Array_Access_Array_Access;
-   use type Graphics_Access_Array_Access_Array_Access;
    subtype Animation_Access is org.allbinary.animation.Animation_Package_References.Animation_Access;
    use type Animation_Access;
    subtype Animation_Access_Array is org.allbinary.animation.Animation_Package_References.Animation_Access_Array;
@@ -93,26 +71,6 @@ package org.allbinary.graphics.form.CommandCurrentSelectionForm_Package is
    use type Animation_Access_Array_Access_Array;
    subtype Animation_Access_Array_Access_Array_Access is org.allbinary.animation.Animation_Package_References.Animation_Access_Array_Access_Array_Access;
    use type Animation_Access_Array_Access_Array_Access;
-   subtype BasicColor_Access is org.allbinary.graphics.color.BasicColor_Package_References.BasicColor_Access;
-   use type BasicColor_Access;
-   subtype BasicColor_Access_Array is org.allbinary.graphics.color.BasicColor_Package_References.BasicColor_Access_Array;
-   use type BasicColor_Access_Array;
-   subtype BasicColor_Access_Array_Access is org.allbinary.graphics.color.BasicColor_Package_References.BasicColor_Access_Array_Access;
-   use type BasicColor_Access_Array_Access;
-   subtype BasicColor_Access_Array_Access_Array is org.allbinary.graphics.color.BasicColor_Package_References.BasicColor_Access_Array_Access_Array;
-   use type BasicColor_Access_Array_Access_Array;
-   subtype BasicColor_Access_Array_Access_Array_Access is org.allbinary.graphics.color.BasicColor_Package_References.BasicColor_Access_Array_Access_Array_Access;
-   use type BasicColor_Access_Array_Access_Array_Access;
-   subtype ABCustomItem_Access is org.allbinary.graphics.form.item.ABCustomItem_Package_References.ABCustomItem_Access;
-   use type ABCustomItem_Access;
-   subtype ABCustomItem_Access_Array is org.allbinary.graphics.form.item.ABCustomItem_Package_References.ABCustomItem_Access_Array;
-   use type ABCustomItem_Access_Array;
-   subtype ABCustomItem_Access_Array_Access is org.allbinary.graphics.form.item.ABCustomItem_Package_References.ABCustomItem_Access_Array_Access;
-   use type ABCustomItem_Access_Array_Access;
-   subtype ABCustomItem_Access_Array_Access_Array is org.allbinary.graphics.form.item.ABCustomItem_Package_References.ABCustomItem_Access_Array_Access_Array;
-   use type ABCustomItem_Access_Array_Access_Array;
-   subtype ABCustomItem_Access_Array_Access_Array_Access is org.allbinary.graphics.form.item.ABCustomItem_Package_References.ABCustomItem_Access_Array_Access_Array_Access;
-   use type ABCustomItem_Access_Array_Access_Array_Access;
    end Reference_Types;
    use Reference_Types;
 
@@ -157,6 +115,8 @@ package org.allbinary.graphics.form.CommandCurrentSelectionForm_Package is
    procedure paintItem (This : in out CommandCurrentSelectionForm; graphics_Param : access Graphics_Package.Graphics'Class; index : Integer; item_Param : access ABCustomItem_Package.ABCustomItem'Class; x : Integer; y : Integer);
    function paintUnselectedItem (This : in out CommandCurrentSelectionForm; graphics_Param : access Graphics_Package.Graphics'Class; index : Integer; item_Param : access ABCustomItem_Package.ABCustomItem'Class; x : Integer; y : Integer) return Integer;
    procedure paintUnselectedItem (This : in out CommandCurrentSelectionForm; graphics_Param : access Graphics_Package.Graphics'Class; index : Integer; item_Param : access ABCustomItem_Package.ABCustomItem'Class; x : Integer; y : Integer);
+   function getNullScrollSelectionFormHorizontal return ScrollSelectionForm_Access renames ScrollCurrentSelectionForm_Package.getNullScrollSelectionFormHorizontal;
+   function getNullPaintableForm return PaintableForm_Access renames ScrollCurrentSelectionForm_Package.getNullPaintableForm;
 
 end org.allbinary.graphics.form.CommandCurrentSelectionForm_Package;
 

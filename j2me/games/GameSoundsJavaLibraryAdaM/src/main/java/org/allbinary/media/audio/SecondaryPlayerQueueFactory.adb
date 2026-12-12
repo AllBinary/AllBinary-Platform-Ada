@@ -15,14 +15,11 @@
 
 with org.allbinary.media.audio.PlayerQueue_Package; use org.allbinary.media.audio.PlayerQueue_Package;
 with org.allbinary.media.audio.PlayerQueue_Package_References;
-with org.allbinary.util.ArrayUtil_Package;
 with org.allbinary.util.BasicArrayList_Package;
 with org.allbinary.string_Id.CommonStrings_Package;
-with org.allbinary.logic.math.MathUtil_Package;
-with javax.microedition.media.Player_Package;
-with javax.microedition.media.PlayerListener_Package;
 with org.allbinary.media.audio.PlayerQueue_Package;
 with org.allbinary.media.audio.Sound_Package;
+with org.allbinary.media.audio.PlayerQueue_Package; pragma Elaborate (org.allbinary.media.audio.PlayerQueue_Package);
 
 package body org.allbinary.media.audio.SecondaryPlayerQueueFactory_Package is
 
@@ -60,8 +57,11 @@ package body org.allbinary.media.audio.SecondaryPlayerQueueFactory_Package is
    end getInstance;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.media.audio.SecondaryPlayerQueueFactory_Package");
    SINGLETON := PlayerQueue_Package.Create (4);
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.media.audio.SecondaryPlayerQueueFactory_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.media.audio.SecondaryPlayerQueueFactory_Package;
 

@@ -18,14 +18,9 @@ with org.allbinary.logic.communication.log.LogUtil_Package; use org.allbinary.lo
 with org.allbinary.logic.communication.log.LogUtil_Package_References;
 with org.allbinary.string_Id.CommonStrings_Package; use org.allbinary.string_Id.CommonStrings_Package;
 with org.allbinary.string_Id.CommonStrings_Package_References;
-with org.allbinary.string_Id.CommonSeps_Package;
-with org.allbinary.logic.java.exception_Id.ExceptionUtil_Package;
-with org.allbinary.logic.communication.log.Log_Package;
-with org.allbinary.logic.communication.log.LogFormatUtil_Package;
-with org.allbinary.logic.NullUtil_Package;
-with org.allbinary.logic.string_Id.StringMaker_Package;
-with org.allbinary.logic.string_Id.StringUtil_Package;
-with org.allbinary.time.TimeStampUtil_Package;
+with org.allbinary.logic.communication.log.ForcedLogUtil_Package; pragma Elaborate (org.allbinary.logic.communication.log.ForcedLogUtil_Package);
+with org.allbinary.logic.communication.log.LogUtil_Package; pragma Elaborate (org.allbinary.logic.communication.log.LogUtil_Package);
+with org.allbinary.string_Id.CommonStrings_Package; pragma Elaborate (org.allbinary.string_Id.CommonStrings_Package);
 
 package body org.allbinary.input.AllBinarySensor_Package is
 
@@ -108,9 +103,12 @@ package body org.allbinary.input.AllBinarySensor_Package is
    end onSensorChange;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.input.AllBinarySensor_Package");
    NULL_ALLBINARY_SENSOR := AllBinarySensor_Package.Create;
    max := 100;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.input.AllBinarySensor_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.input.AllBinarySensor_Package;
 

@@ -58,15 +58,15 @@ package org.allbinary.game.displayable.canvas.CommandRunnable_Package is
    package CommonStrings_Package renames Standard.org.allbinary.string_Id.CommonStrings_Package;
    package Runnable_Package renames Standard.java.lang.Runnable_Package;
    package Reference_Types is
-   subtype Command_Access is javax.microedition.lcdui.Command_Package_References.Command_Access;
+   subtype Command_Access is Standard.javax.microedition.lcdui.Command_Package_References.Command_Access;
    use type Command_Access;
-   subtype Command_Access_Array is javax.microedition.lcdui.Command_Package_References.Command_Access_Array;
+   subtype Command_Access_Array is Standard.javax.microedition.lcdui.Command_Package_References.Command_Access_Array;
    use type Command_Access_Array;
-   subtype Command_Access_Array_Access is javax.microedition.lcdui.Command_Package_References.Command_Access_Array_Access;
+   subtype Command_Access_Array_Access is Standard.javax.microedition.lcdui.Command_Package_References.Command_Access_Array_Access;
    use type Command_Access_Array_Access;
-   subtype Command_Access_Array_Access_Array is javax.microedition.lcdui.Command_Package_References.Command_Access_Array_Access_Array;
+   subtype Command_Access_Array_Access_Array is Standard.javax.microedition.lcdui.Command_Package_References.Command_Access_Array_Access_Array;
    use type Command_Access_Array_Access_Array;
-   subtype Command_Access_Array_Access_Array_Access is javax.microedition.lcdui.Command_Package_References.Command_Access_Array_Access_Array_Access;
+   subtype Command_Access_Array_Access_Array_Access is Standard.javax.microedition.lcdui.Command_Package_References.Command_Access_Array_Access_Array_Access;
    use type Command_Access_Array_Access_Array_Access;
    subtype LogUtil_Access is org.allbinary.logic.communication.log.LogUtil_Package_References.LogUtil_Access;
    use type LogUtil_Access;

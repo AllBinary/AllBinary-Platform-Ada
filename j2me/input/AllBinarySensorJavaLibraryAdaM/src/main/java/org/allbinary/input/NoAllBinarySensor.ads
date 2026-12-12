@@ -71,6 +71,7 @@ package org.allbinary.input.NoAllBinarySensor_Package is
    procedure Initialize (This : in out NoAllBinarySensor'Class);
    function Create return NoAllBinarySensor_Access;
    function getInstance return NoAllBinarySensor_Access;
+   function getMax return Integer renames AllBinarySensor_Package.getMax;
 
 end org.allbinary.input.NoAllBinarySensor_Package;
 

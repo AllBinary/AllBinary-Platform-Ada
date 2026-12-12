@@ -20,26 +20,18 @@ with org.allbinary.logic.util.event.AllBinaryEventObject_Package;
 with org.allbinary.input.gyro.AllBinaryOrientationSensor_Package;
 with org.allbinary.input.AllBinarySensor_Package;
 with org.allbinary.input.AllBinarySensorListener_Package;
-with org.allbinary.logic.math.BasicDecimal_Package;
-with org.allbinary.string_Id.CommonSeps_Package;
-with org.allbinary.string_Id.CommonStrings_Package;
 with org.allbinary.game.input.CompleteMotionGestureInputEvent_Package;
 with org.allbinary.game.input.CompleteMotionGestureInputEventListenerInterface_Package;
 with org.allbinary.game.input.CompleteMotionGestureInputInterface_Package;
 with org.allbinary.logic.util.event.EventListenerInterface_Package;
-with org.allbinary.logic.java.exception_Id.ExceptionUtil_Package;
 with org.allbinary.game.input.Input_Package;
-with org.allbinary.logic.communication.log.Log_Package;
-with org.allbinary.logic.communication.log.LogFormatUtil_Package;
 with org.allbinary.logic.communication.log.LogUtil_Package;
 with org.allbinary.input.motion.gesture.MotionGestureInput_Package;
 with org.allbinary.layer.NamedInterface_Package;
 with org.allbinary.input.gyro.NoGyroSensor_Package;
-with org.allbinary.logic.NullUtil_Package;
 with org.allbinary.logic.math.Orientation_Package;
-with org.allbinary.logic.string_Id.StringMaker_Package;
-with org.allbinary.logic.string_Id.StringUtil_Package;
-with org.allbinary.time.TimeStampUtil_Package;
+with org.allbinary.input.gyro.AllBinaryOrientationSensor_Package; pragma Elaborate (org.allbinary.input.gyro.AllBinaryOrientationSensor_Package);
+with org.allbinary.input.gyro.NoGyroSensor_Package; pragma Elaborate (org.allbinary.input.gyro.NoGyroSensor_Package);
 
 package body org.allbinary.input.gyro.GyroSensorFactory_Package is
 
@@ -83,8 +75,11 @@ package body org.allbinary.input.gyro.GyroSensorFactory_Package is
    end getInstance;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.input.gyro.GyroSensorFactory_Package");
    allBinaryGyroSensor := AllBinaryOrientationSensor_Access (AllBinaryOrientationSensor_Package.NULL_ALLBINARY_ORIENTATION_SENSOR);
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.input.gyro.GyroSensorFactory_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.input.gyro.GyroSensorFactory_Package;
 

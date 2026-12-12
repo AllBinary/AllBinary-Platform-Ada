@@ -43,8 +43,7 @@ with Ada.Text_IO;
 with AllBinary_Java; use AllBinary_Java;
 limited with org.allbinary.logic.communication.log.LogUtil_Package;
 with org.allbinary.logic.communication.log.LogUtil_Package_References;
-limited with org.allbinary.util.BasicArrayList_Package;
-with org.allbinary.util.BasicArrayList_Package_References;
+with org.allbinary.util.BasicArrayList_Package; use org.allbinary.util.BasicArrayList_Package;
 with org.allbinary.input.motion.button.BaseTouchInput_Package; use org.allbinary.input.motion.button.BaseTouchInput_Package;
 
 package org.allbinary.input.motion.button.BasicTouchButtonsBuilder_Package is
@@ -62,16 +61,6 @@ package org.allbinary.input.motion.button.BasicTouchButtonsBuilder_Package is
    use type LogUtil_Access_Array_Access_Array;
    subtype LogUtil_Access_Array_Access_Array_Access is org.allbinary.logic.communication.log.LogUtil_Package_References.LogUtil_Access_Array_Access_Array_Access;
    use type LogUtil_Access_Array_Access_Array_Access;
-   subtype BasicArrayList_Access is org.allbinary.util.BasicArrayList_Package_References.BasicArrayList_Access;
-   use type BasicArrayList_Access;
-   subtype BasicArrayList_Access_Array is org.allbinary.util.BasicArrayList_Package_References.BasicArrayList_Access_Array;
-   use type BasicArrayList_Access_Array;
-   subtype BasicArrayList_Access_Array_Access is org.allbinary.util.BasicArrayList_Package_References.BasicArrayList_Access_Array_Access;
-   use type BasicArrayList_Access_Array_Access;
-   subtype BasicArrayList_Access_Array_Access_Array is org.allbinary.util.BasicArrayList_Package_References.BasicArrayList_Access_Array_Access_Array;
-   use type BasicArrayList_Access_Array_Access_Array;
-   subtype BasicArrayList_Access_Array_Access_Array_Access is org.allbinary.util.BasicArrayList_Package_References.BasicArrayList_Access_Array_Access_Array_Access;
-   use type BasicArrayList_Access_Array_Access_Array_Access;
    end Reference_Types;
    use Reference_Types;
 

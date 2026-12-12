@@ -19,41 +19,22 @@ with org.allbinary.logic.communication.log.LogUtil_Package_References;
 with org.allbinary.string_Id.CommonStrings_Package; use org.allbinary.string_Id.CommonStrings_Package;
 with org.allbinary.game.resource.FeaturedResourceFactory_Package; use org.allbinary.game.resource.FeaturedResourceFactory_Package;
 with org.allbinary.game.resource.FeaturedResourceRelativeRelationshipFactory_Package; use org.allbinary.game.resource.FeaturedResourceRelativeRelationshipFactory_Package;
-with org.allbinary.logic.util.event.AllBinaryEventObject_Package;
 with org.allbinary.layer.AllBinaryLayer_Package;
 with org.allbinary.animation.Animation_Package;
 with org.allbinary.animation.AnimationInterfaceFactoryInterface_Package;
-with org.allbinary.util.ArrayUtil_Package;
 with org.allbinary.animation.BasicAnimationInterfaceFactoryInterface_Package;
 with org.allbinary.util.BasicArrayList_Package;
 with org.allbinary.util.BasicArrayListUtil_Package;
-with org.allbinary.graphics.color.BasicColor_Package;
-with org.allbinary.graphics.color.BasicColorSetUtil_Package;
-with org.allbinary.string_Id.CommonSeps_Package;
-with org.allbinary.logic.java.exception_Id.ExceptionUtil_Package;
 with org.allbinary.game.resource.FeaturedResourceFactory_Package;
 with org.allbinary.game.resource.FeaturedResourceRelativeRelationshipFactory_Package;
-with javax.microedition.lcdui.Font_Package;
-with javax.microedition.khronos.opengles.GL_Package;
-with org.allbinary.graphics.GPoint_Package;
 with org.allbinary.game.configuration.feature.GameFeatureControlledInterface_Package;
-with javax.microedition.lcdui.Graphics_Package;
-with org.allbinary.game.identification.Group_Package;
-with javax.microedition.lcdui.Image_Package;
 with org.allbinary.layer.Layer_Package;
-with org.allbinary.logic.communication.log.Log_Package;
-with org.allbinary.logic.communication.log.LogFormatUtil_Package;
-with org.allbinary.logic.math.MathUtil_Package;
-with org.allbinary.game.rand.MyRandomFactory_Package;
-with org.allbinary.logic.NullUtil_Package;
 with org.allbinary.animation.ProceduralAnimationInterfaceFactoryInterface_Package;
 with org.allbinary.graphics.Rectangle_Package;
-with org.allbinary.media.ScaleProperties_Package;
-with org.allbinary.logic.string_Id.StringMaker_Package;
-with org.allbinary.logic.string_Id.StringUtil_Package;
-with org.allbinary.time.TimeStampUtil_Package;
-with org.allbinary.view.ViewPositionBase_Package;
-with org.allbinary.view.event.ViewPositionEvent_Package;
+with org.allbinary.animation.FeaturedAnimationInterfaceFactoryInterfaceFactory_Package; pragma Elaborate (org.allbinary.animation.FeaturedAnimationInterfaceFactoryInterfaceFactory_Package);
+with org.allbinary.game.resource.FeaturedResourceRelativeRelationshipFactory_Package; pragma Elaborate (org.allbinary.game.resource.FeaturedResourceRelativeRelationshipFactory_Package);
+with org.allbinary.logic.communication.log.LogUtil_Package; pragma Elaborate (org.allbinary.logic.communication.log.LogUtil_Package);
+with org.allbinary.string_Id.CommonStrings_Package; pragma Elaborate (org.allbinary.string_Id.CommonStrings_Package);
 
 package body org.allbinary.game.resource.FeatureResourceInitializationUtil_Package is
 
@@ -100,14 +81,17 @@ package body org.allbinary.game.resource.FeatureResourceInitializationUtil_Packa
    begin
         commonStrings := CommonStrings_Package.getInstance;
         This.logUtil.putF (commonStrings.START, FeatureResourceInitializationUtil_Access'(This'Unchecked_Access), commonStrings.INIT);
-        featuredResourceFactory := FeaturedResourceFactory_Access (FeaturedAnimationInterfaceFactoryInterfaceFactory_Package.getInstance);
+        featuredResourceFactory := org.allbinary.game.resource.FeaturedResourceFactory_Package.FeaturedResourceFactory_Access (FeaturedAnimationInterfaceFactoryInterfaceFactory_Package.getInstance);
         featuredResourceFactory.init (level);
         FeaturedResourceRelativeRelationshipFactory_Package.getInstance.init (level);
    end init;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.game.resource.FeatureResourceInitializationUtil_Package");
    instance := FeatureResourceInitializationUtil_Package.Create;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.game.resource.FeatureResourceInitializationUtil_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.game.resource.FeatureResourceInitializationUtil_Package;
 

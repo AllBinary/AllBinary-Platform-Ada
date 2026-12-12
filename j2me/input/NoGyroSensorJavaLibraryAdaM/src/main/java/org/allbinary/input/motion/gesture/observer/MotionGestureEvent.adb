@@ -25,54 +25,14 @@ with org.allbinary.logic.string_Id.StringUtil_Package; use org.allbinary.logic.s
 with org.allbinary.logic.util.event.AllBinaryEventObject_Package; use org.allbinary.logic.util.event.AllBinaryEventObject_Package;
 with org.allbinary.string_Id.CommonLabels_Package; use org.allbinary.string_Id.CommonLabels_Package;
 with org.allbinary.string_Id.CommonLabels_Package_References;
-with javax.microedition.lcdui.Alert_Package;
-with javax.microedition.lcdui.AlertType_Package;
-with org.microemu.device.ui.AlertUI_Package;
-with javax.microedition.lcdui.BaseDisplay_Package;
-with javax.microedition.lcdui.Canvas_Package;
-with org.microemu.device.ui.CanvasUI_Package;
-with javax.microedition.lcdui.ChoiceGroup_Package;
-with javax.microedition.lcdui.ChoiceItem_Package;
-with javax.microedition.lcdui.Command_Package;
-with javax.microedition.lcdui.CommandListener_Package;
-with org.microemu.device.ui.CommandUI_Package;
-with org.microemu.device.Device_Package;
-with org.microemu.device.DeviceDisplay_Package;
-with javax.microedition.lcdui.Display_Package;
-with javax.microedition.lcdui.DisplayAccessor_Package;
-with javax.microedition.lcdui.Displayable_Package;
-with org.microemu.device.ui.DisplayableUI_Package;
-with javax.microedition.lcdui.Event_Package;
-with org.microemu.device.ui.EventDispatcher_Package;
-with javax.microedition.lcdui.Font_Package;
-with org.microemu.device.FontManager_Package;
-with javax.microedition.lcdui.Form_Package;
-with org.microemu.device.ui.FormUI_Package;
-with javax.microedition.lcdui.Gauge_Package;
-with javax.microedition.lcdui.Graphics_Package;
-with javax.microedition.lcdui.Image_Package;
-with javax.microedition.lcdui.ImageStringItem_Package;
 with org.allbinary.game.input.Input_Package;
-with org.microemu.device.InputMethod_Package;
-with org.microemu.device.InputMethodEvent_Package;
-with org.microemu.device.InputMethodListener_Package;
-with javax.microedition.lcdui.Item_Package;
-with javax.microedition.lcdui.ItemCommandListener_Package;
-with javax.microedition.lcdui.ItemStateListener_Package;
-with javax.microedition.lcdui.List_Package;
-with org.microemu.device.ui.ListUI_Package;
-with javax.microedition.midlet.MIDlet_Package;
-with org.microemu.device.MutableImage_Package;
-with org.microemu.device.ui.PaintEvent_Package;
-with org.microemu.device.ui.PointerEvent_Package;
-with javax.microedition.lcdui.Screen_Package;
-with javax.microedition.lcdui.StringComponent_Package;
-with org.allbinary.thread.SynchObject_Package;
-with javax.microedition.lcdui.TextBox_Package;
-with org.microemu.device.ui.TextBoxUI_Package;
-with javax.microedition.lcdui.TextField_Package;
-with javax.microedition.lcdui.Ticker_Package;
-with org.microemu.device.ui.UIFactory_Package;
+with org.allbinary.TsUtil_Package; pragma Elaborate (org.allbinary.TsUtil_Package);
+with org.allbinary.graphics.PointFactory_Package; pragma Elaborate (org.allbinary.graphics.PointFactory_Package);
+with org.allbinary.input.motion.gesture.TouchMotionGestureFactory_Package; pragma Elaborate (org.allbinary.input.motion.gesture.TouchMotionGestureFactory_Package);
+with org.allbinary.logic.string_Id.StringMaker_Package; pragma Elaborate (org.allbinary.logic.string_Id.StringMaker_Package);
+with org.allbinary.logic.string_Id.StringUtil_Package; pragma Elaborate (org.allbinary.logic.string_Id.StringUtil_Package);
+with org.allbinary.logic.util.event.AllBinaryEventObject_Package; pragma Elaborate (org.allbinary.logic.util.event.AllBinaryEventObject_Package);
+with org.allbinary.string_Id.CommonLabels_Package; pragma Elaborate (org.allbinary.string_Id.CommonLabels_Package);
 
 package body org.allbinary.input.motion.gesture.observer.MotionGestureEvent_Package is
 
@@ -194,9 +154,12 @@ package body org.allbinary.input.motion.gesture.observer.MotionGestureEvent_Pack
    end getId;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.input.motion.gesture.observer.MotionGestureEvent_Package");
    PREVIOUS := To_Unbounded_String (" Previous: ");
    HASHCODE := To_Unbounded_String (" hashcode: ");
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.input.motion.gesture.observer.MotionGestureEvent_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.input.motion.gesture.observer.MotionGestureEvent_Package;
 

@@ -41,51 +41,29 @@ with Ada.Numerics.Long_Elementary_Functions;
 with Ada.Tags;
 with Ada.Text_IO;
 with AllBinary_Java; use AllBinary_Java;
-limited with javax.microedition.lcdui.CommandListener_Package;
-with javax.microedition.lcdui.CommandListener_Package_References;
-limited with org.allbinary.graphics.color.BasicColor_Package;
-with org.allbinary.graphics.color.BasicColor_Package_References;
+with javax.microedition.lcdui.CommandListener_Package; use javax.microedition.lcdui.CommandListener_Package;
+limited with org.allbinary.MIDPUtil_Package;
+with org.allbinary.MIDPUtil_Package_References;
+with org.allbinary.graphics.color.BasicColor_Package; use org.allbinary.graphics.color.BasicColor_Package;
 with org.allbinary.graphics.displayable.screen.CommandForm_Package; use org.allbinary.graphics.displayable.screen.CommandForm_Package;
-limited with org.allbinary.logic.MEUtil_Package;
-with org.allbinary.logic.MEUtil_Package_References;
 
 package org.allbinary.game.configuration.SaveGameForm_Package is
 
    package CommandListener_Package renames Standard.javax.microedition.lcdui.CommandListener_Package;
+   package MIDPUtil_Package renames Standard.org.allbinary.MIDPUtil_Package;
    package BasicColor_Package renames Standard.org.allbinary.graphics.color.BasicColor_Package;
    package CommandForm_Package renames Standard.org.allbinary.graphics.displayable.screen.CommandForm_Package;
-   package MEUtil_Package renames Standard.org.allbinary.logic.MEUtil_Package;
    package Reference_Types is
-   subtype CommandListener_Access is javax.microedition.lcdui.CommandListener_Package_References.CommandListener_Access;
-   use type CommandListener_Access;
-   subtype CommandListener_Access_Array is javax.microedition.lcdui.CommandListener_Package_References.CommandListener_Access_Array;
-   use type CommandListener_Access_Array;
-   subtype CommandListener_Access_Array_Access is javax.microedition.lcdui.CommandListener_Package_References.CommandListener_Access_Array_Access;
-   use type CommandListener_Access_Array_Access;
-   subtype CommandListener_Access_Array_Access_Array is javax.microedition.lcdui.CommandListener_Package_References.CommandListener_Access_Array_Access_Array;
-   use type CommandListener_Access_Array_Access_Array;
-   subtype CommandListener_Access_Array_Access_Array_Access is javax.microedition.lcdui.CommandListener_Package_References.CommandListener_Access_Array_Access_Array_Access;
-   use type CommandListener_Access_Array_Access_Array_Access;
-   subtype BasicColor_Access is org.allbinary.graphics.color.BasicColor_Package_References.BasicColor_Access;
-   use type BasicColor_Access;
-   subtype BasicColor_Access_Array is org.allbinary.graphics.color.BasicColor_Package_References.BasicColor_Access_Array;
-   use type BasicColor_Access_Array;
-   subtype BasicColor_Access_Array_Access is org.allbinary.graphics.color.BasicColor_Package_References.BasicColor_Access_Array_Access;
-   use type BasicColor_Access_Array_Access;
-   subtype BasicColor_Access_Array_Access_Array is org.allbinary.graphics.color.BasicColor_Package_References.BasicColor_Access_Array_Access_Array;
-   use type BasicColor_Access_Array_Access_Array;
-   subtype BasicColor_Access_Array_Access_Array_Access is org.allbinary.graphics.color.BasicColor_Package_References.BasicColor_Access_Array_Access_Array_Access;
-   use type BasicColor_Access_Array_Access_Array_Access;
-   subtype MEUtil_Access is org.allbinary.logic.MEUtil_Package_References.MEUtil_Access;
-   use type MEUtil_Access;
-   subtype MEUtil_Access_Array is org.allbinary.logic.MEUtil_Package_References.MEUtil_Access_Array;
-   use type MEUtil_Access_Array;
-   subtype MEUtil_Access_Array_Access is org.allbinary.logic.MEUtil_Package_References.MEUtil_Access_Array_Access;
-   use type MEUtil_Access_Array_Access;
-   subtype MEUtil_Access_Array_Access_Array is org.allbinary.logic.MEUtil_Package_References.MEUtil_Access_Array_Access_Array;
-   use type MEUtil_Access_Array_Access_Array;
-   subtype MEUtil_Access_Array_Access_Array_Access is org.allbinary.logic.MEUtil_Package_References.MEUtil_Access_Array_Access_Array_Access;
-   use type MEUtil_Access_Array_Access_Array_Access;
+   subtype MIDPUtil_Access is org.allbinary.MIDPUtil_Package_References.MIDPUtil_Access;
+   use type MIDPUtil_Access;
+   subtype MIDPUtil_Access_Array is org.allbinary.MIDPUtil_Package_References.MIDPUtil_Access_Array;
+   use type MIDPUtil_Access_Array;
+   subtype MIDPUtil_Access_Array_Access is org.allbinary.MIDPUtil_Package_References.MIDPUtil_Access_Array_Access;
+   use type MIDPUtil_Access_Array_Access;
+   subtype MIDPUtil_Access_Array_Access_Array is org.allbinary.MIDPUtil_Package_References.MIDPUtil_Access_Array_Access_Array;
+   use type MIDPUtil_Access_Array_Access_Array;
+   subtype MIDPUtil_Access_Array_Access_Array_Access is org.allbinary.MIDPUtil_Package_References.MIDPUtil_Access_Array_Access_Array_Access;
+   use type MIDPUtil_Access_Array_Access_Array_Access;
    end Reference_Types;
    use Reference_Types;
 
@@ -106,7 +84,7 @@ package org.allbinary.game.configuration.SaveGameForm_Package is
    function Java_Unbox_SaveGameForm_Access_Array_Access_Array (Value : access Java_Object'Class) return SaveGameForm_Access_Array_Access_Array_Access renames org.allbinary.game.configuration.SaveGameForm_Package_References.Java_Unbox_SaveGameForm_Access_Array_Access_Array;
 
    type SaveGameForm is new CommandForm with record
-      meUtil : MEUtil_Access;
+      meUtil : MIDPUtil_Access;
    end record;
    FORM : CommandForm_Access;
 

@@ -44,8 +44,7 @@ with AllBinary_Java; use AllBinary_Java;
 limited with org.allbinary.game.input.CompleteMotionGestureInputEvent_Package;
 with org.allbinary.game.input.CompleteMotionGestureInputEvent_Package_References;
 with org.allbinary.game.input.CompleteMotionGestureInputEventListener_Package; use org.allbinary.game.input.CompleteMotionGestureInputEventListener_Package;
-limited with org.allbinary.logic.util.event.AllBinaryEventObject_Package;
-with org.allbinary.logic.util.event.AllBinaryEventObject_Package_References;
+with org.allbinary.logic.util.event.AllBinaryEventObject_Package; use org.allbinary.logic.util.event.AllBinaryEventObject_Package;
 
 package org.allbinary.game.input.motion.action.NoCompleteMotionGestureInputEventListener_Package is
 
@@ -63,16 +62,6 @@ package org.allbinary.game.input.motion.action.NoCompleteMotionGestureInputEvent
    use type CompleteMotionGestureInputEvent_Access_Array_Access_Array;
    subtype CompleteMotionGestureInputEvent_Access_Array_Access_Array_Access is org.allbinary.game.input.CompleteMotionGestureInputEvent_Package_References.CompleteMotionGestureInputEvent_Access_Array_Access_Array_Access;
    use type CompleteMotionGestureInputEvent_Access_Array_Access_Array_Access;
-   subtype AllBinaryEventObject_Access is org.allbinary.logic.util.event.AllBinaryEventObject_Package_References.AllBinaryEventObject_Access;
-   use type AllBinaryEventObject_Access;
-   subtype AllBinaryEventObject_Access_Array is org.allbinary.logic.util.event.AllBinaryEventObject_Package_References.AllBinaryEventObject_Access_Array;
-   use type AllBinaryEventObject_Access_Array;
-   subtype AllBinaryEventObject_Access_Array_Access is org.allbinary.logic.util.event.AllBinaryEventObject_Package_References.AllBinaryEventObject_Access_Array_Access;
-   use type AllBinaryEventObject_Access_Array_Access;
-   subtype AllBinaryEventObject_Access_Array_Access_Array is org.allbinary.logic.util.event.AllBinaryEventObject_Package_References.AllBinaryEventObject_Access_Array_Access_Array;
-   use type AllBinaryEventObject_Access_Array_Access_Array;
-   subtype AllBinaryEventObject_Access_Array_Access_Array_Access is org.allbinary.logic.util.event.AllBinaryEventObject_Package_References.AllBinaryEventObject_Access_Array_Access_Array_Access;
-   use type AllBinaryEventObject_Access_Array_Access_Array_Access;
    end Reference_Types;
    use Reference_Types;
 

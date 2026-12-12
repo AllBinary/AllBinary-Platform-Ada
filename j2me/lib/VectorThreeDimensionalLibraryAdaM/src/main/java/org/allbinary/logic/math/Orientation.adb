@@ -17,6 +17,8 @@ with org.allbinary.logic.string_Id.StringMaker_Package; use org.allbinary.logic.
 with org.allbinary.logic.math.BasicDecimal_Package; use org.allbinary.logic.math.BasicDecimal_Package;
 with org.allbinary.logic.math.BasicDecimal_Package_References;
 with org.allbinary.logic.math.BasicDecimal_Package;
+with org.allbinary.logic.math.BasicDecimal_Package; pragma Elaborate (org.allbinary.logic.math.BasicDecimal_Package);
+with org.allbinary.logic.string_Id.StringMaker_Package; pragma Elaborate (org.allbinary.logic.string_Id.StringMaker_Package);
 
 package body org.allbinary.logic.math.Orientation_Package is
 
@@ -84,9 +86,12 @@ package body org.allbinary.logic.math.Orientation_Package is
    end getInstance;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.logic.math.Orientation_Package");
    NONE := Orientation_Package.Create (0, 0, 0);
    SINGLETON := Orientation_Package.Create (0, 0, 0);
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.logic.math.Orientation_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.logic.math.Orientation_Package;
 

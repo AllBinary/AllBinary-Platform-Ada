@@ -33,34 +33,27 @@ with org.allbinary.animation.BasicAnimationInterfaceFactoryInterface_Package; us
 with org.allbinary.animation.BasicAnimationInterfaceFactoryInterface_Package_References;
 with org.allbinary.animation.NullAnimationFactory_Package; use org.allbinary.animation.NullAnimationFactory_Package;
 with org.allbinary.util.ABHashtable_Package;
-with org.allbinary.logic.system.security.licensing.AbeClientInformationInterface_Package;
 with org.allbinary.animation.Animation_Package;
 with org.allbinary.animation.AnimationInterfaceFactoryInterface_Package;
-with org.allbinary.util.ArrayUtil_Package;
 with org.allbinary.animation.BasicAnimationInterfaceFactoryInterface_Package;
 with org.allbinary.util.BasicArrayListS_Package;
-with org.allbinary.graphics.color.BasicColor_Package;
-with org.allbinary.graphics.color.BasicColorSetUtil_Package;
-with org.allbinary.logic.java.character_Id.CharacterSet_Package;
 with org.allbinary.string_Id.CommonStrings_Package;
-with org.allbinary.logic.java.exception_Id.ExceptionUtil_Package;
-with javax.microedition.lcdui.Font_Package;
-with javax.microedition.khronos.opengles.GL_Package;
 with org.allbinary.graphics.GPoint_Package;
 with org.allbinary.game.configuration.GameConfiguration_Package;
 with org.allbinary.game.configuration.feature.GameFeatureControlledInterface_Package;
-with org.allbinary.logic.system.os.GenericOperatingSystem_Package;
-with javax.microedition.lcdui.Graphics_Package;
-with javax.microedition.lcdui.Image_Package;
-with org.allbinary.logic.communication.log.Log_Package;
-with org.allbinary.logic.communication.log.LogFormatUtil_Package;
 with org.allbinary.logic.communication.log.LogUtil_Package;
-with org.allbinary.logic.math.MathUtil_Package;
 with org.allbinary.animation.NullAnimationFactory_Package;
-with org.allbinary.logic.NullUtil_Package;
 with org.allbinary.animation.ProceduralAnimationInterfaceFactoryInterface_Package;
-with org.allbinary.media.ScaleProperties_Package;
-with org.allbinary.time.TimeStampUtil_Package;
+with org.allbinary.animation.NullAnimationFactory_Package; pragma Elaborate (org.allbinary.animation.NullAnimationFactory_Package);
+with org.allbinary.game.configuration.GameConfigurationCentral_Package; pragma Elaborate (org.allbinary.game.configuration.GameConfigurationCentral_Package);
+with org.allbinary.game.resource.FeaturedResourceFactory_Package; pragma Elaborate (org.allbinary.game.resource.FeaturedResourceFactory_Package);
+with org.allbinary.graphics.PointFactory_Package; pragma Elaborate (org.allbinary.graphics.PointFactory_Package);
+with org.allbinary.graphics.Rectangle_Package; pragma Elaborate (org.allbinary.graphics.Rectangle_Package);
+with org.allbinary.graphics.RectangleFactory_Package; pragma Elaborate (org.allbinary.graphics.RectangleFactory_Package);
+with org.allbinary.logic.string_Id.StringMaker_Package; pragma Elaborate (org.allbinary.logic.string_Id.StringMaker_Package);
+with org.allbinary.logic.string_Id.StringUtil_Package; pragma Elaborate (org.allbinary.logic.string_Id.StringUtil_Package);
+with org.allbinary.string_Id.CommonSeps_Package; pragma Elaborate (org.allbinary.string_Id.CommonSeps_Package);
+with org.allbinary.util.BasicArrayListD_Package; pragma Elaborate (org.allbinary.util.BasicArrayListD_Package);
 
 package body org.allbinary.animation.FeaturedAnimationInterfaceFactoryInterfaceFactory_Package is
 
@@ -293,8 +286,11 @@ package body org.allbinary.animation.FeaturedAnimationInterfaceFactoryInterfaceF
    end getBasicAnimationInterfaceFactoryInstance;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.animation.FeaturedAnimationInterfaceFactoryInterfaceFactory_Package");
    INSTANCE := FeaturedAnimationInterfaceFactoryInterfaceFactory_Package.Create;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.animation.FeaturedAnimationInterfaceFactoryInterfaceFactory_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.animation.FeaturedAnimationInterfaceFactoryInterfaceFactory_Package;
 

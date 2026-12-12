@@ -22,6 +22,9 @@ with org.allbinary.game.input.ABKeyEventWrapper_Package;
 with org.allbinary.game.input.Input_Package;
 with org.allbinary.game.input.PCGameKey_Package;
 with org.allbinary.game.input.PCKeyFactory_Package;
+with org.allbinary.game.input.PCGameKey_Package; pragma Elaborate (org.allbinary.game.input.PCGameKey_Package);
+with org.allbinary.game.input.PCKeyFactory_Package; pragma Elaborate (org.allbinary.game.input.PCKeyFactory_Package);
+with org.allbinary.logic.NullUtil_Package; pragma Elaborate (org.allbinary.logic.NullUtil_Package);
 
 package body org.allbinary.game.input.PlatformKeyFactory_Package is
 
@@ -179,8 +182,11 @@ package body org.allbinary.game.input.PlatformKeyFactory_Package is
    end isRight;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.game.input.PlatformKeyFactory_Package");
    instance := NullUtil_Package.getInstance.NULL_OBJECT;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.game.input.PlatformKeyFactory_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.game.input.PlatformKeyFactory_Package;
 

@@ -14,9 +14,8 @@
 
 
 with org.allbinary.media.audio.Sound_Package; use org.allbinary.media.audio.Sound_Package;
-with javax.microedition.media.Player_Package;
-with javax.microedition.media.PlayerListener_Package;
 with org.allbinary.media.audio.Sound_Package;
+with org.allbinary.media.audio.CompositeSound_Package; pragma Elaborate (org.allbinary.media.audio.CompositeSound_Package);
 
 package body org.allbinary.media.audio.ErrorSound_Package is
 
@@ -44,8 +43,11 @@ package body org.allbinary.media.audio.ErrorSound_Package is
    end getInstance;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.media.audio.ErrorSound_Package");
    soundInterface := Sound_Access (ErrorSound_Package.Create);
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.media.audio.ErrorSound_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.media.audio.ErrorSound_Package;
 

@@ -24,13 +24,16 @@ with org.allbinary.util.BasicArrayListD_Package; use org.allbinary.util.BasicArr
 with org.allbinary.media.audio.Sound_Package; use org.allbinary.media.audio.Sound_Package;
 with org.allbinary.media.audio.Sound_Package_References;
 with org.allbinary.media.audio.NoSound_Package; use org.allbinary.media.audio.NoSound_Package;
-with org.allbinary.util.ArrayUtil_Package;
 with org.allbinary.util.BasicArrayListS_Package;
-with org.allbinary.logic.math.MathUtil_Package;
 with org.allbinary.media.audio.NoSound_Package;
 with javax.microedition.media.Player_Package;
-with javax.microedition.media.PlayerListener_Package;
 with org.allbinary.media.audio.Sound_Package;
+with org.allbinary.logic.communication.log.PreLogUtil_Package; pragma Elaborate (org.allbinary.logic.communication.log.PreLogUtil_Package);
+with org.allbinary.logic.string_Id.StringMaker_Package; pragma Elaborate (org.allbinary.logic.string_Id.StringMaker_Package);
+with org.allbinary.logic.string_Id.StringUtil_Package; pragma Elaborate (org.allbinary.logic.string_Id.StringUtil_Package);
+with org.allbinary.media.audio.NoSound_Package; pragma Elaborate (org.allbinary.media.audio.NoSound_Package);
+with org.allbinary.string_Id.CommonStrings_Package; pragma Elaborate (org.allbinary.string_Id.CommonStrings_Package);
+with org.allbinary.util.BasicArrayListD_Package; pragma Elaborate (org.allbinary.util.BasicArrayListD_Package);
 
 package body org.allbinary.media.audio.PlayerQueue_Package is
 
@@ -152,8 +155,11 @@ package body org.allbinary.media.audio.PlayerQueue_Package is
    end toString;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.media.audio.PlayerQueue_Package");
    TOTAL := To_Unbounded_String ("Sounds In Queue: ");
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.media.audio.PlayerQueue_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.media.audio.PlayerQueue_Package;
 

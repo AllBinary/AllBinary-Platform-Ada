@@ -43,10 +43,10 @@ with Ada.Text_IO;
 with AllBinary_Java; use AllBinary_Java;
 limited with javax.microedition.lcdui.ChoiceGroup_Package;
 with javax.microedition.lcdui.ChoiceGroup_Package_References;
+limited with org.allbinary.MIDPUtil_Package;
+with org.allbinary.MIDPUtil_Package_References;
 limited with org.allbinary.graphics.displayable.screen.CommandForm_Package;
 with org.allbinary.graphics.displayable.screen.CommandForm_Package_References;
-limited with org.allbinary.logic.MEUtil_Package;
-with org.allbinary.logic.MEUtil_Package_References;
 limited with org.allbinary.logic.communication.log.LogUtil_Package;
 with org.allbinary.logic.communication.log.LogUtil_Package_References;
 limited with org.allbinary.util.ABHashtable_Package;
@@ -55,21 +55,31 @@ with org.allbinary.util.ABHashtable_Package_References;
 package org.allbinary.game.configuration.feature.GameFeatureFormUtil_Package is
 
    package ChoiceGroup_Package renames Standard.javax.microedition.lcdui.ChoiceGroup_Package;
+   package MIDPUtil_Package renames Standard.org.allbinary.MIDPUtil_Package;
    package CommandForm_Package renames Standard.org.allbinary.graphics.displayable.screen.CommandForm_Package;
-   package MEUtil_Package renames Standard.org.allbinary.logic.MEUtil_Package;
    package LogUtil_Package renames Standard.org.allbinary.logic.communication.log.LogUtil_Package;
    package ABHashtable_Package renames Standard.org.allbinary.util.ABHashtable_Package;
    package Reference_Types is
-   subtype ChoiceGroup_Access is javax.microedition.lcdui.ChoiceGroup_Package_References.ChoiceGroup_Access;
+   subtype ChoiceGroup_Access is Standard.javax.microedition.lcdui.ChoiceGroup_Package_References.ChoiceGroup_Access;
    use type ChoiceGroup_Access;
-   subtype ChoiceGroup_Access_Array is javax.microedition.lcdui.ChoiceGroup_Package_References.ChoiceGroup_Access_Array;
+   subtype ChoiceGroup_Access_Array is Standard.javax.microedition.lcdui.ChoiceGroup_Package_References.ChoiceGroup_Access_Array;
    use type ChoiceGroup_Access_Array;
-   subtype ChoiceGroup_Access_Array_Access is javax.microedition.lcdui.ChoiceGroup_Package_References.ChoiceGroup_Access_Array_Access;
+   subtype ChoiceGroup_Access_Array_Access is Standard.javax.microedition.lcdui.ChoiceGroup_Package_References.ChoiceGroup_Access_Array_Access;
    use type ChoiceGroup_Access_Array_Access;
-   subtype ChoiceGroup_Access_Array_Access_Array is javax.microedition.lcdui.ChoiceGroup_Package_References.ChoiceGroup_Access_Array_Access_Array;
+   subtype ChoiceGroup_Access_Array_Access_Array is Standard.javax.microedition.lcdui.ChoiceGroup_Package_References.ChoiceGroup_Access_Array_Access_Array;
    use type ChoiceGroup_Access_Array_Access_Array;
-   subtype ChoiceGroup_Access_Array_Access_Array_Access is javax.microedition.lcdui.ChoiceGroup_Package_References.ChoiceGroup_Access_Array_Access_Array_Access;
+   subtype ChoiceGroup_Access_Array_Access_Array_Access is Standard.javax.microedition.lcdui.ChoiceGroup_Package_References.ChoiceGroup_Access_Array_Access_Array_Access;
    use type ChoiceGroup_Access_Array_Access_Array_Access;
+   subtype MIDPUtil_Access is org.allbinary.MIDPUtil_Package_References.MIDPUtil_Access;
+   use type MIDPUtil_Access;
+   subtype MIDPUtil_Access_Array is org.allbinary.MIDPUtil_Package_References.MIDPUtil_Access_Array;
+   use type MIDPUtil_Access_Array;
+   subtype MIDPUtil_Access_Array_Access is org.allbinary.MIDPUtil_Package_References.MIDPUtil_Access_Array_Access;
+   use type MIDPUtil_Access_Array_Access;
+   subtype MIDPUtil_Access_Array_Access_Array is org.allbinary.MIDPUtil_Package_References.MIDPUtil_Access_Array_Access_Array;
+   use type MIDPUtil_Access_Array_Access_Array;
+   subtype MIDPUtil_Access_Array_Access_Array_Access is org.allbinary.MIDPUtil_Package_References.MIDPUtil_Access_Array_Access_Array_Access;
+   use type MIDPUtil_Access_Array_Access_Array_Access;
    subtype CommandForm_Access is org.allbinary.graphics.displayable.screen.CommandForm_Package_References.CommandForm_Access;
    use type CommandForm_Access;
    subtype CommandForm_Access_Array is org.allbinary.graphics.displayable.screen.CommandForm_Package_References.CommandForm_Access_Array;
@@ -80,16 +90,6 @@ package org.allbinary.game.configuration.feature.GameFeatureFormUtil_Package is
    use type CommandForm_Access_Array_Access_Array;
    subtype CommandForm_Access_Array_Access_Array_Access is org.allbinary.graphics.displayable.screen.CommandForm_Package_References.CommandForm_Access_Array_Access_Array_Access;
    use type CommandForm_Access_Array_Access_Array_Access;
-   subtype MEUtil_Access is org.allbinary.logic.MEUtil_Package_References.MEUtil_Access;
-   use type MEUtil_Access;
-   subtype MEUtil_Access_Array is org.allbinary.logic.MEUtil_Package_References.MEUtil_Access_Array;
-   use type MEUtil_Access_Array;
-   subtype MEUtil_Access_Array_Access is org.allbinary.logic.MEUtil_Package_References.MEUtil_Access_Array_Access;
-   use type MEUtil_Access_Array_Access;
-   subtype MEUtil_Access_Array_Access_Array is org.allbinary.logic.MEUtil_Package_References.MEUtil_Access_Array_Access_Array;
-   use type MEUtil_Access_Array_Access_Array;
-   subtype MEUtil_Access_Array_Access_Array_Access is org.allbinary.logic.MEUtil_Package_References.MEUtil_Access_Array_Access_Array_Access;
-   use type MEUtil_Access_Array_Access_Array_Access;
    subtype LogUtil_Access is org.allbinary.logic.communication.log.LogUtil_Package_References.LogUtil_Access;
    use type LogUtil_Access;
    subtype LogUtil_Access_Array is org.allbinary.logic.communication.log.LogUtil_Package_References.LogUtil_Access_Array;
@@ -131,7 +131,7 @@ package org.allbinary.game.configuration.feature.GameFeatureFormUtil_Package is
 
    type GameFeatureFormUtil is new Java_Object with record
       logUtil : LogUtil_Access;
-      meUtil : MEUtil_Access;
+      meUtil : MIDPUtil_Access;
    end record;
    instance : GameFeatureFormUtil_Access;
 

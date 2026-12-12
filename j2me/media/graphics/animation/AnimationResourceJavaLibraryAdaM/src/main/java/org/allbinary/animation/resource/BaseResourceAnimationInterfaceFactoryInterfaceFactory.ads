@@ -41,18 +41,15 @@ with Ada.Numerics.Long_Elementary_Functions;
 with Ada.Tags;
 with Ada.Text_IO;
 with AllBinary_Java; use AllBinary_Java;
-limited with org.allbinary.animation.BasicAnimationInterfaceFactoryInterface_Package;
-with org.allbinary.animation.BasicAnimationInterfaceFactoryInterface_Package_References;
-limited with org.allbinary.graphics.Rectangle_Package;
-with org.allbinary.graphics.Rectangle_Package_References;
+with org.allbinary.animation.BasicAnimationInterfaceFactoryInterface_Package; use org.allbinary.animation.BasicAnimationInterfaceFactoryInterface_Package;
+with org.allbinary.graphics.Rectangle_Package; use org.allbinary.graphics.Rectangle_Package;
 limited with org.allbinary.image.ImageCache_Package;
 with org.allbinary.image.ImageCache_Package_References;
 limited with org.allbinary.logic.communication.log.LogUtil_Package;
 with org.allbinary.logic.communication.log.LogUtil_Package_References;
 limited with org.allbinary.string_Id.CommonStrings_Package;
 with org.allbinary.string_Id.CommonStrings_Package_References;
-limited with org.allbinary.util.ABHashtable_Package;
-with org.allbinary.util.ABHashtable_Package_References;
+with org.allbinary.util.ABHashtable_Package; use org.allbinary.util.ABHashtable_Package;
 with org.allbinary.animation.resource.FeatureResourceAnimationInterfaceFactoryInterface_Package; use org.allbinary.animation.resource.FeatureResourceAnimationInterfaceFactoryInterface_Package;
 
 package org.allbinary.animation.resource.BaseResourceAnimationInterfaceFactoryInterfaceFactory_Package is
@@ -64,26 +61,6 @@ package org.allbinary.animation.resource.BaseResourceAnimationInterfaceFactoryIn
    package CommonStrings_Package renames Standard.org.allbinary.string_Id.CommonStrings_Package;
    package ABHashtable_Package renames Standard.org.allbinary.util.ABHashtable_Package;
    package Reference_Types is
-   subtype BasicAnimationInterfaceFactoryInterface_Access is org.allbinary.animation.BasicAnimationInterfaceFactoryInterface_Package_References.BasicAnimationInterfaceFactoryInterface_Access;
-   use type BasicAnimationInterfaceFactoryInterface_Access;
-   subtype BasicAnimationInterfaceFactoryInterface_Access_Array is org.allbinary.animation.BasicAnimationInterfaceFactoryInterface_Package_References.BasicAnimationInterfaceFactoryInterface_Access_Array;
-   use type BasicAnimationInterfaceFactoryInterface_Access_Array;
-   subtype BasicAnimationInterfaceFactoryInterface_Access_Array_Access is org.allbinary.animation.BasicAnimationInterfaceFactoryInterface_Package_References.BasicAnimationInterfaceFactoryInterface_Access_Array_Access;
-   use type BasicAnimationInterfaceFactoryInterface_Access_Array_Access;
-   subtype BasicAnimationInterfaceFactoryInterface_Access_Array_Access_Array is org.allbinary.animation.BasicAnimationInterfaceFactoryInterface_Package_References.BasicAnimationInterfaceFactoryInterface_Access_Array_Access_Array;
-   use type BasicAnimationInterfaceFactoryInterface_Access_Array_Access_Array;
-   subtype BasicAnimationInterfaceFactoryInterface_Access_Array_Access_Array_Access is org.allbinary.animation.BasicAnimationInterfaceFactoryInterface_Package_References.BasicAnimationInterfaceFactoryInterface_Access_Array_Access_Array_Access;
-   use type BasicAnimationInterfaceFactoryInterface_Access_Array_Access_Array_Access;
-   subtype Rectangle_Access is org.allbinary.graphics.Rectangle_Package_References.Rectangle_Access;
-   use type Rectangle_Access;
-   subtype Rectangle_Access_Array is org.allbinary.graphics.Rectangle_Package_References.Rectangle_Access_Array;
-   use type Rectangle_Access_Array;
-   subtype Rectangle_Access_Array_Access is org.allbinary.graphics.Rectangle_Package_References.Rectangle_Access_Array_Access;
-   use type Rectangle_Access_Array_Access;
-   subtype Rectangle_Access_Array_Access_Array is org.allbinary.graphics.Rectangle_Package_References.Rectangle_Access_Array_Access_Array;
-   use type Rectangle_Access_Array_Access_Array;
-   subtype Rectangle_Access_Array_Access_Array_Access is org.allbinary.graphics.Rectangle_Package_References.Rectangle_Access_Array_Access_Array_Access;
-   use type Rectangle_Access_Array_Access_Array_Access;
    subtype ImageCache_Access is org.allbinary.image.ImageCache_Package_References.ImageCache_Access;
    use type ImageCache_Access;
    subtype ImageCache_Access_Array is org.allbinary.image.ImageCache_Package_References.ImageCache_Access_Array;
@@ -114,16 +91,6 @@ package org.allbinary.animation.resource.BaseResourceAnimationInterfaceFactoryIn
    use type CommonStrings_Access_Array_Access_Array;
    subtype CommonStrings_Access_Array_Access_Array_Access is org.allbinary.string_Id.CommonStrings_Package_References.CommonStrings_Access_Array_Access_Array_Access;
    use type CommonStrings_Access_Array_Access_Array_Access;
-   subtype ABHashtable_Access is org.allbinary.util.ABHashtable_Package_References.ABHashtable_Access;
-   use type ABHashtable_Access;
-   subtype ABHashtable_Access_Array is org.allbinary.util.ABHashtable_Package_References.ABHashtable_Access_Array;
-   use type ABHashtable_Access_Array;
-   subtype ABHashtable_Access_Array_Access is org.allbinary.util.ABHashtable_Package_References.ABHashtable_Access_Array_Access;
-   use type ABHashtable_Access_Array_Access;
-   subtype ABHashtable_Access_Array_Access_Array is org.allbinary.util.ABHashtable_Package_References.ABHashtable_Access_Array_Access_Array;
-   use type ABHashtable_Access_Array_Access_Array;
-   subtype ABHashtable_Access_Array_Access_Array_Access is org.allbinary.util.ABHashtable_Package_References.ABHashtable_Access_Array_Access_Array_Access;
-   use type ABHashtable_Access_Array_Access_Array_Access;
    end Reference_Types;
    use Reference_Types;
 

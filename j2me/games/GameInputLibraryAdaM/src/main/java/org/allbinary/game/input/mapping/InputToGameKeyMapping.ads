@@ -114,7 +114,7 @@ package org.allbinary.game.input.mapping.InputToGameKeyMapping_Package is
       platformToGameKeyMapping : GameKey_Access_Array_Access;
       negativePlatformToGameKeyMapping : GameKey_Access_Array_Access;
    end record;
-   instance : Java_Object_Access;
+   instance : Java_Object_Access := null;
 
    procedure Initialize (This : in out InputToGameKeyMapping'Class);
    function Create return InputToGameKeyMapping_Access;

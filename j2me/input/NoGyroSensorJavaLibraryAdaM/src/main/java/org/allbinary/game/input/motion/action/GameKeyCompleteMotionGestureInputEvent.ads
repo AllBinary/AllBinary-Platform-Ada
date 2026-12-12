@@ -49,8 +49,7 @@ limited with org.allbinary.game.input.event.GameKeyEvent_Package;
 with org.allbinary.game.input.event.GameKeyEvent_Package_References;
 limited with org.allbinary.game.input.mapping.InputToGameKeyMapping_Package;
 with org.allbinary.game.input.mapping.InputToGameKeyMapping_Package_References;
-limited with org.allbinary.input.motion.gesture.MotionGestureInput_Package;
-with org.allbinary.input.motion.gesture.MotionGestureInput_Package_References;
+with org.allbinary.input.motion.gesture.MotionGestureInput_Package; use org.allbinary.input.motion.gesture.MotionGestureInput_Package;
 
 package org.allbinary.game.input.motion.action.GameKeyCompleteMotionGestureInputEvent_Package is
 
@@ -91,16 +90,6 @@ package org.allbinary.game.input.motion.action.GameKeyCompleteMotionGestureInput
    use type InputToGameKeyMapping_Access_Array_Access_Array;
    subtype InputToGameKeyMapping_Access_Array_Access_Array_Access is org.allbinary.game.input.mapping.InputToGameKeyMapping_Package_References.InputToGameKeyMapping_Access_Array_Access_Array_Access;
    use type InputToGameKeyMapping_Access_Array_Access_Array_Access;
-   subtype MotionGestureInput_Access is org.allbinary.input.motion.gesture.MotionGestureInput_Package_References.MotionGestureInput_Access;
-   use type MotionGestureInput_Access;
-   subtype MotionGestureInput_Access_Array is org.allbinary.input.motion.gesture.MotionGestureInput_Package_References.MotionGestureInput_Access_Array;
-   use type MotionGestureInput_Access_Array;
-   subtype MotionGestureInput_Access_Array_Access is org.allbinary.input.motion.gesture.MotionGestureInput_Package_References.MotionGestureInput_Access_Array_Access;
-   use type MotionGestureInput_Access_Array_Access;
-   subtype MotionGestureInput_Access_Array_Access_Array is org.allbinary.input.motion.gesture.MotionGestureInput_Package_References.MotionGestureInput_Access_Array_Access_Array;
-   use type MotionGestureInput_Access_Array_Access_Array;
-   subtype MotionGestureInput_Access_Array_Access_Array_Access is org.allbinary.input.motion.gesture.MotionGestureInput_Package_References.MotionGestureInput_Access_Array_Access_Array_Access;
-   use type MotionGestureInput_Access_Array_Access_Array_Access;
    end Reference_Types;
    use Reference_Types;
 

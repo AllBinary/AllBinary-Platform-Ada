@@ -13,6 +13,7 @@
 --  Generated Code Do Not Modify
 
 
+with org.allbinary.input.motion.button.TouchButtonResource_Package; pragma Elaborate (org.allbinary.input.motion.button.TouchButtonResource_Package);
 
 package body org.allbinary.input.motion.button.TouchButtonTurnRightResource_Package is
 
@@ -40,8 +41,11 @@ package body org.allbinary.input.motion.button.TouchButtonTurnRightResource_Pack
    end Create;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.input.motion.button.TouchButtonTurnRightResource_Package");
    instance := TouchButtonResource_Access (TouchButtonTurnRightResource_Package.Create);
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.input.motion.button.TouchButtonTurnRightResource_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.input.motion.button.TouchButtonTurnRightResource_Package;
 

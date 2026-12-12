@@ -32,8 +32,11 @@ package body org.allbinary.graphics.form.ScreenInfo_Package is
    end getInstance;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.graphics.form.ScreenInfo_Package");
    instance := ScreenInfo_Package.Create;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.graphics.form.ScreenInfo_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.graphics.form.ScreenInfo_Package;
 

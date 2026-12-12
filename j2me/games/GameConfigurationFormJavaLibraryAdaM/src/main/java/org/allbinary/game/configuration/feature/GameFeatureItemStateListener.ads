@@ -61,15 +61,15 @@ package org.allbinary.game.configuration.feature.GameFeatureItemStateListener_Pa
    package LogUtil_Package renames Standard.org.allbinary.logic.communication.log.LogUtil_Package;
    package BasicArrayList_Package renames Standard.org.allbinary.util.BasicArrayList_Package;
    package Reference_Types is
-   subtype Item_Access is javax.microedition.lcdui.Item_Package_References.Item_Access;
+   subtype Item_Access is Standard.javax.microedition.lcdui.Item_Package_References.Item_Access;
    use type Item_Access;
-   subtype Item_Access_Array is javax.microedition.lcdui.Item_Package_References.Item_Access_Array;
+   subtype Item_Access_Array is Standard.javax.microedition.lcdui.Item_Package_References.Item_Access_Array;
    use type Item_Access_Array;
-   subtype Item_Access_Array_Access is javax.microedition.lcdui.Item_Package_References.Item_Access_Array_Access;
+   subtype Item_Access_Array_Access is Standard.javax.microedition.lcdui.Item_Package_References.Item_Access_Array_Access;
    use type Item_Access_Array_Access;
-   subtype Item_Access_Array_Access_Array is javax.microedition.lcdui.Item_Package_References.Item_Access_Array_Access_Array;
+   subtype Item_Access_Array_Access_Array is Standard.javax.microedition.lcdui.Item_Package_References.Item_Access_Array_Access_Array;
    use type Item_Access_Array_Access_Array;
-   subtype Item_Access_Array_Access_Array_Access is javax.microedition.lcdui.Item_Package_References.Item_Access_Array_Access_Array_Access;
+   subtype Item_Access_Array_Access_Array_Access is Standard.javax.microedition.lcdui.Item_Package_References.Item_Access_Array_Access_Array_Access;
    use type Item_Access_Array_Access_Array_Access;
    subtype GameOptionsForm_Access is org.allbinary.game.configuration.GameOptionsForm_Package_References.GameOptionsForm_Access;
    use type GameOptionsForm_Access;

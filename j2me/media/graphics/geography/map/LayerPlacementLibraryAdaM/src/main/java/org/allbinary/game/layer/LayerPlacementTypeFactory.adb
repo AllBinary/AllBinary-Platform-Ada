@@ -18,6 +18,8 @@ with org.allbinary.game.layer.LayerPlacementType_Package; use org.allbinary.game
 with org.allbinary.game.layer.LayerPlacementType_Package_References;
 with org.allbinary.direction.Direction_Package;
 with org.allbinary.game.layer.LayerPlacementType_Package;
+with org.allbinary.direction.DirectionFactory_Package; pragma Elaborate (org.allbinary.direction.DirectionFactory_Package);
+with org.allbinary.game.layer.LayerPlacementType_Package; pragma Elaborate (org.allbinary.game.layer.LayerPlacementType_Package);
 
 package body org.allbinary.game.layer.LayerPlacementTypeFactory_Package is
 
@@ -61,8 +63,11 @@ package body org.allbinary.game.layer.LayerPlacementTypeFactory_Package is
    end getInstance;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.game.layer.LayerPlacementTypeFactory_Package");
    instance := LayerPlacementTypeFactory_Package.Create;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.game.layer.LayerPlacementTypeFactory_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.game.layer.LayerPlacementTypeFactory_Package;
 
