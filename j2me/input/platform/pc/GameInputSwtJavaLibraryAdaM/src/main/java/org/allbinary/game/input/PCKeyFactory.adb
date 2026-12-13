@@ -22,6 +22,10 @@ with org.allbinary.game.input.Input_Package; use org.allbinary.game.input.Input_
 with org.allbinary.game.input.Input_Package_References;
 with org.allbinary.game.input.Input_Package;
 with org.allbinary.game.input.PCGameKey_Package;
+with org.allbinary.game.input.PCGameKey_Package; pragma Elaborate (org.allbinary.game.input.PCGameKey_Package);
+with org.allbinary.math.PositionStrings_Package; pragma Elaborate (org.allbinary.math.PositionStrings_Package);
+with org.allbinary.string_Id.CommonPhoneStrings_Package; pragma Elaborate (org.allbinary.string_Id.CommonPhoneStrings_Package);
+with org.allbinary.string_Id.CommonSeps_Package; pragma Elaborate (org.allbinary.string_Id.CommonSeps_Package);
 
 package body org.allbinary.game.input.PCKeyFactory_Package is
 
@@ -280,8 +284,11 @@ package body org.allbinary.game.input.PCKeyFactory_Package is
    end isEnter;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.game.input.PCKeyFactory_Package");
    SINGLETON := PCKeyFactory_Package.Create;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.game.input.PCKeyFactory_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.game.input.PCKeyFactory_Package;
 

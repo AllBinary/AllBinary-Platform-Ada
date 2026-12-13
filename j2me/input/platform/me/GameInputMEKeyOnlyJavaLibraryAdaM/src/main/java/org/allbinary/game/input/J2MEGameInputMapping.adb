@@ -30,6 +30,10 @@ with org.allbinary.game.input.mapping.event.InputMappingEventListenerInterface_P
 with org.allbinary.game.input.mapping.InputToGameKeyMapping_Package;
 with org.allbinary.game.input.J2MEKeyFactory_Package;
 with org.allbinary.logic.communication.log.LogUtil_Package;
+with org.allbinary.game.configuration.persistance.GamePersistanceStrings_Package; pragma Elaborate (org.allbinary.game.configuration.persistance.GamePersistanceStrings_Package);
+with org.allbinary.game.input.GameKeyFactory_Package; pragma Elaborate (org.allbinary.game.input.GameKeyFactory_Package);
+with org.allbinary.game.input.J2MEKeyFactory_Package; pragma Elaborate (org.allbinary.game.input.J2MEKeyFactory_Package);
+with org.allbinary.game.input.mapping.PersistentInputMapping_Package; pragma Elaborate (org.allbinary.game.input.mapping.PersistentInputMapping_Package);
 
 package body org.allbinary.game.input.J2MEGameInputMapping_Package is
 

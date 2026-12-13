@@ -17,33 +17,20 @@ with org.allbinary.logic.NullUtil_Package; use org.allbinary.logic.NullUtil_Pack
 with org.allbinary.game.score.NoHighScoresFactory_Package; use org.allbinary.game.score.NoHighScoresFactory_Package;
 with org.allbinary.game.score.HighScores_Package; use org.allbinary.game.score.HighScores_Package;
 with org.allbinary.game.score.HighScores_Package_References;
-with org.allbinary.util.ABHashtable_Package;
-with org.allbinary.util.ArrayUtil_Package;
-with org.allbinary.util.BasicArrayList_Package;
-with org.allbinary.string_Id.CommonSeps_Package;
 with org.allbinary.string_Id.CommonStrings_Package;
-with org.allbinary.logic.java.exception_Id.ExceptionUtil_Package;
 with org.allbinary.game.GameInfo_Package;
-with org.allbinary.game.GameInfoData_Package;
-with org.allbinary.game.GameMode_Package;
-with org.allbinary.game.GameType_Package;
-with org.allbinary.game.score.HighScore_Package;
 with org.allbinary.game.score.HighScores_Package;
 with org.allbinary.game.score.HighScoresBase_Package;
 with org.allbinary.game.score.HighScoresFactoryInterface_Package;
 with org.allbinary.game.score.HighScoresHelperBaseInterface_Package;
 with org.allbinary.game.score.HighScoresResultsListener_Package;
-with org.allbinary.logic.communication.log.Log_Package;
-with org.allbinary.logic.communication.log.LogFormatUtil_Package;
 with org.allbinary.logic.communication.log.LogUtil_Package;
-with org.allbinary.logic.math.MathUtil_Package;
 with org.allbinary.game.score.NoHighScoresFactory_Package;
-with org.allbinary.game.PlayerType_Package;
-with org.allbinary.logic.string_Id.StringMaker_Package;
-with org.allbinary.logic.string_Id.StringUtil_Package;
-with org.allbinary.time.TimeStampUtil_Package;
+with org.allbinary.logic.NullUtil_Package; pragma Elaborate (org.allbinary.logic.NullUtil_Package);
 
 package body org.allbinary.game.score.LastFetchHighScoresFactory_Package is
+
+   pragma Suppress (Elaboration_Check);
 
    package NullUtil_Package renames Standard.org.allbinary.logic.NullUtil_Package;
    subtype HighScores_Access is org.allbinary.game.score.HighScores_Package_References.HighScores_Access;
@@ -84,8 +71,11 @@ package body org.allbinary.game.score.LastFetchHighScoresFactory_Package is
    end getInstance;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.game.score.LastFetchHighScoresFactory_Package");
    instance := NullUtil_Package.getInstance.NULL_OBJECT;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.game.score.LastFetchHighScoresFactory_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.game.score.LastFetchHighScoresFactory_Package;
 

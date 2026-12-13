@@ -79,7 +79,7 @@ package org.allbinary.game.score.LastFetchHighScoresFactory_Package is
    type LastFetchHighScoresFactory is new Java_Object with record
       highScoresArray : HighScores_Access_Array_Access;
    end record;
-   instance : Java_Object_Access;
+   instance : Java_Object_Access := null;
 
    procedure Initialize (This : in out LastFetchHighScoresFactory'Class);
    function Create return LastFetchHighScoresFactory_Access;

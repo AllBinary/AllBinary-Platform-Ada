@@ -21,6 +21,8 @@ with org.allbinary.game.input.mapping.InputMapping_Package;
 with org.allbinary.game.input.mapping.event.InputMappingEventListenerInterface_Package;
 with org.allbinary.game.input.NormalJ2MEDefaultGameInputMapping_Package;
 with org.allbinary.game.input.mapping.PersistentInputMapping_Package;
+with org.allbinary.game.input.J2MEGameInputMapping_Package; pragma Elaborate (org.allbinary.game.input.J2MEGameInputMapping_Package);
+with org.allbinary.game.input.NormalJ2MEDefaultGameInputMapping_Package; pragma Elaborate (org.allbinary.game.input.NormalJ2MEDefaultGameInputMapping_Package);
 
 package body org.allbinary.game.input.NormalJ2MEGameInputMapping_Package is
 

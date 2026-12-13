@@ -47,75 +47,30 @@ with org.allbinary.util.BasicArrayListD_Package; use org.allbinary.util.BasicArr
 with org.allbinary.game.score.HighScore_Package; use org.allbinary.game.score.HighScore_Package;
 with org.allbinary.game.score.HighScore_Package_References;
 with org.allbinary.game.score.ScoreComparator_Package; use org.allbinary.game.score.ScoreComparator_Package;
-with org.allbinary.util.ABStack_Package;
-with org.allbinary.util.ABVector_Package;
-with javax.microedition.lcdui.Alert_Package;
-with javax.microedition.lcdui.AlertType_Package;
-with org.microemu.device.ui.AlertUI_Package;
-with org.allbinary.util.ArrayUtil_Package;
-with javax.microedition.lcdui.BaseDisplay_Package;
 with org.allbinary.util.BasicArrayListS_Package;
-with javax.microedition.lcdui.Canvas_Package;
-with org.microemu.device.ui.CanvasUI_Package;
-with org.allbinary.logic.java.character_Id.CharacterSet_Package;
-with javax.microedition.lcdui.ChoiceGroup_Package;
-with javax.microedition.lcdui.ChoiceItem_Package;
-with javax.microedition.lcdui.Command_Package;
-with javax.microedition.lcdui.CommandListener_Package;
-with org.microemu.device.ui.CommandUI_Package;
-with org.microemu.device.Device_Package;
-with org.microemu.device.DeviceDisplay_Package;
-with javax.microedition.lcdui.Display_Package;
-with javax.microedition.lcdui.DisplayAccessor_Package;
-with javax.microedition.lcdui.Displayable_Package;
-with org.microemu.device.ui.DisplayableUI_Package;
-with javax.microedition.lcdui.Event_Package;
-with org.microemu.device.ui.EventDispatcher_Package;
-with org.allbinary.logic.java.exception_Id.ExceptionUtil_Package;
-with javax.microedition.lcdui.Font_Package;
-with org.microemu.device.FontManager_Package;
-with javax.microedition.lcdui.Form_Package;
-with org.microemu.device.ui.FormUI_Package;
 with org.allbinary.game.GameInfoData_Package;
-with org.allbinary.game.GameMode_Package;
-with org.allbinary.game.GameType_Package;
-with javax.microedition.lcdui.Gauge_Package;
-with org.allbinary.logic.system.os.GenericOperatingSystem_Package;
-with javax.microedition.lcdui.Graphics_Package;
 with org.allbinary.game.score.HighScore_Package;
 with org.allbinary.game.score.HighScoresInterface_Package;
-with javax.microedition.lcdui.Image_Package;
-with javax.microedition.lcdui.ImageStringItem_Package;
-with org.microemu.device.InputMethod_Package;
-with org.microemu.device.InputMethodEvent_Package;
-with org.microemu.device.InputMethodListener_Package;
-with javax.microedition.lcdui.Item_Package;
-with javax.microedition.lcdui.ItemCommandListener_Package;
-with javax.microedition.lcdui.ItemStateListener_Package;
-with javax.microedition.lcdui.List_Package;
-with org.microemu.device.ui.ListUI_Package;
-with org.allbinary.logic.communication.log.Log_Package;
-with org.allbinary.logic.communication.log.LogFormatUtil_Package;
-with javax.microedition.midlet.MIDlet_Package;
-with org.allbinary.logic.math.MathUtil_Package;
-with org.microemu.device.MutableImage_Package;
-with org.allbinary.logic.NullUtil_Package;
-with org.microemu.device.ui.PaintEvent_Package;
-with org.allbinary.game.PlayerType_Package;
-with org.microemu.device.ui.PointerEvent_Package;
 with javax.microedition.rms.RecordFilter_Package;
 with javax.microedition.rms.RecordListener_Package;
 with org.allbinary.game.score.ScoreComparator_Package;
-with javax.microedition.lcdui.Screen_Package;
-with javax.microedition.lcdui.StringComponent_Package;
-with org.allbinary.logic.string_Id.StringUtil_Package;
-with org.allbinary.thread.SynchObject_Package;
-with javax.microedition.lcdui.TextBox_Package;
-with org.microemu.device.ui.TextBoxUI_Package;
-with javax.microedition.lcdui.TextField_Package;
-with javax.microedition.lcdui.Ticker_Package;
-with org.allbinary.time.TimeStampUtil_Package;
-with org.microemu.device.ui.UIFactory_Package;
+with javax.microedition.rms.RecordComparator_Package; pragma Elaborate (javax.microedition.rms.RecordComparator_Package);
+with javax.microedition.rms.RecordStore_Package; pragma Elaborate (javax.microedition.rms.RecordStore_Package);
+with org.allbinary.TsUtil_Package; pragma Elaborate (org.allbinary.TsUtil_Package);
+with org.allbinary.game.GameInfo_Package; pragma Elaborate (org.allbinary.game.GameInfo_Package);
+with org.allbinary.game.configuration.persistance.NullRecordComparator_Package; pragma Elaborate (org.allbinary.game.configuration.persistance.NullRecordComparator_Package);
+with org.allbinary.game.configuration.persistance.NullRecordFilter_Package; pragma Elaborate (org.allbinary.game.configuration.persistance.NullRecordFilter_Package);
+with org.allbinary.game.configuration.persistance.NullRecordStore_Package; pragma Elaborate (org.allbinary.game.configuration.persistance.NullRecordStore_Package);
+with org.allbinary.game.score.HighScore_Package; pragma Elaborate (org.allbinary.game.score.HighScore_Package);
+with org.allbinary.game.score.HighScores_Package; pragma Elaborate (org.allbinary.game.score.HighScores_Package);
+with org.allbinary.logic.StdUtil_Package; pragma Elaborate (org.allbinary.logic.StdUtil_Package);
+with org.allbinary.logic.communication.log.LogUtil_Package; pragma Elaborate (org.allbinary.logic.communication.log.LogUtil_Package);
+with org.allbinary.logic.communication.log.PreLogUtil_Package; pragma Elaborate (org.allbinary.logic.communication.log.PreLogUtil_Package);
+with org.allbinary.logic.string_Id.StringMaker_Package; pragma Elaborate (org.allbinary.logic.string_Id.StringMaker_Package);
+with org.allbinary.persistance.PlatformRecordIdUtil_Package; pragma Elaborate (org.allbinary.persistance.PlatformRecordIdUtil_Package);
+with org.allbinary.string_Id.CommonSeps_Package; pragma Elaborate (org.allbinary.string_Id.CommonSeps_Package);
+with org.allbinary.string_Id.CommonStrings_Package; pragma Elaborate (org.allbinary.string_Id.CommonStrings_Package);
+with org.allbinary.util.BasicArrayListD_Package; pragma Elaborate (org.allbinary.util.BasicArrayListD_Package);
 
 package body org.allbinary.game.score.RecordStoreHighScores_Package is
 
@@ -134,16 +89,16 @@ package body org.allbinary.game.score.RecordStoreHighScores_Package is
    package CommonSeps_Package renames Standard.org.allbinary.string_Id.CommonSeps_Package;
    package BasicArrayList_Package renames Standard.org.allbinary.util.BasicArrayList_Package;
    package BasicArrayListD_Package renames Standard.org.allbinary.util.BasicArrayListD_Package;
-   subtype RecordComparator_Access is javax.microedition.rms.RecordComparator_Package_References.RecordComparator_Access;
-   function "=" (Left, Right : RecordComparator_Access) return Boolean renames javax.microedition.rms.RecordComparator_Package_References."=";
-   subtype RecordComparator_Access_Array is javax.microedition.rms.RecordComparator_Package_References.RecordComparator_Access_Array;
-   function "=" (Left, Right : RecordComparator_Access_Array) return Boolean renames javax.microedition.rms.RecordComparator_Package_References."=";
-   subtype RecordComparator_Access_Array_Access is javax.microedition.rms.RecordComparator_Package_References.RecordComparator_Access_Array_Access;
-   function "=" (Left, Right : RecordComparator_Access_Array_Access) return Boolean renames javax.microedition.rms.RecordComparator_Package_References."=";
-   subtype RecordComparator_Access_Array_Access_Array is javax.microedition.rms.RecordComparator_Package_References.RecordComparator_Access_Array_Access_Array;
-   function "=" (Left, Right : RecordComparator_Access_Array_Access_Array) return Boolean renames javax.microedition.rms.RecordComparator_Package_References."=";
-   subtype RecordComparator_Access_Array_Access_Array_Access is javax.microedition.rms.RecordComparator_Package_References.RecordComparator_Access_Array_Access_Array_Access;
-   function "=" (Left, Right : RecordComparator_Access_Array_Access_Array_Access) return Boolean renames javax.microedition.rms.RecordComparator_Package_References."=";
+   subtype RecordComparator_Access is Standard.javax.microedition.rms.RecordComparator_Package_References.RecordComparator_Access;
+   function "=" (Left, Right : RecordComparator_Access) return Boolean renames Standard.javax.microedition.rms.RecordComparator_Package_References."=";
+   subtype RecordComparator_Access_Array is Standard.javax.microedition.rms.RecordComparator_Package_References.RecordComparator_Access_Array;
+   function "=" (Left, Right : RecordComparator_Access_Array) return Boolean renames Standard.javax.microedition.rms.RecordComparator_Package_References."=";
+   subtype RecordComparator_Access_Array_Access is Standard.javax.microedition.rms.RecordComparator_Package_References.RecordComparator_Access_Array_Access;
+   function "=" (Left, Right : RecordComparator_Access_Array_Access) return Boolean renames Standard.javax.microedition.rms.RecordComparator_Package_References."=";
+   subtype RecordComparator_Access_Array_Access_Array is Standard.javax.microedition.rms.RecordComparator_Package_References.RecordComparator_Access_Array_Access_Array;
+   function "=" (Left, Right : RecordComparator_Access_Array_Access_Array) return Boolean renames Standard.javax.microedition.rms.RecordComparator_Package_References."=";
+   subtype RecordComparator_Access_Array_Access_Array_Access is Standard.javax.microedition.rms.RecordComparator_Package_References.RecordComparator_Access_Array_Access_Array_Access;
+   function "=" (Left, Right : RecordComparator_Access_Array_Access_Array_Access) return Boolean renames Standard.javax.microedition.rms.RecordComparator_Package_References."=";
    subtype TsUtil_Access is org.allbinary.TsUtil_Package_References.TsUtil_Access;
    function "=" (Left, Right : TsUtil_Access) return Boolean renames org.allbinary.TsUtil_Package_References."=";
    subtype TsUtil_Access_Array is org.allbinary.TsUtil_Package_References.TsUtil_Access_Array;
@@ -340,7 +295,7 @@ package body org.allbinary.game.score.RecordStoreHighScores_Package is
         recordStore := RecordStore_Access (NullRecordStore_Package.NULL_RECORD_STORE);
         begin
             recordStore := RecordStore_Package.openRecordStore (RecordStoreHighScores'Class (This).getRecordId (This.abeClientInformation), True);
-            recordEnum := recordStore.enumerateRecords (NullRecordFilter_Package.NULL_RECORD_FILTER, NullRecordComparator_Package.NULL_RECORD_COMPARATOR, True);
+            recordEnum := RecordEnumeration_Access (recordStore.enumerateRecords (NullRecordFilter_Package.NULL_RECORD_FILTER, NullRecordComparator_Package.NULL_RECORD_COMPARATOR, True));
             scoreComparator := (ScoreComparator_Access (This.recordComparatorInterface));
             bestHighScore := HighScore_Package.Create (-(1), To_Unbounded_String ("none"), GameInfo_Package.NONE, scoreComparator.getBestScore);
             recordAsBytes := null;
@@ -410,7 +365,7 @@ package body org.allbinary.game.score.RecordStoreHighScores_Package is
         begin
             recordStore := RecordStore_Package.openRecordStore (RecordStoreHighScores'Class (This).getRecordId (This.abeClientInformation), True);
             RecordStoreHighScores'Class (This).setList (BasicArrayListD_Package.Create);
-            recordEnum := recordStore.enumerateRecords (NullRecordFilter_Package.NULL_RECORD_FILTER, NullRecordComparator_Package.NULL_RECORD_COMPARATOR, True);
+            recordEnum := RecordEnumeration_Access (recordStore.enumerateRecords (NullRecordFilter_Package.NULL_RECORD_FILTER, NullRecordComparator_Package.NULL_RECORD_COMPARATOR, True));
             recordAsBytes := null;
             byteArrayInputStream := null;
             inputStream := null;
@@ -559,8 +514,11 @@ package body org.allbinary.game.score.RecordStoreHighScores_Package is
    end isBestScore;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.game.score.RecordStoreHighScores_Package");
    hashTable := StdUtil_Package.getInstance.createHashtable;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.game.score.RecordStoreHighScores_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.game.score.RecordStoreHighScores_Package;
 

@@ -28,6 +28,10 @@ with org.allbinary.game.input.mapping.InputMapping_Package;
 with org.allbinary.game.input.mapping.InputToGameKeyMapping_Package;
 with org.allbinary.game.input.J2MEGameInputMapping_Package;
 with org.allbinary.game.input.NormalJ2MEGameInputMapping_Package;
+with org.allbinary.game.input.NormalJ2MEGameInputMapping_Package; pragma Elaborate (org.allbinary.game.input.NormalJ2MEGameInputMapping_Package);
+with org.allbinary.game.input.mapping.PersistentInputMapping_Package; pragma Elaborate (org.allbinary.game.input.mapping.PersistentInputMapping_Package);
+with org.allbinary.logic.communication.log.LogUtil_Package; pragma Elaborate (org.allbinary.logic.communication.log.LogUtil_Package);
+with org.allbinary.string_Id.CommonStrings_Package; pragma Elaborate (org.allbinary.string_Id.CommonStrings_Package);
 
 package body org.allbinary.game.input.PlatformInputMappingFactory_Package is
 

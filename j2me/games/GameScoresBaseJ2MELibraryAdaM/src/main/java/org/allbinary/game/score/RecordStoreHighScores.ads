@@ -74,15 +74,15 @@ package org.allbinary.game.score.RecordStoreHighScores_Package is
    package CommonStrings_Package renames Standard.org.allbinary.string_Id.CommonStrings_Package;
    package ABHashtable_Package renames Standard.org.allbinary.util.ABHashtable_Package;
    package Reference_Types is
-   subtype RecordComparator_Access is javax.microedition.rms.RecordComparator_Package_References.RecordComparator_Access;
+   subtype RecordComparator_Access is Standard.javax.microedition.rms.RecordComparator_Package_References.RecordComparator_Access;
    use type RecordComparator_Access;
-   subtype RecordComparator_Access_Array is javax.microedition.rms.RecordComparator_Package_References.RecordComparator_Access_Array;
+   subtype RecordComparator_Access_Array is Standard.javax.microedition.rms.RecordComparator_Package_References.RecordComparator_Access_Array;
    use type RecordComparator_Access_Array;
-   subtype RecordComparator_Access_Array_Access is javax.microedition.rms.RecordComparator_Package_References.RecordComparator_Access_Array_Access;
+   subtype RecordComparator_Access_Array_Access is Standard.javax.microedition.rms.RecordComparator_Package_References.RecordComparator_Access_Array_Access;
    use type RecordComparator_Access_Array_Access;
-   subtype RecordComparator_Access_Array_Access_Array is javax.microedition.rms.RecordComparator_Package_References.RecordComparator_Access_Array_Access_Array;
+   subtype RecordComparator_Access_Array_Access_Array is Standard.javax.microedition.rms.RecordComparator_Package_References.RecordComparator_Access_Array_Access_Array;
    use type RecordComparator_Access_Array_Access_Array;
-   subtype RecordComparator_Access_Array_Access_Array_Access is javax.microedition.rms.RecordComparator_Package_References.RecordComparator_Access_Array_Access_Array_Access;
+   subtype RecordComparator_Access_Array_Access_Array_Access is Standard.javax.microedition.rms.RecordComparator_Package_References.RecordComparator_Access_Array_Access_Array_Access;
    use type RecordComparator_Access_Array_Access_Array_Access;
    subtype TsUtil_Access is org.allbinary.TsUtil_Package_References.TsUtil_Access;
    use type TsUtil_Access;

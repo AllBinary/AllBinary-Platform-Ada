@@ -41,8 +41,7 @@ with Ada.Numerics.Long_Elementary_Functions;
 with Ada.Tags;
 with Ada.Text_IO;
 with AllBinary_Java; use AllBinary_Java;
-limited with org.allbinary.game.GameInfo_Package;
-with org.allbinary.game.GameInfo_Package_References;
+with org.allbinary.game.GameInfo_Package; use org.allbinary.game.GameInfo_Package;
 limited with org.allbinary.string_Id.CommonStrings_Package;
 with org.allbinary.string_Id.CommonStrings_Package_References;
 with org.allbinary.game.score.HighScoresFactoryInterface_Package; use org.allbinary.game.score.HighScoresFactoryInterface_Package;
@@ -56,16 +55,6 @@ package org.allbinary.game.score.HighScoresBase_Package is
    package GameInfo_Package renames Standard.org.allbinary.game.GameInfo_Package;
    package CommonStrings_Package renames Standard.org.allbinary.string_Id.CommonStrings_Package;
    package Reference_Types is
-   subtype GameInfo_Access is org.allbinary.game.GameInfo_Package_References.GameInfo_Access;
-   use type GameInfo_Access;
-   subtype GameInfo_Access_Array is org.allbinary.game.GameInfo_Package_References.GameInfo_Access_Array;
-   use type GameInfo_Access_Array;
-   subtype GameInfo_Access_Array_Access is org.allbinary.game.GameInfo_Package_References.GameInfo_Access_Array_Access;
-   use type GameInfo_Access_Array_Access;
-   subtype GameInfo_Access_Array_Access_Array is org.allbinary.game.GameInfo_Package_References.GameInfo_Access_Array_Access_Array;
-   use type GameInfo_Access_Array_Access_Array;
-   subtype GameInfo_Access_Array_Access_Array_Access is org.allbinary.game.GameInfo_Package_References.GameInfo_Access_Array_Access_Array_Access;
-   use type GameInfo_Access_Array_Access_Array_Access;
    subtype CommonStrings_Access is org.allbinary.string_Id.CommonStrings_Package_References.CommonStrings_Access;
    use type CommonStrings_Access;
    subtype CommonStrings_Access_Array is org.allbinary.string_Id.CommonStrings_Package_References.CommonStrings_Access_Array;

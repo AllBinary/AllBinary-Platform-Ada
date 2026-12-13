@@ -14,6 +14,7 @@
 
 
 with org.allbinary.game.score.ScoreableInterface_Package;
+with org.allbinary.game.score.Scoreable_Package; pragma Elaborate (org.allbinary.game.score.Scoreable_Package);
 
 package body org.allbinary.game.score.NoScoreable_Package is
 
@@ -51,8 +52,11 @@ package body org.allbinary.game.score.NoScoreable_Package is
    end removePoints;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.game.score.NoScoreable_Package");
    SINGLETON := NoScoreable_Package.Create;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.game.score.NoScoreable_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.game.score.NoScoreable_Package;
 

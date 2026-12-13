@@ -18,6 +18,8 @@ with org.allbinary.game.input.event.UpGameKeyEventHandler_Package; use org.allbi
 with org.allbinary.logic.util.event.handler.BasicEventHandler_Package;
 with org.allbinary.game.input.event.DownGameKeyEventHandlerBase_Package;
 with org.allbinary.game.input.event.UpGameKeyEventHandlerBase_Package;
+with org.allbinary.game.input.event.DownGameKeyEventHandler_Package; pragma Elaborate (org.allbinary.game.input.event.DownGameKeyEventHandler_Package);
+with org.allbinary.game.input.event.UpGameKeyEventHandler_Package; pragma Elaborate (org.allbinary.game.input.event.UpGameKeyEventHandler_Package);
 
 package body org.allbinary.game.displayable.canvas.GameEventHandlerUtil_Package is
 

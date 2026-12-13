@@ -26,6 +26,11 @@ with org.allbinary.game.input.GameKey_Package;
 with org.allbinary.game.input.GameKeyFactory_Package;
 with org.allbinary.game.input.Input_Package;
 with org.allbinary.game.input.mapping.InputMapping_Package;
+with org.allbinary.game.input.GameKeyFactory_Package; pragma Elaborate (org.allbinary.game.input.GameKeyFactory_Package);
+with org.allbinary.game.input.mapping.InputToGameKeyMapping_Package; pragma Elaborate (org.allbinary.game.input.mapping.InputToGameKeyMapping_Package);
+with org.allbinary.logic.NullUtil_Package; pragma Elaborate (org.allbinary.logic.NullUtil_Package);
+with org.allbinary.logic.communication.log.LogUtil_Package; pragma Elaborate (org.allbinary.logic.communication.log.LogUtil_Package);
+with org.allbinary.string_Id.CommonStrings_Package; pragma Elaborate (org.allbinary.string_Id.CommonStrings_Package);
 
 package body org.allbinary.game.input.PlatformFormInputMappingFactory_Package is
 
