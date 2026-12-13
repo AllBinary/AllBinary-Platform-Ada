@@ -17,15 +17,10 @@ with org.allbinary.thirdparty.store.NoThirdPartyStore_Package; use org.allbinary
 with org.allbinary.thirdparty.store.NoThirdPartyStore_Package_References;
 with org.allbinary.thirdparty.store.ThirdPartyStore_Package; use org.allbinary.thirdparty.store.ThirdPartyStore_Package;
 with org.allbinary.thirdparty.store.ThirdPartyStore_Package_References;
-with org.allbinary.util.ABHashtable_Package;
 with org.allbinary.logic.system.security.licensing.AbeClientInformationInterface_Package;
-with org.allbinary.util.ArrayUtil_Package;
-with org.allbinary.util.BasicArrayList_Package;
-with org.allbinary.logic.java.character_Id.CharacterSet_Package;
-with org.allbinary.logic.system.os.GenericOperatingSystem_Package;
-with org.allbinary.logic.math.MathUtil_Package;
 with org.allbinary.thirdparty.store.NoThirdPartyStore_Package;
 with org.allbinary.thirdparty.store.ThirdPartyStore_Package;
+with org.allbinary.thirdparty.store.NoThirdPartyStore_Package; pragma Elaborate (org.allbinary.thirdparty.store.NoThirdPartyStore_Package);
 
 package body org.allbinary.thirdparty.store.ThirdPartyStoreFactory_Package is
 
@@ -74,8 +69,11 @@ package body org.allbinary.thirdparty.store.ThirdPartyStoreFactory_Package is
    end Create;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.thirdparty.store.ThirdPartyStoreFactory_Package");
    instance := NoThirdPartyStore_Package.Create;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.thirdparty.store.ThirdPartyStoreFactory_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.thirdparty.store.ThirdPartyStoreFactory_Package;
 

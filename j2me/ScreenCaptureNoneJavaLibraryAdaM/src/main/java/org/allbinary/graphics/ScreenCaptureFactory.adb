@@ -18,6 +18,7 @@ with org.allbinary.graphics.ScreenCapture_Package; use org.allbinary.graphics.Sc
 with org.allbinary.graphics.ScreenCapture_Package_References;
 with org.allbinary.graphics.ScreenCapture_Package;
 with org.allbinary.graphics.ScreenCaptureNoneFactory_Package;
+with org.allbinary.graphics.ScreenCaptureNoneFactory_Package; pragma Elaborate (org.allbinary.graphics.ScreenCaptureNoneFactory_Package);
 
 package body org.allbinary.graphics.ScreenCaptureFactory_Package is
 
@@ -55,8 +56,11 @@ package body org.allbinary.graphics.ScreenCaptureFactory_Package is
    end getInstance;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.graphics.ScreenCaptureFactory_Package");
    instance := ScreenCaptureNoneFactory_Package.getInstance;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.graphics.ScreenCaptureFactory_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.graphics.ScreenCaptureFactory_Package;
 

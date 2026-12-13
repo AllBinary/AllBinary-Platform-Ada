@@ -16,9 +16,8 @@
 with org.allbinary.util.BasicArrayList_Package; use org.allbinary.util.BasicArrayList_Package;
 with org.allbinary.util.BasicArrayList_Package_References;
 with org.allbinary.util.BasicArrayListD_Package; use org.allbinary.util.BasicArrayListD_Package;
-with org.allbinary.util.ArrayUtil_Package;
 with org.allbinary.util.BasicArrayListS_Package;
-with org.allbinary.logic.math.MathUtil_Package;
+with org.allbinary.util.BasicArrayListD_Package; pragma Elaborate (org.allbinary.util.BasicArrayListD_Package);
 
 package body org.allbinary.logic.system.security.licensing.LockableFeatureFactory_Package is
 
@@ -63,8 +62,11 @@ package body org.allbinary.logic.system.security.licensing.LockableFeatureFactor
    end getList;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.logic.system.security.licensing.LockableFeatureFactory_Package");
    instance := LockableFeatureFactory_Package.Create;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.logic.system.security.licensing.LockableFeatureFactory_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.logic.system.security.licensing.LockableFeatureFactory_Package;
 

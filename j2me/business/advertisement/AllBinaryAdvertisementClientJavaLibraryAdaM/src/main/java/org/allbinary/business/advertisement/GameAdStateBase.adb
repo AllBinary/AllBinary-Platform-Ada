@@ -28,11 +28,12 @@ with org.allbinary.business.advertisement.Advertisements_Package_References;
 with org.allbinary.business.advertisement.AdConfiguration_Package;
 with org.allbinary.business.advertisement.AdvertisementProcessorInterface_Package;
 with org.allbinary.business.advertisement.Advertisements_Package;
-with org.allbinary.util.ArrayUtil_Package;
 with org.allbinary.util.BasicArrayList_Package;
 with org.allbinary.direction.Direction_Package;
-with org.allbinary.logic.math.MathUtil_Package;
 with org.allbinary.game.rand.MyRandomFactory_Package;
+with org.allbinary.business.advertisement.Advertisements_Package; pragma Elaborate (org.allbinary.business.advertisement.Advertisements_Package);
+with org.allbinary.logic.communication.log.ForcedLogUtil_Package; pragma Elaborate (org.allbinary.logic.communication.log.ForcedLogUtil_Package);
+with org.allbinary.logic.util.event.EventStrings_Package; pragma Elaborate (org.allbinary.logic.util.event.EventStrings_Package);
 
 package body org.allbinary.business.advertisement.GameAdStateBase_Package is
 

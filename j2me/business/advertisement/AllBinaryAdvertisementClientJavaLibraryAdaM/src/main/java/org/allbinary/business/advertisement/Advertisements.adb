@@ -22,10 +22,11 @@ with org.allbinary.util.BasicArrayListD_Package; use org.allbinary.util.BasicArr
 with org.allbinary.business.advertisement.AdvertisementProcessorInterface_Package; use org.allbinary.business.advertisement.AdvertisementProcessorInterface_Package;
 with org.allbinary.business.advertisement.AdvertisementProcessorInterface_Package_References;
 with org.allbinary.business.advertisement.AdvertisementProcessorInterface_Package;
-with org.allbinary.util.ArrayUtil_Package;
 with org.allbinary.util.BasicArrayListS_Package;
 with org.allbinary.logic.system.security.licensing.LockableFeature_Package;
-with org.allbinary.logic.math.MathUtil_Package;
+with org.allbinary.game.rand.MyRandomFactory_Package; pragma Elaborate (org.allbinary.game.rand.MyRandomFactory_Package);
+with org.allbinary.logic.system.security.licensing.LockedUtil_Package; pragma Elaborate (org.allbinary.logic.system.security.licensing.LockedUtil_Package);
+with org.allbinary.util.BasicArrayListD_Package; pragma Elaborate (org.allbinary.util.BasicArrayListD_Package);
 
 package body org.allbinary.business.advertisement.Advertisements_Package is
 

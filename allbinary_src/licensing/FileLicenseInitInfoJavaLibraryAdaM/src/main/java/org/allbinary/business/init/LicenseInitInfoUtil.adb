@@ -31,73 +31,23 @@ with org.allbinary.logic.system.security.crypt.WeakCrypt_Package; use org.allbin
 with org.allbinary.string_Id.CommonLabels_Package; use org.allbinary.string_Id.CommonLabels_Package;
 with org.allbinary.business.init.LicenseInitInfo_Package; use org.allbinary.business.init.LicenseInitInfo_Package;
 with org.allbinary.business.init.LicenseInitInfo_Package_References;
-with org.allbinary.logic.system.security.crypt.jcehelper.AbCrypt_Package;
 with org.allbinary.logic.io.file.AbFile_Package;
-with org.allbinary.logic.io.AbFileOutputStream_Package;
-with org.allbinary.logic.io.path.AbFilePath_Package;
-with org.allbinary.logic.io.path.AbPath_Package;
-with org.allbinary.logic.io.path.AbPathData_Package;
-with javax.microedition.lcdui.Alert_Package;
-with javax.microedition.lcdui.AlertType_Package;
-with org.microemu.device.ui.AlertUI_Package;
-with org.allbinary.util.ArrayUtil_Package;
-with javax.microedition.lcdui.BaseDisplay_Package;
-with org.allbinary.logic.system.security.crypt.jcehelper.BaseSecretComposite_Package;
 with org.allbinary.util.BasicArrayList_Package;
-with javax.microedition.lcdui.Canvas_Package;
-with org.microemu.device.ui.CanvasUI_Package;
-with javax.microedition.lcdui.ChoiceGroup_Package;
-with javax.microedition.lcdui.ChoiceItem_Package;
-with javax.microedition.lcdui.Command_Package;
-with javax.microedition.lcdui.CommandListener_Package;
-with org.microemu.device.ui.CommandUI_Package;
-with org.allbinary.string_Id.CommonSeps_Package;
-with org.microemu.device.Device_Package;
-with org.microemu.device.DeviceDisplay_Package;
-with javax.microedition.lcdui.Display_Package;
-with javax.microedition.lcdui.DisplayAccessor_Package;
-with javax.microedition.lcdui.Displayable_Package;
-with org.microemu.device.ui.DisplayableUI_Package;
-with javax.microedition.lcdui.Event_Package;
-with org.microemu.device.ui.EventDispatcher_Package;
-with org.allbinary.logic.java.exception_Id.ExceptionUtil_Package;
-with org.allbinary.logic.io.file.FilePathData_Package;
-with javax.microedition.lcdui.Font_Package;
-with org.microemu.device.FontManager_Package;
-with javax.microedition.lcdui.Form_Package;
-with org.microemu.device.ui.FormUI_Package;
-with javax.microedition.lcdui.Gauge_Package;
-with javax.microedition.lcdui.Graphics_Package;
-with javax.microedition.lcdui.Image_Package;
-with javax.microedition.lcdui.ImageStringItem_Package;
-with org.microemu.device.InputMethod_Package;
-with org.microemu.device.InputMethodEvent_Package;
-with org.microemu.device.InputMethodListener_Package;
-with javax.microedition.lcdui.Item_Package;
-with javax.microedition.lcdui.ItemCommandListener_Package;
-with javax.microedition.lcdui.ItemStateListener_Package;
 with org.allbinary.business.init.LicenseInitInfo_Package;
-with javax.microedition.lcdui.List_Package;
-with org.microemu.device.ui.ListUI_Package;
-with org.allbinary.logic.communication.log.Log_Package;
-with org.allbinary.logic.communication.log.LogFormatUtil_Package;
-with javax.microedition.midlet.MIDlet_Package;
-with org.allbinary.logic.math.MathUtil_Package;
-with org.microemu.device.MutableImage_Package;
-with org.allbinary.logic.NullUtil_Package;
-with org.microemu.device.ui.PaintEvent_Package;
-with org.allbinary.logic.io.path.PathUtil_Package;
-with org.microemu.device.ui.PointerEvent_Package;
-with javax.microedition.lcdui.Screen_Package;
-with javax.microedition.lcdui.StringComponent_Package;
-with org.allbinary.thread.SynchObject_Package;
-with javax.microedition.lcdui.TextBox_Package;
-with org.microemu.device.ui.TextBoxUI_Package;
-with javax.microedition.lcdui.TextField_Package;
-with javax.microedition.lcdui.Ticker_Package;
-with org.allbinary.time.TimeStampUtil_Package;
-with org.microemu.device.ui.UIFactory_Package;
 with org.allbinary.globals.UrlGlobalsInterface_Package;
+with org.allbinary.TsUtil_Package; pragma Elaborate (org.allbinary.TsUtil_Package);
+with org.allbinary.business.init.LicenseInitInfo_Package; pragma Elaborate (org.allbinary.business.init.LicenseInitInfo_Package);
+with org.allbinary.globals.PATH_GLOBALS_Package; pragma Elaborate (org.allbinary.globals.PATH_GLOBALS_Package);
+with org.allbinary.globals.URLGLOBALS_Package; pragma Elaborate (org.allbinary.globals.URLGLOBALS_Package);
+with org.allbinary.logic.communication.log.LogUtil_Package; pragma Elaborate (org.allbinary.logic.communication.log.LogUtil_Package);
+with org.allbinary.logic.io.AbDataInputStream_Package; pragma Elaborate (org.allbinary.logic.io.AbDataInputStream_Package);
+with org.allbinary.logic.io.DataOutputStreamFactory_Package; pragma Elaborate (org.allbinary.logic.io.DataOutputStreamFactory_Package);
+with org.allbinary.logic.io.FileStreamFactory_Package; pragma Elaborate (org.allbinary.logic.io.FileStreamFactory_Package);
+with org.allbinary.logic.string_Id.StringMaker_Package; pragma Elaborate (org.allbinary.logic.string_Id.StringMaker_Package);
+with org.allbinary.logic.string_Id.StringUtil_Package; pragma Elaborate (org.allbinary.logic.string_Id.StringUtil_Package);
+with org.allbinary.logic.system.security.crypt.DatabaseEncoder_Package; pragma Elaborate (org.allbinary.logic.system.security.crypt.DatabaseEncoder_Package);
+with org.allbinary.logic.system.security.crypt.WeakCrypt_Package; pragma Elaborate (org.allbinary.logic.system.security.crypt.WeakCrypt_Package);
+with org.allbinary.string_Id.CommonLabels_Package; pragma Elaborate (org.allbinary.string_Id.CommonLabels_Package);
 
 package body org.allbinary.business.init.LicenseInitInfoUtil_Package is
 
@@ -294,8 +244,11 @@ package body org.allbinary.business.init.LicenseInitInfoUtil_Package is
    end readAgain;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.business.init.LicenseInitInfoUtil_Package");
    instance := LicenseInitInfoUtil_Package.Create;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.business.init.LicenseInitInfoUtil_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.business.init.LicenseInitInfoUtil_Package;
 

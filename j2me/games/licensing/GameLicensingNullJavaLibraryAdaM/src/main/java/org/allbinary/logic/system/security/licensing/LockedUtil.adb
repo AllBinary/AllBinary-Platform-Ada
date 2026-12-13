@@ -71,8 +71,11 @@ package body org.allbinary.logic.system.security.licensing.LockedUtil_Package is
    end isLockedFeature;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.logic.system.security.licensing.LockedUtil_Package");
    instance := LockedUtil_Package.Create;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.logic.system.security.licensing.LockedUtil_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.logic.system.security.licensing.LockedUtil_Package;
 

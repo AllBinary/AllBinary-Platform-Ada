@@ -47,8 +47,7 @@ with org.allbinary.business.advertisement.AdConfiguration_Package_References;
 limited with org.allbinary.input.event.VirtualKeyboardEvent_Package;
 with org.allbinary.input.event.VirtualKeyboardEvent_Package_References;
 with org.allbinary.input.event.VirtualKeyboardEventListenerInterface_Package; use org.allbinary.input.event.VirtualKeyboardEventListenerInterface_Package;
-limited with org.allbinary.logic.util.event.AllBinaryEventObject_Package;
-with org.allbinary.logic.util.event.AllBinaryEventObject_Package_References;
+with org.allbinary.logic.util.event.AllBinaryEventObject_Package; use org.allbinary.logic.util.event.AllBinaryEventObject_Package;
 
 package org.allbinary.game.GameAdState_Package is
 
@@ -78,16 +77,6 @@ package org.allbinary.game.GameAdState_Package is
    use type VirtualKeyboardEvent_Access_Array_Access_Array;
    subtype VirtualKeyboardEvent_Access_Array_Access_Array_Access is org.allbinary.input.event.VirtualKeyboardEvent_Package_References.VirtualKeyboardEvent_Access_Array_Access_Array_Access;
    use type VirtualKeyboardEvent_Access_Array_Access_Array_Access;
-   subtype AllBinaryEventObject_Access is org.allbinary.logic.util.event.AllBinaryEventObject_Package_References.AllBinaryEventObject_Access;
-   use type AllBinaryEventObject_Access;
-   subtype AllBinaryEventObject_Access_Array is org.allbinary.logic.util.event.AllBinaryEventObject_Package_References.AllBinaryEventObject_Access_Array;
-   use type AllBinaryEventObject_Access_Array;
-   subtype AllBinaryEventObject_Access_Array_Access is org.allbinary.logic.util.event.AllBinaryEventObject_Package_References.AllBinaryEventObject_Access_Array_Access;
-   use type AllBinaryEventObject_Access_Array_Access;
-   subtype AllBinaryEventObject_Access_Array_Access_Array is org.allbinary.logic.util.event.AllBinaryEventObject_Package_References.AllBinaryEventObject_Access_Array_Access_Array;
-   use type AllBinaryEventObject_Access_Array_Access_Array;
-   subtype AllBinaryEventObject_Access_Array_Access_Array_Access is org.allbinary.logic.util.event.AllBinaryEventObject_Package_References.AllBinaryEventObject_Access_Array_Access_Array_Access;
-   use type AllBinaryEventObject_Access_Array_Access_Array_Access;
    end Reference_Types;
    use Reference_Types;
 

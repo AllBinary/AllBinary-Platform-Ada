@@ -19,10 +19,12 @@ with org.allbinary.logic.string_Id.StringUtil_Package; use org.allbinary.logic.s
 with org.allbinary.util.BasicArrayList_Package; use org.allbinary.util.BasicArrayList_Package;
 with org.allbinary.util.BasicArrayList_Package_References;
 with org.allbinary.util.BasicArrayListD_Package; use org.allbinary.util.BasicArrayListD_Package;
-with org.allbinary.util.ArrayUtil_Package;
 with org.allbinary.util.BasicArrayListS_Package;
 with org.allbinary.debug.DebugInterface_Package;
-with org.allbinary.logic.math.MathUtil_Package;
+with org.allbinary.debug.DebugFactory_Package; pragma Elaborate (org.allbinary.debug.DebugFactory_Package);
+with org.allbinary.debug.NoDebug_Package; pragma Elaborate (org.allbinary.debug.NoDebug_Package);
+with org.allbinary.logic.string_Id.StringUtil_Package; pragma Elaborate (org.allbinary.logic.string_Id.StringUtil_Package);
+with org.allbinary.util.BasicArrayListD_Package; pragma Elaborate (org.allbinary.util.BasicArrayListD_Package);
 
 package body org.allbinary.business.init.LicenseInitInfo_Package is
 

@@ -4,25 +4,18 @@
 with org.allbinary.game.GameAdState_Package; use org.allbinary.game.GameAdState_Package;
 with org.allbinary.game.GameAdState_Package_References;
 with org.allbinary.logic.system.SoftwareInformation_Package; use org.allbinary.logic.system.SoftwareInformation_Package;
-with org.allbinary.logic.system.SoftwareInformation_Package_References;
 with org.allbinary.business.advertisement.AppNameLicensingAdConfiguration_Package; use org.allbinary.business.advertisement.AppNameLicensingAdConfiguration_Package;
 with org.allbinary.business.advertisement.GameAdStateBase_Package; use org.allbinary.business.advertisement.GameAdStateBase_Package;
 with org.allbinary.business.advertisement.GameAdStateBase_Package_References;
 with org.allbinary.business.advertisement.AdConfiguration_Package;
-with org.allbinary.business.advertisement.AdvertisementProcessorInterface_Package;
 with org.allbinary.business.advertisement.Advertisements_Package;
 with org.allbinary.logic.util.event.AllBinaryEventObject_Package;
 with org.allbinary.business.advertisement.AppNameLicensingAdConfiguration_Package;
-with org.allbinary.util.ArrayUtil_Package;
-with org.allbinary.util.BasicArrayList_Package;
-with org.allbinary.direction.Direction_Package;
 with org.allbinary.business.advertisement.GameAdStateBase_Package;
-with org.allbinary.game.state.GameState_Package;
-with org.allbinary.game.GameType_Package;
-with org.allbinary.logic.math.MathUtil_Package;
-with org.allbinary.game.rand.MyRandomFactory_Package;
 with org.allbinary.input.event.VirtualKeyboardEvent_Package;
 with org.allbinary.input.event.VirtualKeyboardEventListenerInterface_Package;
+with org.allbinary.business.advertisement.AppNameLicensingAdConfiguration_Package; pragma Elaborate (org.allbinary.business.advertisement.AppNameLicensingAdConfiguration_Package);
+with org.allbinary.game.GameAdState_Package; pragma Elaborate (org.allbinary.game.GameAdState_Package);
 
 package body org.allbinary.business.advertisement.GameAdStateFactory_Package is
 
@@ -36,16 +29,6 @@ package body org.allbinary.business.advertisement.GameAdStateFactory_Package is
    function "=" (Left, Right : GameAdState_Access_Array_Access_Array) return Boolean renames org.allbinary.game.GameAdState_Package_References."=";
    subtype GameAdState_Access_Array_Access_Array_Access is org.allbinary.game.GameAdState_Package_References.GameAdState_Access_Array_Access_Array_Access;
    function "=" (Left, Right : GameAdState_Access_Array_Access_Array_Access) return Boolean renames org.allbinary.game.GameAdState_Package_References."=";
-   subtype SoftwareInformation_Access is org.allbinary.logic.system.SoftwareInformation_Package_References.SoftwareInformation_Access;
-   function "=" (Left, Right : SoftwareInformation_Access) return Boolean renames org.allbinary.logic.system.SoftwareInformation_Package_References."=";
-   subtype SoftwareInformation_Access_Array is org.allbinary.logic.system.SoftwareInformation_Package_References.SoftwareInformation_Access_Array;
-   function "=" (Left, Right : SoftwareInformation_Access_Array) return Boolean renames org.allbinary.logic.system.SoftwareInformation_Package_References."=";
-   subtype SoftwareInformation_Access_Array_Access is org.allbinary.logic.system.SoftwareInformation_Package_References.SoftwareInformation_Access_Array_Access;
-   function "=" (Left, Right : SoftwareInformation_Access_Array_Access) return Boolean renames org.allbinary.logic.system.SoftwareInformation_Package_References."=";
-   subtype SoftwareInformation_Access_Array_Access_Array is org.allbinary.logic.system.SoftwareInformation_Package_References.SoftwareInformation_Access_Array_Access_Array;
-   function "=" (Left, Right : SoftwareInformation_Access_Array_Access_Array) return Boolean renames org.allbinary.logic.system.SoftwareInformation_Package_References."=";
-   subtype SoftwareInformation_Access_Array_Access_Array_Access is org.allbinary.logic.system.SoftwareInformation_Package_References.SoftwareInformation_Access_Array_Access_Array_Access;
-   function "=" (Left, Right : SoftwareInformation_Access_Array_Access_Array_Access) return Boolean renames org.allbinary.logic.system.SoftwareInformation_Package_References."=";
    subtype GameAdStateBase_Access is org.allbinary.business.advertisement.GameAdStateBase_Package_References.GameAdStateBase_Access;
    function "=" (Left, Right : GameAdStateBase_Access) return Boolean renames org.allbinary.business.advertisement.GameAdStateBase_Package_References."=";
    subtype GameAdStateBase_Access_Array is org.allbinary.business.advertisement.GameAdStateBase_Package_References.GameAdStateBase_Access_Array;
@@ -107,8 +90,11 @@ package body org.allbinary.business.advertisement.GameAdStateFactory_Package is
    end getInstanceForApp;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.business.advertisement.GameAdStateFactory_Package");
    instance := GameAdStateFactory_Package.Create;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.business.advertisement.GameAdStateFactory_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.business.advertisement.GameAdStateFactory_Package;
 
