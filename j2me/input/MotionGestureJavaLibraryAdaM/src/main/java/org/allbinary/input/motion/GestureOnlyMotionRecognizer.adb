@@ -18,37 +18,14 @@ with org.allbinary.graphics.GPointCircularPool_Package; use org.allbinary.graphi
 with org.allbinary.graphics.GPointCircularPool_Package_References;
 with org.allbinary.input.motion.gesture.MotionGestureRecognizer_Package; use org.allbinary.input.motion.gesture.MotionGestureRecognizer_Package;
 with org.allbinary.input.motion.gesture.MotionGestureRecognizer_Package_References;
-with org.allbinary.logic.util.event.AllBinaryEventCircularPool_Package;
-with org.allbinary.logic.util.event.AllBinaryEventObject_Package;
-with org.allbinary.logic.util.event.AllBinaryEventObjectFactoryInterface_Package;
-with org.allbinary.logic.util.cache.AllBinaryObjectFactoryInterface_Package;
-with org.allbinary.util.ArrayUtil_Package;
 with org.allbinary.logic.util.cache.BaseCircularPool_Package;
-with org.allbinary.util.BasicArrayList_Package;
 with org.allbinary.logic.util.event.handler.BasicEventHandler_Package;
 with org.allbinary.input.motion.gesture.observer.BasicMotionGesturesHandler_Package;
-with org.allbinary.util.CircularIndexUtil_Package;
-with org.allbinary.string_Id.CommonLabels_Package;
-with org.allbinary.string_Id.CommonSeps_Package;
-with org.allbinary.string_Id.CommonStrings_Package;
-with org.allbinary.logic.util.event.EventListenerInterface_Package;
-with org.allbinary.logic.util.event.EventStrings_Package;
-with org.allbinary.logic.java.exception_Id.ExceptionUtil_Package;
 with org.allbinary.graphics.GPoint_Package;
-with org.allbinary.game.input.Input_Package;
-with org.allbinary.logic.math.J2SEMath_Package;
-with org.allbinary.graphics.Line_Package;
-with org.allbinary.logic.communication.log.Log_Package;
-with org.allbinary.logic.communication.log.LogFormatUtil_Package;
-with org.allbinary.logic.communication.log.LogUtil_Package;
-with org.allbinary.logic.math.MathUtil_Package;
 with org.allbinary.input.motion.gesture.observer.MotionEventCircularPool_Package;
-with org.allbinary.input.motion.gesture.observer.MotionGestureEvent_Package;
-with org.allbinary.input.motion.gesture.MotionGestureInput_Package;
-with org.allbinary.logic.NullUtil_Package;
-with org.allbinary.logic.string_Id.StringMaker_Package;
-with org.allbinary.logic.string_Id.StringUtil_Package;
-with org.allbinary.time.TimeStampUtil_Package;
+with org.allbinary.graphics.GPointCircularPool_Package; pragma Elaborate (org.allbinary.graphics.GPointCircularPool_Package);
+with org.allbinary.input.motion.MotionRecognizer_Package; pragma Elaborate (org.allbinary.input.motion.MotionRecognizer_Package);
+with org.allbinary.input.motion.gesture.MotionGestureRecognizer_Package; pragma Elaborate (org.allbinary.input.motion.gesture.MotionGestureRecognizer_Package);
 
 package body org.allbinary.input.motion.GestureOnlyMotionRecognizer_Package is
 
@@ -127,9 +104,12 @@ package body org.allbinary.input.motion.GestureOnlyMotionRecognizer_Package is
    end processDraggedMotionEvent;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.input.motion.GestureOnlyMotionRecognizer_Package");
    index := 0;
    pointCircularPool := GPointCircularPool_Package.Create (40);
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.input.motion.GestureOnlyMotionRecognizer_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.input.motion.GestureOnlyMotionRecognizer_Package;
 

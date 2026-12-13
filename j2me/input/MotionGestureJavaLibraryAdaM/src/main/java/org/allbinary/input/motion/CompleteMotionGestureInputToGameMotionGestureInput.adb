@@ -31,78 +31,28 @@ with org.allbinary.logic.communication.log.PreLogUtil_Package; use org.allbinary
 with org.allbinary.string_Id.CommonStrings_Package; use org.allbinary.string_Id.CommonStrings_Package;
 with org.allbinary.util.BasicArrayList_Package; use org.allbinary.util.BasicArrayList_Package;
 with org.allbinary.util.BasicArrayListD_Package; use org.allbinary.util.BasicArrayListD_Package;
-with org.allbinary.util.ABHashtable_Package;
-with javax.microedition.lcdui.Alert_Package;
-with javax.microedition.lcdui.AlertType_Package;
-with org.microemu.device.ui.AlertUI_Package;
 with org.allbinary.logic.util.event.AllBinaryEventObject_Package;
-with org.allbinary.util.ArrayUtil_Package;
-with javax.microedition.lcdui.BaseDisplay_Package;
 with org.allbinary.util.BasicArrayListS_Package;
-with org.allbinary.graphics.color.BasicColor_Package;
-with javax.microedition.lcdui.Canvas_Package;
-with org.microemu.device.ui.CanvasUI_Package;
-with javax.microedition.lcdui.ChoiceGroup_Package;
-with javax.microedition.lcdui.ChoiceItem_Package;
-with javax.microedition.lcdui.Command_Package;
-with javax.microedition.lcdui.CommandListener_Package;
-with org.microemu.device.ui.CommandUI_Package;
-with org.allbinary.string_Id.CommonSeps_Package;
 with org.allbinary.game.input.CompleteMotionGestureInputEvent_Package;
-with org.microemu.device.Device_Package;
-with org.microemu.device.DeviceDisplay_Package;
-with javax.microedition.lcdui.Display_Package;
-with javax.microedition.lcdui.DisplayAccessor_Package;
-with javax.microedition.lcdui.Displayable_Package;
-with org.microemu.device.ui.DisplayableUI_Package;
-with javax.microedition.lcdui.Event_Package;
-with org.microemu.device.ui.EventDispatcher_Package;
-with org.allbinary.logic.java.exception_Id.ExceptionUtil_Package;
-with javax.microedition.lcdui.Font_Package;
-with org.microemu.device.FontManager_Package;
-with javax.microedition.lcdui.Form_Package;
-with org.microemu.device.ui.FormUI_Package;
 with org.allbinary.game.input.GameKey_Package;
 with org.allbinary.game.input.motion.action.GameKeyCompleteMotionGestureInputEvent_Package;
-with org.allbinary.game.input.event.GameKeyEvent_Package;
-with org.allbinary.game.input.event.GameKeyEventFactory_Package;
-with org.allbinary.game.input.GameKeyEventSourceInterface_Package;
-with org.allbinary.game.input.GameKeyFactory_Package;
-with javax.microedition.lcdui.Gauge_Package;
-with javax.microedition.lcdui.Graphics_Package;
-with javax.microedition.lcdui.Image_Package;
-with javax.microedition.lcdui.ImageStringItem_Package;
 with org.allbinary.game.input.Input_Package;
-with org.allbinary.game.input.mapping.InputMapping_Package;
-with org.microemu.device.InputMethod_Package;
-with org.microemu.device.InputMethodEvent_Package;
-with org.microemu.device.InputMethodListener_Package;
-with org.allbinary.game.input.mapping.InputToGameKeyMapping_Package;
-with javax.microedition.lcdui.Item_Package;
-with javax.microedition.lcdui.ItemCommandListener_Package;
-with javax.microedition.lcdui.ItemStateListener_Package;
-with javax.microedition.lcdui.List_Package;
-with org.microemu.device.ui.ListUI_Package;
-with org.allbinary.logic.communication.log.Log_Package;
-with org.allbinary.logic.communication.log.LogFormatUtil_Package;
-with javax.microedition.midlet.MIDlet_Package;
-with org.allbinary.logic.math.MathUtil_Package;
 with org.allbinary.input.motion.gesture.MotionGestureInput_Package;
-with org.microemu.device.MutableImage_Package;
-with org.allbinary.logic.NullUtil_Package;
-with org.microemu.device.ui.PaintEvent_Package;
-with org.microemu.device.ui.PointerEvent_Package;
-with javax.microedition.lcdui.Screen_Package;
-with javax.microedition.lcdui.StringComponent_Package;
-with org.allbinary.logic.string_Id.StringMaker_Package;
-with org.allbinary.logic.string_Id.StringUtil_Package;
-with org.allbinary.thread.SynchObject_Package;
-with javax.microedition.lcdui.TextBox_Package;
-with org.microemu.device.ui.TextBoxUI_Package;
-with javax.microedition.lcdui.TextField_Package;
-with javax.microedition.lcdui.Ticker_Package;
-with org.allbinary.time.TimeStampUtil_Package;
-with org.microemu.device.ui.UIFactory_Package;
+with org.allbinary.input.motion.gesture.TouchMotionGestureFactory_Package; pragma Elaborate (org.allbinary.input.motion.gesture.TouchMotionGestureFactory_Package);
+with org.allbinary.input.motion.gesture.configuration.MotionGestureConfigurationFactory_Package; pragma Elaborate (org.allbinary.input.motion.gesture.configuration.MotionGestureConfigurationFactory_Package);
+with org.allbinary.input.motion.touch.action.DiagonalDownLeftTouchInputToGameKeyEventAction_Package; pragma Elaborate (org.allbinary.input.motion.touch.action.DiagonalDownLeftTouchInputToGameKeyEventAction_Package);
+with org.allbinary.input.motion.touch.action.DiagonalDownRightTouchInputToGameKeyEventAction_Package; pragma Elaborate (org.allbinary.input.motion.touch.action.DiagonalDownRightTouchInputToGameKeyEventAction_Package);
+with org.allbinary.input.motion.touch.action.DiagonalUpLeftTouchInputToGameKeyEventAction_Package; pragma Elaborate (org.allbinary.input.motion.touch.action.DiagonalUpLeftTouchInputToGameKeyEventAction_Package);
+with org.allbinary.input.motion.touch.action.DiagonalUpRightTouchInputToGameKeyEventAction_Package; pragma Elaborate (org.allbinary.input.motion.touch.action.DiagonalUpRightTouchInputToGameKeyEventAction_Package);
+with org.allbinary.input.motion.touch.action.DownTouchInputToGameKeyEventAction_Package; pragma Elaborate (org.allbinary.input.motion.touch.action.DownTouchInputToGameKeyEventAction_Package);
+with org.allbinary.input.motion.touch.action.LeftTouchInputToGameKeyEventAction_Package; pragma Elaborate (org.allbinary.input.motion.touch.action.LeftTouchInputToGameKeyEventAction_Package);
+with org.allbinary.input.motion.touch.action.ReleaseTouchInputToGameKeyEventAction_Package; pragma Elaborate (org.allbinary.input.motion.touch.action.ReleaseTouchInputToGameKeyEventAction_Package);
+with org.allbinary.input.motion.touch.action.RightTouchInputToGameKeyEventAction_Package; pragma Elaborate (org.allbinary.input.motion.touch.action.RightTouchInputToGameKeyEventAction_Package);
+with org.allbinary.input.motion.touch.action.UpTouchInputToGameKeyEventAction_Package; pragma Elaborate (org.allbinary.input.motion.touch.action.UpTouchInputToGameKeyEventAction_Package);
+with org.allbinary.logic.communication.log.LogUtil_Package; pragma Elaborate (org.allbinary.logic.communication.log.LogUtil_Package);
+with org.allbinary.logic.communication.log.PreLogUtil_Package; pragma Elaborate (org.allbinary.logic.communication.log.PreLogUtil_Package);
+with org.allbinary.string_Id.CommonStrings_Package; pragma Elaborate (org.allbinary.string_Id.CommonStrings_Package);
+with org.allbinary.util.BasicArrayListD_Package; pragma Elaborate (org.allbinary.util.BasicArrayListD_Package);
 
 package body org.allbinary.input.motion.CompleteMotionGestureInputToGameMotionGestureInput_Package is
 
@@ -205,8 +155,11 @@ package body org.allbinary.input.motion.CompleteMotionGestureInputToGameMotionGe
    end init;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.input.motion.CompleteMotionGestureInputToGameMotionGestureInput_Package");
    instance := CompleteMotionGestureInputToGameMotionGestureInput_Package.Create;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.input.motion.CompleteMotionGestureInputToGameMotionGestureInput_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.input.motion.CompleteMotionGestureInputToGameMotionGestureInput_Package;
 

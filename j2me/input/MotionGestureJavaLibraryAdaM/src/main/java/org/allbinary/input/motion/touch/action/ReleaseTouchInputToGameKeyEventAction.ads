@@ -41,8 +41,7 @@ with Ada.Numerics.Long_Elementary_Functions;
 with Ada.Tags;
 with Ada.Text_IO;
 with AllBinary_Java; use AllBinary_Java;
-limited with org.allbinary.game.input.GameKey_Package;
-with org.allbinary.game.input.GameKey_Package_References;
+with org.allbinary.game.input.GameKey_Package; use org.allbinary.game.input.GameKey_Package;
 with org.allbinary.game.input.motion.action.GameKeyCompleteMotionGestureInputEvent_Package; use org.allbinary.game.input.motion.action.GameKeyCompleteMotionGestureInputEvent_Package;
 
 package org.allbinary.input.motion.touch.action.ReleaseTouchInputToGameKeyEventAction_Package is
@@ -50,16 +49,6 @@ package org.allbinary.input.motion.touch.action.ReleaseTouchInputToGameKeyEventA
    package GameKey_Package renames Standard.org.allbinary.game.input.GameKey_Package;
    package GameKeyCompleteMotionGestureInputEvent_Package renames Standard.org.allbinary.game.input.motion.action.GameKeyCompleteMotionGestureInputEvent_Package;
    package Reference_Types is
-   subtype GameKey_Access is org.allbinary.game.input.GameKey_Package_References.GameKey_Access;
-   use type GameKey_Access;
-   subtype GameKey_Access_Array is org.allbinary.game.input.GameKey_Package_References.GameKey_Access_Array;
-   use type GameKey_Access_Array;
-   subtype GameKey_Access_Array_Access is org.allbinary.game.input.GameKey_Package_References.GameKey_Access_Array_Access;
-   use type GameKey_Access_Array_Access;
-   subtype GameKey_Access_Array_Access_Array is org.allbinary.game.input.GameKey_Package_References.GameKey_Access_Array_Access_Array;
-   use type GameKey_Access_Array_Access_Array;
-   subtype GameKey_Access_Array_Access_Array_Access is org.allbinary.game.input.GameKey_Package_References.GameKey_Access_Array_Access_Array_Access;
-   use type GameKey_Access_Array_Access_Array_Access;
    end Reference_Types;
    use Reference_Types;
 

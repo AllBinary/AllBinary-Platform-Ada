@@ -42,8 +42,7 @@ with Ada.Tags;
 with Ada.Text_IO;
 with AllBinary_Java; use AllBinary_Java;
 with org.allbinary.input.AllBinarySensorListener_Package; use org.allbinary.input.AllBinarySensorListener_Package;
-limited with org.allbinary.logic.math.Orientation_Package;
-with org.allbinary.logic.math.Orientation_Package_References;
+with org.allbinary.logic.math.Orientation_Package; use org.allbinary.logic.math.Orientation_Package;
 with org.allbinary.input.gyro.AllBinaryOrientationSensor_Package; use org.allbinary.input.gyro.AllBinaryOrientationSensor_Package;
 
 package org.allbinary.input.gyro.NoGyroSensor_Package is
@@ -51,16 +50,6 @@ package org.allbinary.input.gyro.NoGyroSensor_Package is
    package AllBinarySensorListener_Package renames Standard.org.allbinary.input.AllBinarySensorListener_Package;
    package Orientation_Package renames Standard.org.allbinary.logic.math.Orientation_Package;
    package Reference_Types is
-   subtype Orientation_Access is org.allbinary.logic.math.Orientation_Package_References.Orientation_Access;
-   use type Orientation_Access;
-   subtype Orientation_Access_Array is org.allbinary.logic.math.Orientation_Package_References.Orientation_Access_Array;
-   use type Orientation_Access_Array;
-   subtype Orientation_Access_Array_Access is org.allbinary.logic.math.Orientation_Package_References.Orientation_Access_Array_Access;
-   use type Orientation_Access_Array_Access;
-   subtype Orientation_Access_Array_Access_Array is org.allbinary.logic.math.Orientation_Package_References.Orientation_Access_Array_Access_Array;
-   use type Orientation_Access_Array_Access_Array;
-   subtype Orientation_Access_Array_Access_Array_Access is org.allbinary.logic.math.Orientation_Package_References.Orientation_Access_Array_Access_Array_Access;
-   use type Orientation_Access_Array_Access_Array_Access;
    end Reference_Types;
    use Reference_Types;
 
