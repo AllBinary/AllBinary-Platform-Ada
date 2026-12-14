@@ -41,24 +41,13 @@ with Ada.Numerics.Long_Elementary_Functions;
 with Ada.Tags;
 with Ada.Text_IO;
 with AllBinary_Java; use AllBinary_Java;
-limited with org.eclipse.swt.widgets.Display_Package;
-with org.eclipse.swt.widgets.Display_Package_References;
+with org.eclipse.swt.widgets.Display_Package; use org.eclipse.swt.widgets.Display_Package;
 with org.allbinary.emulator.swt.SWTProcessor_Package; use org.allbinary.emulator.swt.SWTProcessor_Package;
 
 package org.allbinary.emulator.swt.SWTRunnableProcessor_Package is
 
    package Display_Package renames Standard.org.eclipse.swt.widgets.Display_Package;
    package Reference_Types is
-   subtype Display_Access is org.eclipse.swt.widgets.Display_Package_References.Display_Access;
-   use type Display_Access;
-   subtype Display_Access_Array is org.eclipse.swt.widgets.Display_Package_References.Display_Access_Array;
-   use type Display_Access_Array;
-   subtype Display_Access_Array_Access is org.eclipse.swt.widgets.Display_Package_References.Display_Access_Array_Access;
-   use type Display_Access_Array_Access;
-   subtype Display_Access_Array_Access_Array is org.eclipse.swt.widgets.Display_Package_References.Display_Access_Array_Access_Array;
-   use type Display_Access_Array_Access_Array;
-   subtype Display_Access_Array_Access_Array_Access is org.eclipse.swt.widgets.Display_Package_References.Display_Access_Array_Access_Array_Access;
-   use type Display_Access_Array_Access_Array_Access;
    end Reference_Types;
    use Reference_Types;
 
