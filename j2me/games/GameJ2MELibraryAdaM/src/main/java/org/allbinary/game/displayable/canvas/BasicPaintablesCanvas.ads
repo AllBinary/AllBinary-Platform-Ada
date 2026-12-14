@@ -41,16 +41,13 @@ with Ada.Numerics.Long_Elementary_Functions;
 with Ada.Tags;
 with Ada.Text_IO;
 with AllBinary_Java; use AllBinary_Java;
-limited with javax.microedition.lcdui.CommandListener_Package;
-with javax.microedition.lcdui.CommandListener_Package_References;
-limited with javax.microedition.lcdui.Graphics_Package;
-with javax.microedition.lcdui.Graphics_Package_References;
+with javax.microedition.lcdui.CommandListener_Package; use javax.microedition.lcdui.CommandListener_Package;
+with javax.microedition.lcdui.Graphics_Package; use javax.microedition.lcdui.Graphics_Package;
 limited with org.allbinary.game.layer.AllBinaryGameLayerManager_Package;
 with org.allbinary.game.layer.AllBinaryGameLayerManager_Package_References;
 limited with org.allbinary.game.paint.ColorFillBasePaintable_Package;
 with org.allbinary.game.paint.ColorFillBasePaintable_Package_References;
-limited with org.allbinary.graphics.paint.Paintable_Package;
-with org.allbinary.graphics.paint.Paintable_Package_References;
+with org.allbinary.graphics.paint.Paintable_Package; use org.allbinary.graphics.paint.Paintable_Package;
 with org.allbinary.game.displayable.canvas.GameCommandCanvas_Package; use org.allbinary.game.displayable.canvas.GameCommandCanvas_Package;
 
 package org.allbinary.game.displayable.canvas.BasicPaintablesCanvas_Package is
@@ -61,26 +58,6 @@ package org.allbinary.game.displayable.canvas.BasicPaintablesCanvas_Package is
    package ColorFillBasePaintable_Package renames Standard.org.allbinary.game.paint.ColorFillBasePaintable_Package;
    package Paintable_Package renames Standard.org.allbinary.graphics.paint.Paintable_Package;
    package Reference_Types is
-   subtype CommandListener_Access is javax.microedition.lcdui.CommandListener_Package_References.CommandListener_Access;
-   use type CommandListener_Access;
-   subtype CommandListener_Access_Array is javax.microedition.lcdui.CommandListener_Package_References.CommandListener_Access_Array;
-   use type CommandListener_Access_Array;
-   subtype CommandListener_Access_Array_Access is javax.microedition.lcdui.CommandListener_Package_References.CommandListener_Access_Array_Access;
-   use type CommandListener_Access_Array_Access;
-   subtype CommandListener_Access_Array_Access_Array is javax.microedition.lcdui.CommandListener_Package_References.CommandListener_Access_Array_Access_Array;
-   use type CommandListener_Access_Array_Access_Array;
-   subtype CommandListener_Access_Array_Access_Array_Access is javax.microedition.lcdui.CommandListener_Package_References.CommandListener_Access_Array_Access_Array_Access;
-   use type CommandListener_Access_Array_Access_Array_Access;
-   subtype Graphics_Access is javax.microedition.lcdui.Graphics_Package_References.Graphics_Access;
-   use type Graphics_Access;
-   subtype Graphics_Access_Array is javax.microedition.lcdui.Graphics_Package_References.Graphics_Access_Array;
-   use type Graphics_Access_Array;
-   subtype Graphics_Access_Array_Access is javax.microedition.lcdui.Graphics_Package_References.Graphics_Access_Array_Access;
-   use type Graphics_Access_Array_Access;
-   subtype Graphics_Access_Array_Access_Array is javax.microedition.lcdui.Graphics_Package_References.Graphics_Access_Array_Access_Array;
-   use type Graphics_Access_Array_Access_Array;
-   subtype Graphics_Access_Array_Access_Array_Access is javax.microedition.lcdui.Graphics_Package_References.Graphics_Access_Array_Access_Array_Access;
-   use type Graphics_Access_Array_Access_Array_Access;
    subtype AllBinaryGameLayerManager_Access is org.allbinary.game.layer.AllBinaryGameLayerManager_Package_References.AllBinaryGameLayerManager_Access;
    use type AllBinaryGameLayerManager_Access;
    subtype AllBinaryGameLayerManager_Access_Array is org.allbinary.game.layer.AllBinaryGameLayerManager_Package_References.AllBinaryGameLayerManager_Access_Array;
@@ -101,16 +78,6 @@ package org.allbinary.game.displayable.canvas.BasicPaintablesCanvas_Package is
    use type ColorFillBasePaintable_Access_Array_Access_Array;
    subtype ColorFillBasePaintable_Access_Array_Access_Array_Access is org.allbinary.game.paint.ColorFillBasePaintable_Package_References.ColorFillBasePaintable_Access_Array_Access_Array_Access;
    use type ColorFillBasePaintable_Access_Array_Access_Array_Access;
-   subtype Paintable_Access is org.allbinary.graphics.paint.Paintable_Package_References.Paintable_Access;
-   use type Paintable_Access;
-   subtype Paintable_Access_Array is org.allbinary.graphics.paint.Paintable_Package_References.Paintable_Access_Array;
-   use type Paintable_Access_Array;
-   subtype Paintable_Access_Array_Access is org.allbinary.graphics.paint.Paintable_Package_References.Paintable_Access_Array_Access;
-   use type Paintable_Access_Array_Access;
-   subtype Paintable_Access_Array_Access_Array is org.allbinary.graphics.paint.Paintable_Package_References.Paintable_Access_Array_Access_Array;
-   use type Paintable_Access_Array_Access_Array;
-   subtype Paintable_Access_Array_Access_Array_Access is org.allbinary.graphics.paint.Paintable_Package_References.Paintable_Access_Array_Access_Array_Access;
-   use type Paintable_Access_Array_Access_Array_Access;
    end Reference_Types;
    use Reference_Types;
 

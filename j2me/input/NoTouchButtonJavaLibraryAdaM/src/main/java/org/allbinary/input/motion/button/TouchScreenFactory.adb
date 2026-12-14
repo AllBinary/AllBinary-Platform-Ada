@@ -18,6 +18,7 @@ with org.allbinary.input.motion.button.TouchScreenType_Package; use org.allbinar
 with org.allbinary.input.motion.button.TouchScreenType_Package_References;
 with org.allbinary.input.motion.button.TouchScreenType_Package;
 with org.allbinary.input.motion.button.TouchScreenTypesFactory_Package;
+with org.allbinary.input.motion.button.TouchScreenTypesFactory_Package; pragma Elaborate (org.allbinary.input.motion.button.TouchScreenTypesFactory_Package);
 
 package body org.allbinary.input.motion.button.TouchScreenFactory_Package is
 
@@ -79,8 +80,11 @@ package body org.allbinary.input.motion.button.TouchScreenFactory_Package is
    end getTouchScreenType;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.input.motion.button.TouchScreenFactory_Package");
    SINGLETON := TouchScreenFactory_Package.Create;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.input.motion.button.TouchScreenFactory_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.input.motion.button.TouchScreenFactory_Package;
 

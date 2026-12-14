@@ -41,8 +41,7 @@ with Ada.Numerics.Long_Elementary_Functions;
 with Ada.Tags;
 with Ada.Text_IO;
 with AllBinary_Java; use AllBinary_Java;
-limited with javax.microedition.lcdui.Canvas_Package;
-with javax.microedition.lcdui.Canvas_Package_References;
+with javax.microedition.lcdui.Canvas_Package; use javax.microedition.lcdui.Canvas_Package;
 limited with org.allbinary.game.input.InputFactory_Package;
 with org.allbinary.game.input.InputFactory_Package_References;
 with org.allbinary.game.input.InputProcessor_Package; use org.allbinary.game.input.InputProcessor_Package;
@@ -73,16 +72,6 @@ package org.allbinary.game.displayable.canvas.FormInputProcessor_Package is
    package LogUtil_Package renames Standard.org.allbinary.logic.communication.log.LogUtil_Package;
    package CommonStrings_Package renames Standard.org.allbinary.string_Id.CommonStrings_Package;
    package Reference_Types is
-   subtype Canvas_Access is javax.microedition.lcdui.Canvas_Package_References.Canvas_Access;
-   use type Canvas_Access;
-   subtype Canvas_Access_Array is javax.microedition.lcdui.Canvas_Package_References.Canvas_Access_Array;
-   use type Canvas_Access_Array;
-   subtype Canvas_Access_Array_Access is javax.microedition.lcdui.Canvas_Package_References.Canvas_Access_Array_Access;
-   use type Canvas_Access_Array_Access;
-   subtype Canvas_Access_Array_Access_Array is javax.microedition.lcdui.Canvas_Package_References.Canvas_Access_Array_Access_Array;
-   use type Canvas_Access_Array_Access_Array;
-   subtype Canvas_Access_Array_Access_Array_Access is javax.microedition.lcdui.Canvas_Package_References.Canvas_Access_Array_Access_Array_Access;
-   use type Canvas_Access_Array_Access_Array_Access;
    subtype InputFactory_Access is org.allbinary.game.input.InputFactory_Package_References.InputFactory_Access;
    use type InputFactory_Access;
    subtype InputFactory_Access_Array is org.allbinary.game.input.InputFactory_Package_References.InputFactory_Access_Array;

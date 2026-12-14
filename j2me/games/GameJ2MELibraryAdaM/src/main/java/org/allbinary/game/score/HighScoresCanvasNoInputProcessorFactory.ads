@@ -41,36 +41,14 @@ with Ada.Numerics.Long_Elementary_Functions;
 with Ada.Tags;
 with Ada.Text_IO;
 with AllBinary_Java; use AllBinary_Java;
-limited with org.allbinary.game.score.displayable.HighScoresCanvas_Package;
-with org.allbinary.game.score.displayable.HighScoresCanvas_Package_References;
+with org.allbinary.game.score.displayable.HighScoresCanvas_Package; use org.allbinary.game.score.displayable.HighScoresCanvas_Package;
 with org.allbinary.game.score.HighScoresCanvasInputProcessorFactoryInterface_Package; use org.allbinary.game.score.HighScoresCanvasInputProcessorFactoryInterface_Package;
-limited with org.allbinary.game.score.HighScoresCanvasInputProcessor_Package;
-with org.allbinary.game.score.HighScoresCanvasInputProcessor_Package_References;
+with org.allbinary.game.score.HighScoresCanvasInputProcessor_Package; use org.allbinary.game.score.HighScoresCanvasInputProcessor_Package;
 
 package org.allbinary.game.score.HighScoresCanvasNoInputProcessorFactory_Package is
 
    package HighScoresCanvas_Package renames Standard.org.allbinary.game.score.displayable.HighScoresCanvas_Package;
    package Reference_Types is
-   subtype HighScoresCanvas_Access is org.allbinary.game.score.displayable.HighScoresCanvas_Package_References.HighScoresCanvas_Access;
-   use type HighScoresCanvas_Access;
-   subtype HighScoresCanvas_Access_Array is org.allbinary.game.score.displayable.HighScoresCanvas_Package_References.HighScoresCanvas_Access_Array;
-   use type HighScoresCanvas_Access_Array;
-   subtype HighScoresCanvas_Access_Array_Access is org.allbinary.game.score.displayable.HighScoresCanvas_Package_References.HighScoresCanvas_Access_Array_Access;
-   use type HighScoresCanvas_Access_Array_Access;
-   subtype HighScoresCanvas_Access_Array_Access_Array is org.allbinary.game.score.displayable.HighScoresCanvas_Package_References.HighScoresCanvas_Access_Array_Access_Array;
-   use type HighScoresCanvas_Access_Array_Access_Array;
-   subtype HighScoresCanvas_Access_Array_Access_Array_Access is org.allbinary.game.score.displayable.HighScoresCanvas_Package_References.HighScoresCanvas_Access_Array_Access_Array_Access;
-   use type HighScoresCanvas_Access_Array_Access_Array_Access;
-   subtype HighScoresCanvasInputProcessor_Access is org.allbinary.game.score.HighScoresCanvasInputProcessor_Package_References.HighScoresCanvasInputProcessor_Access;
-   use type HighScoresCanvasInputProcessor_Access;
-   subtype HighScoresCanvasInputProcessor_Access_Array is org.allbinary.game.score.HighScoresCanvasInputProcessor_Package_References.HighScoresCanvasInputProcessor_Access_Array;
-   use type HighScoresCanvasInputProcessor_Access_Array;
-   subtype HighScoresCanvasInputProcessor_Access_Array_Access is org.allbinary.game.score.HighScoresCanvasInputProcessor_Package_References.HighScoresCanvasInputProcessor_Access_Array_Access;
-   use type HighScoresCanvasInputProcessor_Access_Array_Access;
-   subtype HighScoresCanvasInputProcessor_Access_Array_Access_Array is org.allbinary.game.score.HighScoresCanvasInputProcessor_Package_References.HighScoresCanvasInputProcessor_Access_Array_Access_Array;
-   use type HighScoresCanvasInputProcessor_Access_Array_Access_Array;
-   subtype HighScoresCanvasInputProcessor_Access_Array_Access_Array_Access is org.allbinary.game.score.HighScoresCanvasInputProcessor_Package_References.HighScoresCanvasInputProcessor_Access_Array_Access_Array_Access;
-   use type HighScoresCanvasInputProcessor_Access_Array_Access_Array_Access;
    end Reference_Types;
    use Reference_Types;
 

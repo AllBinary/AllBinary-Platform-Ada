@@ -48,15 +48,15 @@ package org.allbinary.media.audio.TimeBaseInterface_Package is
 
    package TimeBase_Package renames Standard.javax.microedition.media.TimeBase_Package;
    package Reference_Types is
-   subtype TimeBase_Access is javax.microedition.media.TimeBase_Package_References.TimeBase_Access;
+   subtype TimeBase_Access is Standard.javax.microedition.media.TimeBase_Package_References.TimeBase_Access;
    use type TimeBase_Access;
-   subtype TimeBase_Access_Array is javax.microedition.media.TimeBase_Package_References.TimeBase_Access_Array;
+   subtype TimeBase_Access_Array is Standard.javax.microedition.media.TimeBase_Package_References.TimeBase_Access_Array;
    use type TimeBase_Access_Array;
-   subtype TimeBase_Access_Array_Access is javax.microedition.media.TimeBase_Package_References.TimeBase_Access_Array_Access;
+   subtype TimeBase_Access_Array_Access is Standard.javax.microedition.media.TimeBase_Package_References.TimeBase_Access_Array_Access;
    use type TimeBase_Access_Array_Access;
-   subtype TimeBase_Access_Array_Access_Array is javax.microedition.media.TimeBase_Package_References.TimeBase_Access_Array_Access_Array;
+   subtype TimeBase_Access_Array_Access_Array is Standard.javax.microedition.media.TimeBase_Package_References.TimeBase_Access_Array_Access_Array;
    use type TimeBase_Access_Array_Access_Array;
-   subtype TimeBase_Access_Array_Access_Array_Access is javax.microedition.media.TimeBase_Package_References.TimeBase_Access_Array_Access_Array_Access;
+   subtype TimeBase_Access_Array_Access_Array_Access is Standard.javax.microedition.media.TimeBase_Package_References.TimeBase_Access_Array_Access_Array_Access;
    use type TimeBase_Access_Array_Access_Array_Access;
    end Reference_Types;
    use Reference_Types;

@@ -19,17 +19,10 @@ with org.allbinary.input.gyro.AccelerometerSensorUpdateProcessor_Package; use or
 with org.allbinary.input.gyro.GyroSensorUpdateProcessor_Package; use org.allbinary.input.gyro.GyroSensorUpdateProcessor_Package;
 with org.allbinary.input.gyro.AccelerometerSensorUpdateProcessor_Package;
 with org.allbinary.input.AllBinarySensor_Package;
-with org.allbinary.string_Id.CommonSeps_Package;
-with org.allbinary.string_Id.CommonStrings_Package;
-with org.allbinary.logic.java.exception_Id.ExceptionUtil_Package;
 with org.allbinary.input.gyro.GyroSensorUpdateProcessor_Package;
-with org.allbinary.logic.communication.log.Log_Package;
-with org.allbinary.logic.communication.log.LogFormatUtil_Package;
-with org.allbinary.logic.communication.log.LogUtil_Package;
-with org.allbinary.logic.NullUtil_Package;
-with org.allbinary.logic.string_Id.StringMaker_Package;
-with org.allbinary.logic.string_Id.StringUtil_Package;
-with org.allbinary.time.TimeStampUtil_Package;
+with org.allbinary.input.gyro.AccelerometerSensorUpdateProcessor_Package; pragma Elaborate (org.allbinary.input.gyro.AccelerometerSensorUpdateProcessor_Package);
+with org.allbinary.input.gyro.GyroSensorUpdateProcessor_Package; pragma Elaborate (org.allbinary.input.gyro.GyroSensorUpdateProcessor_Package);
+with org.allbinary.input.gyro.SensorGameUpdateProcessor_Package; pragma Elaborate (org.allbinary.input.gyro.SensorGameUpdateProcessor_Package);
 
 package body org.allbinary.input.gyro.SingleSensorGameUpdateProcessor_Package is
 

@@ -16,6 +16,7 @@
 with org.allbinary.audio.AudioContentTypeData_Package; use org.allbinary.audio.AudioContentTypeData_Package;
 with org.allbinary.audio.AudioContentTypeData_Package_References;
 with org.allbinary.audio.AudioContentTypeData_Package;
+with org.allbinary.audio.AudioContentTypeData_Package; pragma Elaborate (org.allbinary.audio.AudioContentTypeData_Package);
 
 package body org.allbinary.audio.AudioContentTypeDataFactory_Package is
 
@@ -60,8 +61,11 @@ package body org.allbinary.audio.AudioContentTypeDataFactory_Package is
    end Create;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.audio.AudioContentTypeDataFactory_Package");
    instance := AudioContentTypeDataFactory_Package.Create;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.audio.AudioContentTypeDataFactory_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.audio.AudioContentTypeDataFactory_Package;
 

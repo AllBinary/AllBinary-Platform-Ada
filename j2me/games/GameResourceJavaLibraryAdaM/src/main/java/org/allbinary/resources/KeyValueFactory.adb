@@ -16,8 +16,7 @@
 with org.allbinary.logic.StdUtil_Package; use org.allbinary.logic.StdUtil_Package;
 with org.allbinary.util.ABHashtable_Package; use org.allbinary.util.ABHashtable_Package;
 with org.allbinary.util.ABHashtable_Package_References;
-with org.allbinary.util.ABStack_Package;
-with org.allbinary.util.ABVector_Package;
+with org.allbinary.logic.StdUtil_Package; pragma Elaborate (org.allbinary.logic.StdUtil_Package);
 
 package body org.allbinary.resources.KeyValueFactory_Package is
 
@@ -72,8 +71,11 @@ package body org.allbinary.resources.KeyValueFactory_Package is
    end get;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.resources.KeyValueFactory_Package");
    instance := KeyValueFactory_Package.Create;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.resources.KeyValueFactory_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.resources.KeyValueFactory_Package;
 

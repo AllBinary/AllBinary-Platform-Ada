@@ -40,8 +40,11 @@ package body org.allbinary.game.displayable.canvas.NullDemoPaintable_Package is
    end showGamePaintable;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.game.displayable.canvas.NullDemoPaintable_Package");
    NULL_DEMO_PAINTABLE := NullDemoPaintable_Package.Create;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.game.displayable.canvas.NullDemoPaintable_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.game.displayable.canvas.NullDemoPaintable_Package;
 

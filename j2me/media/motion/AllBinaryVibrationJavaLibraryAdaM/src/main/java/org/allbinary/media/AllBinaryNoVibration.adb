@@ -13,6 +13,7 @@
 --  Generated Code Do Not Modify
 
 
+with org.allbinary.media.AllBinaryVibrationME_Package; pragma Elaborate (org.allbinary.media.AllBinaryVibrationME_Package);
 
 package body org.allbinary.media.AllBinaryNoVibration_Package is
 
@@ -41,8 +42,11 @@ package body org.allbinary.media.AllBinaryNoVibration_Package is
    end vibrate;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.media.AllBinaryNoVibration_Package");
    NO_VIBRATION := AllBinaryVibrationME_Access (AllBinaryNoVibration_Package.Create);
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.media.AllBinaryNoVibration_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.media.AllBinaryNoVibration_Package;
 

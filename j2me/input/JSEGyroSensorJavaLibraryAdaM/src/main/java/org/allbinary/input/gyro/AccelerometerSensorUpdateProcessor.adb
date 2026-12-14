@@ -19,32 +19,18 @@ with org.allbinary.game.configuration.feature.SensorFeatureFactory_Package; use 
 with org.allbinary.game.input.motion.action.NoCompleteMotionGestureInputEventListener_Package; use org.allbinary.game.input.motion.action.NoCompleteMotionGestureInputEventListener_Package;
 with org.allbinary.game.input.motion.action.SingleKeyPressGameKeyFromMotionGestureEventListener_Package; use org.allbinary.game.input.motion.action.SingleKeyPressGameKeyFromMotionGestureEventListener_Package;
 with org.allbinary.input.accelerometer.AccelerometerSensorFactory_Package; use org.allbinary.input.accelerometer.AccelerometerSensorFactory_Package;
-with org.allbinary.util.ABHashtable_Package;
-with org.allbinary.logic.util.event.AllBinaryEventObject_Package;
 with org.allbinary.input.gyro.AllBinaryOrientationSensor_Package;
 with org.allbinary.input.AllBinarySensor_Package;
-with org.allbinary.util.ArrayUtil_Package;
-with org.allbinary.util.BasicArrayList_Package;
-with org.allbinary.logic.math.BasicDecimal_Package;
-with org.allbinary.string_Id.CommonSeps_Package;
-with org.allbinary.string_Id.CommonStrings_Package;
-with org.allbinary.game.input.CompleteMotionGestureInputEvent_Package;
 with org.allbinary.game.input.CompleteMotionGestureInputEventListener_Package;
 with org.allbinary.game.input.CompleteMotionGestureInputEventListenerInterface_Package;
-with org.allbinary.logic.java.exception_Id.ExceptionUtil_Package;
 with org.allbinary.game.configuration.feature.Feature_Package;
-with org.allbinary.game.input.Input_Package;
-with org.allbinary.logic.communication.log.Log_Package;
-with org.allbinary.logic.communication.log.LogFormatUtil_Package;
-with org.allbinary.logic.communication.log.LogUtil_Package;
-with org.allbinary.logic.math.MathUtil_Package;
-with org.allbinary.input.motion.gesture.MotionGestureInput_Package;
-with org.allbinary.logic.NullUtil_Package;
-with org.allbinary.logic.math.Orientation_Package;
 with org.allbinary.game.configuration.feature.SensorFeature_Package;
-with org.allbinary.logic.string_Id.StringMaker_Package;
-with org.allbinary.logic.string_Id.StringUtil_Package;
-with org.allbinary.time.TimeStampUtil_Package;
+with org.allbinary.canvas.Processor_Package; pragma Elaborate (org.allbinary.canvas.Processor_Package);
+with org.allbinary.game.configuration.feature.Features_Package; pragma Elaborate (org.allbinary.game.configuration.feature.Features_Package);
+with org.allbinary.game.configuration.feature.SensorFeatureFactory_Package; pragma Elaborate (org.allbinary.game.configuration.feature.SensorFeatureFactory_Package);
+with org.allbinary.game.input.motion.action.NoCompleteMotionGestureInputEventListener_Package; pragma Elaborate (org.allbinary.game.input.motion.action.NoCompleteMotionGestureInputEventListener_Package);
+with org.allbinary.game.input.motion.action.SingleKeyPressGameKeyFromMotionGestureEventListener_Package; pragma Elaborate (org.allbinary.game.input.motion.action.SingleKeyPressGameKeyFromMotionGestureEventListener_Package);
+with org.allbinary.input.accelerometer.AccelerometerSensorFactory_Package; pragma Elaborate (org.allbinary.input.accelerometer.AccelerometerSensorFactory_Package);
 
 package body org.allbinary.input.gyro.AccelerometerSensorUpdateProcessor_Package is
 

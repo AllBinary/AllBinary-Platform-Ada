@@ -17,6 +17,7 @@ with org.allbinary.logic.util.event.AllBinaryEventObject_Package; use org.allbin
 with org.allbinary.game.midlet.DemoGameMidletState_Package; use org.allbinary.game.midlet.DemoGameMidletState_Package;
 with org.allbinary.game.midlet.DemoGameMidletState_Package_References;
 with org.allbinary.game.midlet.DemoGameMidletState_Package;
+with org.allbinary.logic.util.event.AllBinaryEventObject_Package; pragma Elaborate (org.allbinary.logic.util.event.AllBinaryEventObject_Package);
 
 package body org.allbinary.game.midlet.DemoGameMidletEvent_Package is
 

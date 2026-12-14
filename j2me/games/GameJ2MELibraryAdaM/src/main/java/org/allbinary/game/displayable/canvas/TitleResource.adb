@@ -35,8 +35,11 @@ package body org.allbinary.game.displayable.canvas.TitleResource_Package is
 
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.game.displayable.canvas.TitleResource_Package");
    RESOURCE_TITLE := To_Unbounded_String ("/title_sprite_100_by_100.png");
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.game.displayable.canvas.TitleResource_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.game.displayable.canvas.TitleResource_Package;
 

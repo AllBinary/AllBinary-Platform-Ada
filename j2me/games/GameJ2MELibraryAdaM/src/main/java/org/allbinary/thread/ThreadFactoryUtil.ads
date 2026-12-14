@@ -109,7 +109,7 @@ package org.allbinary.thread.ThreadFactoryUtil_Package is
    type ThreadFactoryUtil is new Java_Object with record
       logUtil : LogUtil_Access;
    end record;
-   instance : ThreadFactoryUtil_Access;
+   instance : ThreadFactoryUtil_Access := null;
 
    procedure Initialize (This : in out ThreadFactoryUtil'Class);
    function Create return ThreadFactoryUtil_Access;

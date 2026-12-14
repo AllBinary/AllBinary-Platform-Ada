@@ -23,28 +23,19 @@ with org.allbinary.media.audio.ErrorSound_Package; use org.allbinary.media.audio
 with org.allbinary.media.audio.PrimaryPlayerQueueFactory_Package; use org.allbinary.media.audio.PrimaryPlayerQueueFactory_Package;
 with org.allbinary.media.audio.SelectSound_Package; use org.allbinary.media.audio.SelectSound_Package;
 with org.allbinary.logic.util.event.AllBinaryEventObject_Package;
-with org.allbinary.util.ArrayUtil_Package;
-with org.allbinary.util.BasicArrayList_Package;
 with org.allbinary.graphics.color.BasicColor_Package;
 with org.allbinary.logic.util.event.handler.BasicEventHandler_Package;
-with org.allbinary.string_Id.CommonSeps_Package;
-with org.allbinary.string_Id.CommonStrings_Package;
 with org.allbinary.media.audio.CompositeSound_Package;
-with org.allbinary.logic.util.event.EventListenerInterface_Package;
-with org.allbinary.logic.util.event.EventStrings_Package;
-with org.allbinary.logic.java.exception_Id.ExceptionUtil_Package;
-with org.allbinary.logic.communication.log.Log_Package;
-with org.allbinary.logic.communication.log.LogFormatUtil_Package;
-with org.allbinary.logic.communication.log.LogUtil_Package;
-with org.allbinary.logic.math.MathUtil_Package;
-with org.allbinary.logic.NullUtil_Package;
-with javax.microedition.media.Player_Package;
-with javax.microedition.media.PlayerListener_Package;
 with org.allbinary.media.audio.PlayerQueue_Package;
 with org.allbinary.media.audio.Sound_Package;
-with org.allbinary.logic.string_Id.StringMaker_Package;
-with org.allbinary.logic.string_Id.StringUtil_Package;
-with org.allbinary.time.TimeStampUtil_Package;
+with org.allbinary.game.layer.hud.event.GameNotificationEvent_Package; pragma Elaborate (org.allbinary.game.layer.hud.event.GameNotificationEvent_Package);
+with org.allbinary.game.layer.hud.event.GameNotificationEventHandler_Package; pragma Elaborate (org.allbinary.game.layer.hud.event.GameNotificationEventHandler_Package);
+with org.allbinary.graphics.color.BasicColorFactory_Package; pragma Elaborate (org.allbinary.graphics.color.BasicColorFactory_Package);
+with org.allbinary.logic.java.bool.BooleanFactory_Package; pragma Elaborate (org.allbinary.logic.java.bool.BooleanFactory_Package);
+with org.allbinary.logic.math.SmallIntegerSingletonFactory_Package; pragma Elaborate (org.allbinary.logic.math.SmallIntegerSingletonFactory_Package);
+with org.allbinary.media.audio.ErrorSound_Package; pragma Elaborate (org.allbinary.media.audio.ErrorSound_Package);
+with org.allbinary.media.audio.PrimaryPlayerQueueFactory_Package; pragma Elaborate (org.allbinary.media.audio.PrimaryPlayerQueueFactory_Package);
+with org.allbinary.media.audio.SelectSound_Package; pragma Elaborate (org.allbinary.media.audio.SelectSound_Package);
 
 package body org.allbinary.game.input.TextNotificationUtil_Package is
 
@@ -121,8 +112,11 @@ package body org.allbinary.game.input.TextNotificationUtil_Package is
    end fire;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.game.input.TextNotificationUtil_Package");
    instance := TextNotificationUtil_Package.Create;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.game.input.TextNotificationUtil_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.game.input.TextNotificationUtil_Package;
 
