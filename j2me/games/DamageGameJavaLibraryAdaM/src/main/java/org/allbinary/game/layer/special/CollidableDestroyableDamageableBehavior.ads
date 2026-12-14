@@ -42,12 +42,10 @@ with Ada.Tags;
 with Ada.Text_IO;
 with AllBinary_Java; use AllBinary_Java;
 with org.allbinary.game.collision.CollidableBaseBehavior_Package; use org.allbinary.game.collision.CollidableBaseBehavior_Package;
-limited with org.allbinary.game.collision.CollidableInterfaceCompositeInterface_Package;
-with org.allbinary.game.collision.CollidableInterfaceCompositeInterface_Package_References;
+with org.allbinary.game.collision.CollidableInterfaceCompositeInterface_Package; use org.allbinary.game.collision.CollidableInterfaceCompositeInterface_Package;
 limited with org.allbinary.game.combat.damage.DamageUtil_Package;
 with org.allbinary.game.combat.damage.DamageUtil_Package_References;
-limited with org.allbinary.game.layer.CollidableCompositeLayer_Package;
-with org.allbinary.game.layer.CollidableCompositeLayer_Package_References;
+with org.allbinary.game.layer.CollidableCompositeLayer_Package; use org.allbinary.game.layer.CollidableCompositeLayer_Package;
 
 package org.allbinary.game.layer.special.CollidableDestroyableDamageableBehavior_Package is
 
@@ -56,16 +54,6 @@ package org.allbinary.game.layer.special.CollidableDestroyableDamageableBehavior
    package DamageUtil_Package renames Standard.org.allbinary.game.combat.damage.DamageUtil_Package;
    package CollidableCompositeLayer_Package renames Standard.org.allbinary.game.layer.CollidableCompositeLayer_Package;
    package Reference_Types is
-   subtype CollidableInterfaceCompositeInterface_Access is org.allbinary.game.collision.CollidableInterfaceCompositeInterface_Package_References.CollidableInterfaceCompositeInterface_Access;
-   use type CollidableInterfaceCompositeInterface_Access;
-   subtype CollidableInterfaceCompositeInterface_Access_Array is org.allbinary.game.collision.CollidableInterfaceCompositeInterface_Package_References.CollidableInterfaceCompositeInterface_Access_Array;
-   use type CollidableInterfaceCompositeInterface_Access_Array;
-   subtype CollidableInterfaceCompositeInterface_Access_Array_Access is org.allbinary.game.collision.CollidableInterfaceCompositeInterface_Package_References.CollidableInterfaceCompositeInterface_Access_Array_Access;
-   use type CollidableInterfaceCompositeInterface_Access_Array_Access;
-   subtype CollidableInterfaceCompositeInterface_Access_Array_Access_Array is org.allbinary.game.collision.CollidableInterfaceCompositeInterface_Package_References.CollidableInterfaceCompositeInterface_Access_Array_Access_Array;
-   use type CollidableInterfaceCompositeInterface_Access_Array_Access_Array;
-   subtype CollidableInterfaceCompositeInterface_Access_Array_Access_Array_Access is org.allbinary.game.collision.CollidableInterfaceCompositeInterface_Package_References.CollidableInterfaceCompositeInterface_Access_Array_Access_Array_Access;
-   use type CollidableInterfaceCompositeInterface_Access_Array_Access_Array_Access;
    subtype DamageUtil_Access is org.allbinary.game.combat.damage.DamageUtil_Package_References.DamageUtil_Access;
    use type DamageUtil_Access;
    subtype DamageUtil_Access_Array is org.allbinary.game.combat.damage.DamageUtil_Package_References.DamageUtil_Access_Array;
@@ -76,16 +64,6 @@ package org.allbinary.game.layer.special.CollidableDestroyableDamageableBehavior
    use type DamageUtil_Access_Array_Access_Array;
    subtype DamageUtil_Access_Array_Access_Array_Access is org.allbinary.game.combat.damage.DamageUtil_Package_References.DamageUtil_Access_Array_Access_Array_Access;
    use type DamageUtil_Access_Array_Access_Array_Access;
-   subtype CollidableCompositeLayer_Access is org.allbinary.game.layer.CollidableCompositeLayer_Package_References.CollidableCompositeLayer_Access;
-   use type CollidableCompositeLayer_Access;
-   subtype CollidableCompositeLayer_Access_Array is org.allbinary.game.layer.CollidableCompositeLayer_Package_References.CollidableCompositeLayer_Access_Array;
-   use type CollidableCompositeLayer_Access_Array;
-   subtype CollidableCompositeLayer_Access_Array_Access is org.allbinary.game.layer.CollidableCompositeLayer_Package_References.CollidableCompositeLayer_Access_Array_Access;
-   use type CollidableCompositeLayer_Access_Array_Access;
-   subtype CollidableCompositeLayer_Access_Array_Access_Array is org.allbinary.game.layer.CollidableCompositeLayer_Package_References.CollidableCompositeLayer_Access_Array_Access_Array;
-   use type CollidableCompositeLayer_Access_Array_Access_Array;
-   subtype CollidableCompositeLayer_Access_Array_Access_Array_Access is org.allbinary.game.layer.CollidableCompositeLayer_Package_References.CollidableCompositeLayer_Access_Array_Access_Array_Access;
-   use type CollidableCompositeLayer_Access_Array_Access_Array_Access;
    end Reference_Types;
    use Reference_Types;
 

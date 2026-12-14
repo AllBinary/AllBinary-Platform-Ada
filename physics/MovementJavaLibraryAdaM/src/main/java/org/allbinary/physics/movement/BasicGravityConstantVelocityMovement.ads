@@ -41,12 +41,10 @@ with Ada.Numerics.Long_Elementary_Functions;
 with Ada.Tags;
 with Ada.Text_IO;
 with AllBinary_Java; use AllBinary_Java;
-limited with org.allbinary.game.layer.AllBinaryGameLayer_Package;
-with org.allbinary.game.layer.AllBinaryGameLayer_Package_References;
+with org.allbinary.game.layer.AllBinaryGameLayer_Package; use org.allbinary.game.layer.AllBinaryGameLayer_Package;
 limited with org.allbinary.game.physics.acceleration.GravityUtil_Package;
 with org.allbinary.game.physics.acceleration.GravityUtil_Package_References;
-limited with org.allbinary.logic.math.BasicDecimal_Package;
-with org.allbinary.logic.math.BasicDecimal_Package_References;
+with org.allbinary.logic.math.BasicDecimal_Package; use org.allbinary.logic.math.BasicDecimal_Package;
 with org.allbinary.physics.movement.BasicConstantVelocityMovement_Package; use org.allbinary.physics.movement.BasicConstantVelocityMovement_Package;
 
 package org.allbinary.physics.movement.BasicGravityConstantVelocityMovement_Package is
@@ -55,16 +53,6 @@ package org.allbinary.physics.movement.BasicGravityConstantVelocityMovement_Pack
    package GravityUtil_Package renames Standard.org.allbinary.game.physics.acceleration.GravityUtil_Package;
    package BasicDecimal_Package renames Standard.org.allbinary.logic.math.BasicDecimal_Package;
    package Reference_Types is
-   subtype AllBinaryGameLayer_Access is org.allbinary.game.layer.AllBinaryGameLayer_Package_References.AllBinaryGameLayer_Access;
-   use type AllBinaryGameLayer_Access;
-   subtype AllBinaryGameLayer_Access_Array is org.allbinary.game.layer.AllBinaryGameLayer_Package_References.AllBinaryGameLayer_Access_Array;
-   use type AllBinaryGameLayer_Access_Array;
-   subtype AllBinaryGameLayer_Access_Array_Access is org.allbinary.game.layer.AllBinaryGameLayer_Package_References.AllBinaryGameLayer_Access_Array_Access;
-   use type AllBinaryGameLayer_Access_Array_Access;
-   subtype AllBinaryGameLayer_Access_Array_Access_Array is org.allbinary.game.layer.AllBinaryGameLayer_Package_References.AllBinaryGameLayer_Access_Array_Access_Array;
-   use type AllBinaryGameLayer_Access_Array_Access_Array;
-   subtype AllBinaryGameLayer_Access_Array_Access_Array_Access is org.allbinary.game.layer.AllBinaryGameLayer_Package_References.AllBinaryGameLayer_Access_Array_Access_Array_Access;
-   use type AllBinaryGameLayer_Access_Array_Access_Array_Access;
    subtype GravityUtil_Access is org.allbinary.game.physics.acceleration.GravityUtil_Package_References.GravityUtil_Access;
    use type GravityUtil_Access;
    subtype GravityUtil_Access_Array is org.allbinary.game.physics.acceleration.GravityUtil_Package_References.GravityUtil_Access_Array;
@@ -75,16 +63,6 @@ package org.allbinary.physics.movement.BasicGravityConstantVelocityMovement_Pack
    use type GravityUtil_Access_Array_Access_Array;
    subtype GravityUtil_Access_Array_Access_Array_Access is org.allbinary.game.physics.acceleration.GravityUtil_Package_References.GravityUtil_Access_Array_Access_Array_Access;
    use type GravityUtil_Access_Array_Access_Array_Access;
-   subtype BasicDecimal_Access is org.allbinary.logic.math.BasicDecimal_Package_References.BasicDecimal_Access;
-   use type BasicDecimal_Access;
-   subtype BasicDecimal_Access_Array is org.allbinary.logic.math.BasicDecimal_Package_References.BasicDecimal_Access_Array;
-   use type BasicDecimal_Access_Array;
-   subtype BasicDecimal_Access_Array_Access is org.allbinary.logic.math.BasicDecimal_Package_References.BasicDecimal_Access_Array_Access;
-   use type BasicDecimal_Access_Array_Access;
-   subtype BasicDecimal_Access_Array_Access_Array is org.allbinary.logic.math.BasicDecimal_Package_References.BasicDecimal_Access_Array_Access_Array;
-   use type BasicDecimal_Access_Array_Access_Array;
-   subtype BasicDecimal_Access_Array_Access_Array_Access is org.allbinary.logic.math.BasicDecimal_Package_References.BasicDecimal_Access_Array_Access_Array_Access;
-   use type BasicDecimal_Access_Array_Access_Array_Access;
    end Reference_Types;
    use Reference_Types;
 

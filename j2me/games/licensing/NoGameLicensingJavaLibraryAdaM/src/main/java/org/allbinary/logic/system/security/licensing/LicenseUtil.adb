@@ -15,66 +15,19 @@
 
 with javax.microedition.lcdui.CommandListener_Package; use javax.microedition.lcdui.CommandListener_Package;
 with javax.microedition.lcdui.CommandListener_Package_References;
-with javax.microedition.lcdui.Alert_Package;
-with javax.microedition.lcdui.AlertType_Package;
-with org.microemu.device.ui.AlertUI_Package;
-with javax.microedition.lcdui.BaseDisplay_Package;
-with javax.microedition.lcdui.Canvas_Package;
-with org.microemu.device.ui.CanvasUI_Package;
-with javax.microedition.lcdui.ChoiceGroup_Package;
-with javax.microedition.lcdui.ChoiceItem_Package;
-with javax.microedition.lcdui.Command_Package;
-with org.microemu.device.ui.CommandUI_Package;
-with org.microemu.device.Device_Package;
-with org.microemu.device.DeviceDisplay_Package;
-with javax.microedition.lcdui.Display_Package;
-with javax.microedition.lcdui.DisplayAccessor_Package;
-with javax.microedition.lcdui.Displayable_Package;
-with org.microemu.device.ui.DisplayableUI_Package;
-with javax.microedition.lcdui.Event_Package;
-with org.microemu.device.ui.EventDispatcher_Package;
-with javax.microedition.lcdui.Font_Package;
-with org.microemu.device.FontManager_Package;
-with javax.microedition.lcdui.Form_Package;
-with org.microemu.device.ui.FormUI_Package;
-with javax.microedition.lcdui.Gauge_Package;
-with javax.microedition.lcdui.Graphics_Package;
-with javax.microedition.lcdui.Image_Package;
-with javax.microedition.lcdui.ImageStringItem_Package;
-with org.microemu.device.InputMethod_Package;
-with org.microemu.device.InputMethodEvent_Package;
-with org.microemu.device.InputMethodListener_Package;
-with javax.microedition.lcdui.Item_Package;
-with javax.microedition.lcdui.ItemCommandListener_Package;
-with javax.microedition.lcdui.ItemStateListener_Package;
-with javax.microedition.lcdui.List_Package;
-with org.microemu.device.ui.ListUI_Package;
-with javax.microedition.midlet.MIDlet_Package;
-with org.microemu.device.MutableImage_Package;
-with org.microemu.device.ui.PaintEvent_Package;
-with org.microemu.device.ui.PointerEvent_Package;
-with javax.microedition.lcdui.Screen_Package;
-with javax.microedition.lcdui.StringComponent_Package;
-with org.allbinary.logic.string_Id.StringUtil_Package;
-with org.allbinary.thread.SynchObject_Package;
-with javax.microedition.lcdui.TextBox_Package;
-with org.microemu.device.ui.TextBoxUI_Package;
-with javax.microedition.lcdui.TextField_Package;
-with javax.microedition.lcdui.Ticker_Package;
-with org.microemu.device.ui.UIFactory_Package;
 
 package body org.allbinary.logic.system.security.licensing.LicenseUtil_Package is
 
-   subtype CommandListener_Access is javax.microedition.lcdui.CommandListener_Package_References.CommandListener_Access;
-   function "=" (Left, Right : CommandListener_Access) return Boolean renames javax.microedition.lcdui.CommandListener_Package_References."=";
-   subtype CommandListener_Access_Array is javax.microedition.lcdui.CommandListener_Package_References.CommandListener_Access_Array;
-   function "=" (Left, Right : CommandListener_Access_Array) return Boolean renames javax.microedition.lcdui.CommandListener_Package_References."=";
-   subtype CommandListener_Access_Array_Access is javax.microedition.lcdui.CommandListener_Package_References.CommandListener_Access_Array_Access;
-   function "=" (Left, Right : CommandListener_Access_Array_Access) return Boolean renames javax.microedition.lcdui.CommandListener_Package_References."=";
-   subtype CommandListener_Access_Array_Access_Array is javax.microedition.lcdui.CommandListener_Package_References.CommandListener_Access_Array_Access_Array;
-   function "=" (Left, Right : CommandListener_Access_Array_Access_Array) return Boolean renames javax.microedition.lcdui.CommandListener_Package_References."=";
-   subtype CommandListener_Access_Array_Access_Array_Access is javax.microedition.lcdui.CommandListener_Package_References.CommandListener_Access_Array_Access_Array_Access;
-   function "=" (Left, Right : CommandListener_Access_Array_Access_Array_Access) return Boolean renames javax.microedition.lcdui.CommandListener_Package_References."=";
+   subtype CommandListener_Access is Standard.javax.microedition.lcdui.CommandListener_Package_References.CommandListener_Access;
+   function "=" (Left, Right : CommandListener_Access) return Boolean renames Standard.javax.microedition.lcdui.CommandListener_Package_References."=";
+   subtype CommandListener_Access_Array is Standard.javax.microedition.lcdui.CommandListener_Package_References.CommandListener_Access_Array;
+   function "=" (Left, Right : CommandListener_Access_Array) return Boolean renames Standard.javax.microedition.lcdui.CommandListener_Package_References."=";
+   subtype CommandListener_Access_Array_Access is Standard.javax.microedition.lcdui.CommandListener_Package_References.CommandListener_Access_Array_Access;
+   function "=" (Left, Right : CommandListener_Access_Array_Access) return Boolean renames Standard.javax.microedition.lcdui.CommandListener_Package_References."=";
+   subtype CommandListener_Access_Array_Access_Array is Standard.javax.microedition.lcdui.CommandListener_Package_References.CommandListener_Access_Array_Access_Array;
+   function "=" (Left, Right : CommandListener_Access_Array_Access_Array) return Boolean renames Standard.javax.microedition.lcdui.CommandListener_Package_References."=";
+   subtype CommandListener_Access_Array_Access_Array_Access is Standard.javax.microedition.lcdui.CommandListener_Package_References.CommandListener_Access_Array_Access_Array_Access;
+   function "=" (Left, Right : CommandListener_Access_Array_Access_Array_Access) return Boolean renames Standard.javax.microedition.lcdui.CommandListener_Package_References."=";
    procedure Initialize_Fields (This : in out LicenseUtil'Class) is
    begin
       null;
@@ -127,8 +80,11 @@ package body org.allbinary.logic.system.security.licensing.LicenseUtil_Package i
    end shouldWait;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.logic.system.security.licensing.LicenseUtil_Package");
    instance := LicenseUtil_Package.Create;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.logic.system.security.licensing.LicenseUtil_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.logic.system.security.licensing.LicenseUtil_Package;
 

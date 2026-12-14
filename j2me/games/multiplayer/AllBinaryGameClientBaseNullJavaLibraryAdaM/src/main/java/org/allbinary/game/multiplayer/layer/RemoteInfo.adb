@@ -6,6 +6,7 @@
 
 
 with org.allbinary.logic.string_Id.StringUtil_Package; use org.allbinary.logic.string_Id.StringUtil_Package;
+with org.allbinary.logic.string_Id.StringUtil_Package; pragma Elaborate (org.allbinary.logic.string_Id.StringUtil_Package);
 
 package body org.allbinary.game.multiplayer.layer.RemoteInfo_Package is
 
@@ -30,9 +31,12 @@ package body org.allbinary.game.multiplayer.layer.RemoteInfo_Package is
    end Create;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.game.multiplayer.layer.RemoteInfo_Package");
    
    REMOTE_INFO := RemoteInfo_Package.Create (StringUtil_Package.getInstance.EMPTY_STRING, -(1), -(1), RemoteInfo_Package.NEW_PLAYER_ID);
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.game.multiplayer.layer.RemoteInfo_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.game.multiplayer.layer.RemoteInfo_Package;
 

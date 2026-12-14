@@ -14,7 +14,6 @@
 
 
 with javax.microedition.lcdui.Graphics_Package; use javax.microedition.lcdui.Graphics_Package;
-with javax.microedition.lcdui.Graphics_Package_References;
 with org.allbinary.animation.Animation_Package; use org.allbinary.animation.Animation_Package;
 with org.allbinary.animation.Animation_Package_References;
 with org.allbinary.animation.NullAnimationFactory_Package; use org.allbinary.animation.NullAnimationFactory_Package;
@@ -24,25 +23,16 @@ with org.allbinary.layer.AllBinaryLayer_Package; use org.allbinary.layer.AllBina
 with org.allbinary.logic.string_Id.StringUtil_Package; use org.allbinary.logic.string_Id.StringUtil_Package;
 with org.allbinary.view.ViewPosition_Package; use org.allbinary.view.ViewPosition_Package;
 with org.allbinary.logic.util.event.AllBinaryEventObject_Package;
-with org.allbinary.graphics.color.BasicColor_Package;
-with org.allbinary.graphics.color.BasicColorSetUtil_Package;
-with org.allbinary.string_Id.CommonSeps_Package;
-with org.allbinary.logic.java.exception_Id.ExceptionUtil_Package;
-with javax.microedition.lcdui.Font_Package;
-with javax.microedition.khronos.opengles.GL_Package;
 with org.allbinary.graphics.GPoint_Package;
-with org.allbinary.game.identification.Group_Package;
-with javax.microedition.lcdui.Image_Package;
 with org.allbinary.layer.Layer_Package;
-with org.allbinary.logic.communication.log.Log_Package;
-with org.allbinary.logic.communication.log.LogFormatUtil_Package;
-with org.allbinary.logic.communication.log.LogUtil_Package;
-with org.allbinary.logic.NullUtil_Package;
-with org.allbinary.media.ScaleProperties_Package;
-with org.allbinary.logic.string_Id.StringMaker_Package;
-with org.allbinary.time.TimeStampUtil_Package;
 with org.allbinary.view.ViewPositionBase_Package;
 with org.allbinary.view.event.ViewPositionEvent_Package;
+with org.allbinary.animation.NullAnimationFactory_Package; pragma Elaborate (org.allbinary.animation.NullAnimationFactory_Package);
+with org.allbinary.graphics.PointFactory_Package; pragma Elaborate (org.allbinary.graphics.PointFactory_Package);
+with org.allbinary.graphics.Rectangle_Package; pragma Elaborate (org.allbinary.graphics.Rectangle_Package);
+with org.allbinary.layer.AllBinaryLayer_Package; pragma Elaborate (org.allbinary.layer.AllBinaryLayer_Package);
+with org.allbinary.logic.string_Id.StringUtil_Package; pragma Elaborate (org.allbinary.logic.string_Id.StringUtil_Package);
+with org.allbinary.view.ViewPosition_Package; pragma Elaborate (org.allbinary.view.ViewPosition_Package);
 
 package body org.allbinary.game.layer.pickup.IconLayer_Package is
 
@@ -51,16 +41,6 @@ package body org.allbinary.game.layer.pickup.IconLayer_Package is
    package Rectangle_Package renames Standard.org.allbinary.graphics.Rectangle_Package;
    package StringUtil_Package renames Standard.org.allbinary.logic.string_Id.StringUtil_Package;
    package ViewPosition_Package renames Standard.org.allbinary.view.ViewPosition_Package;
-   subtype Graphics_Access is javax.microedition.lcdui.Graphics_Package_References.Graphics_Access;
-   function "=" (Left, Right : Graphics_Access) return Boolean renames javax.microedition.lcdui.Graphics_Package_References."=";
-   subtype Graphics_Access_Array is javax.microedition.lcdui.Graphics_Package_References.Graphics_Access_Array;
-   function "=" (Left, Right : Graphics_Access_Array) return Boolean renames javax.microedition.lcdui.Graphics_Package_References."=";
-   subtype Graphics_Access_Array_Access is javax.microedition.lcdui.Graphics_Package_References.Graphics_Access_Array_Access;
-   function "=" (Left, Right : Graphics_Access_Array_Access) return Boolean renames javax.microedition.lcdui.Graphics_Package_References."=";
-   subtype Graphics_Access_Array_Access_Array is javax.microedition.lcdui.Graphics_Package_References.Graphics_Access_Array_Access_Array;
-   function "=" (Left, Right : Graphics_Access_Array_Access_Array) return Boolean renames javax.microedition.lcdui.Graphics_Package_References."=";
-   subtype Graphics_Access_Array_Access_Array_Access is javax.microedition.lcdui.Graphics_Package_References.Graphics_Access_Array_Access_Array_Access;
-   function "=" (Left, Right : Graphics_Access_Array_Access_Array_Access) return Boolean renames javax.microedition.lcdui.Graphics_Package_References."=";
    subtype Animation_Access is org.allbinary.animation.Animation_Package_References.Animation_Access;
    function "=" (Left, Right : Animation_Access) return Boolean renames org.allbinary.animation.Animation_Package_References."=";
    subtype Animation_Access_Array is org.allbinary.animation.Animation_Package_References.Animation_Access_Array;
@@ -111,8 +91,11 @@ package body org.allbinary.game.layer.pickup.IconLayer_Package is
    end getAnimationInterface;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.game.layer.pickup.IconLayer_Package");
    NULL_ICON_LAYER := IconLayer_Package.Create (NullAnimationFactory_Package.getFactoryInstance.getInstance (0), 0, 0);
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.game.layer.pickup.IconLayer_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.game.layer.pickup.IconLayer_Package;
 

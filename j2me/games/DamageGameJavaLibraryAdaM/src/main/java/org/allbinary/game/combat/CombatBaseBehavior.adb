@@ -20,6 +20,8 @@ with org.allbinary.game.combat.destroy.DestroyableBaseBehavior_Package_Reference
 with org.allbinary.game.combat.damage.DamageableInterface_Package;
 with org.allbinary.game.combat.destroy.DestroyableInterface_Package;
 with org.allbinary.layer.NamedInterface_Package;
+with org.allbinary.game.combat.damage.DamageableBaseBehavior_Package; pragma Elaborate (org.allbinary.game.combat.damage.DamageableBaseBehavior_Package);
+with org.allbinary.game.combat.destroy.DestroyableBaseBehavior_Package; pragma Elaborate (org.allbinary.game.combat.destroy.DestroyableBaseBehavior_Package);
 
 package body org.allbinary.game.combat.CombatBaseBehavior_Package is
 
@@ -89,8 +91,11 @@ package body org.allbinary.game.combat.CombatBaseBehavior_Package is
    end setReadyForExplosion;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.game.combat.CombatBaseBehavior_Package");
    NULL_COMBAT_BEHAVIOR := CombatBaseBehavior_Package.Create (DamageableBaseBehavior_Package.getInstance, DestroyableBaseBehavior_Package.getInstance);
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.game.combat.CombatBaseBehavior_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.game.combat.CombatBaseBehavior_Package;
 

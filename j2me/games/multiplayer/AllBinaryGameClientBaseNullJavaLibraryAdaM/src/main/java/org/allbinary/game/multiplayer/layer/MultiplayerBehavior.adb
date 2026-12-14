@@ -14,6 +14,7 @@
 
 
 with org.allbinary.logic.string_Id.StringUtil_Package; use org.allbinary.logic.string_Id.StringUtil_Package;
+with org.allbinary.logic.string_Id.StringUtil_Package; pragma Elaborate (org.allbinary.logic.string_Id.StringUtil_Package);
 
 package body org.allbinary.game.multiplayer.layer.MultiplayerBehavior_Package is
 
@@ -53,8 +54,11 @@ package body org.allbinary.game.multiplayer.layer.MultiplayerBehavior_Package is
    end getApproximateElapsed;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.game.multiplayer.layer.MultiplayerBehavior_Package");
    NULL_MULTIPLAYER_BEHAVIOR := MultiplayerBehavior_Package.Create (StringUtil_Package.getInstance.EMPTY_STRING);
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.game.multiplayer.layer.MultiplayerBehavior_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.game.multiplayer.layer.MultiplayerBehavior_Package;
 

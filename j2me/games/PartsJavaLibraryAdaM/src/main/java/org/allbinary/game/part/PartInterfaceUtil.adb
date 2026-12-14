@@ -15,14 +15,7 @@
 
 with org.allbinary.game.part.PartInterface_Package; use org.allbinary.game.part.PartInterface_Package;
 with org.allbinary.game.part.PartInterface_Package_References;
-with org.allbinary.animation.Animation_Package;
 with org.allbinary.animation.AnimationInterfaceCompositeInterface_Package;
-with org.allbinary.graphics.color.BasicColor_Package;
-with org.allbinary.graphics.color.BasicColorSetUtil_Package;
-with javax.microedition.lcdui.Font_Package;
-with javax.microedition.khronos.opengles.GL_Package;
-with javax.microedition.lcdui.Graphics_Package;
-with javax.microedition.lcdui.Image_Package;
 with org.allbinary.graphics.paint.PaintableInterface_Package;
 with org.allbinary.game.part.PartInterface_Package;
 
@@ -62,8 +55,11 @@ package body org.allbinary.game.part.PartInterfaceUtil_Package is
    end getZeroArray;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.game.part.PartInterfaceUtil_Package");
    SINGLETON := new PartInterface_Access_Array'(0 .. (0) - 1 => null);
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.game.part.PartInterfaceUtil_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.game.part.PartInterfaceUtil_Package;
 

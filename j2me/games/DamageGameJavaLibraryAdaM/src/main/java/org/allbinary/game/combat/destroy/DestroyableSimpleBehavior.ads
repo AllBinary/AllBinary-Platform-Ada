@@ -87,6 +87,7 @@ package org.allbinary.game.combat.destroy.DestroyableSimpleBehavior_Package is
    function Create (ownerLayer_Param : access CollidableCompositeLayer_Package.CollidableCompositeLayer'Class) return DestroyableSimpleBehavior_Access;
    function isDestroyed (This : in out DestroyableSimpleBehavior) return Boolean;
    procedure setDestroyed (This : in out DestroyableSimpleBehavior; destroyed : Boolean);
+   function getInstance return DestroyableBaseBehavior_Access renames DestroyableBaseBehavior_Package.getInstance;
 
 end org.allbinary.game.combat.destroy.DestroyableSimpleBehavior_Package;
 

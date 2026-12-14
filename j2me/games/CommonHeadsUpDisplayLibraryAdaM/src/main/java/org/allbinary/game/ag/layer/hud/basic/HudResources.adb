@@ -43,8 +43,11 @@ package body org.allbinary.game.ag.layer.hud.basic.HudResources_Package is
    end Create;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.game.ag.layer.hud.basic.HudResources_Package");
    instance := HudResources_Package.Create;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.game.ag.layer.hud.basic.HudResources_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.game.ag.layer.hud.basic.HudResources_Package;
 

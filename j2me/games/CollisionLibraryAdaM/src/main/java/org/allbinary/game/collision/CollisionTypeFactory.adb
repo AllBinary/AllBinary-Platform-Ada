@@ -16,6 +16,7 @@
 with org.allbinary.game.collision.CollisionType_Package; use org.allbinary.game.collision.CollisionType_Package;
 with org.allbinary.game.collision.CollisionType_Package_References;
 with org.allbinary.game.collision.CollisionType_Package;
+with org.allbinary.game.collision.CollisionType_Package; pragma Elaborate (org.allbinary.game.collision.CollisionType_Package);
 
 package body org.allbinary.game.collision.CollisionTypeFactory_Package is
 
@@ -57,8 +58,11 @@ package body org.allbinary.game.collision.CollisionTypeFactory_Package is
    end getInstance;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.game.collision.CollisionTypeFactory_Package");
    SINGLETON := CollisionTypeFactory_Package.Create;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.game.collision.CollisionTypeFactory_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.game.collision.CollisionTypeFactory_Package;
 

@@ -22,6 +22,10 @@ with org.allbinary.game.health.HealthListenerInterface_Package_References;
 with org.allbinary.game.health.HealthListenerInterface_Package;
 with org.allbinary.game.health.NullHealthListener_Package;
 with org.allbinary.game.health.HealthListenerInterface_Package_References;
+with org.allbinary.game.health.NullHealthListener_Package; pragma Elaborate (org.allbinary.game.health.NullHealthListener_Package);
+with org.allbinary.logic.communication.log.ForcedLogUtil_Package; pragma Elaborate (org.allbinary.logic.communication.log.ForcedLogUtil_Package);
+with org.allbinary.logic.string_Id.StringMaker_Package; pragma Elaborate (org.allbinary.logic.string_Id.StringMaker_Package);
+with org.allbinary.string_Id.CommonSeps_Package; pragma Elaborate (org.allbinary.string_Id.CommonSeps_Package);
 
 package body org.allbinary.game.health.Health_Package is
 
@@ -159,11 +163,14 @@ package body org.allbinary.game.health.Health_Package is
    end toString;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.game.health.Health_Package");
    NULL_HEALTH := Health_Package.Create (0);
    NAME := To_Unbounded_String ("Health Resource");
    HEALTH_LABEL := To_Unbounded_String ("Health: ");
    MAX_HEALTH_LABEL := To_Unbounded_String (" Max: ");
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.game.health.Health_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.game.health.Health_Package;
 

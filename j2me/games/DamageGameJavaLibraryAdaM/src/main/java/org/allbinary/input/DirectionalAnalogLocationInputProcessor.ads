@@ -47,14 +47,11 @@ with org.allbinary.game.input.GameInputProcessor_Package_References;
 with org.allbinary.game.input.GameKeyEventSourceInterface_Package; use org.allbinary.game.input.GameKeyEventSourceInterface_Package;
 limited with org.allbinary.game.input.GameKeyFactory_Package;
 with org.allbinary.game.input.GameKeyFactory_Package_References;
-limited with org.allbinary.game.input.analog.AnalogLocationInput_Package;
-with org.allbinary.game.input.analog.AnalogLocationInput_Package_References;
+with org.allbinary.game.input.analog.AnalogLocationInput_Package; use org.allbinary.game.input.analog.AnalogLocationInput_Package;
 limited with org.allbinary.game.input.event.GameKeyEvent_Package;
 with org.allbinary.game.input.event.GameKeyEvent_Package_References;
-limited with org.allbinary.layer.AllBinaryLayerManager_Package;
-with org.allbinary.layer.AllBinaryLayerManager_Package_References;
-limited with org.allbinary.logic.communication.log.LogUtil_Package;
-with org.allbinary.logic.communication.log.LogUtil_Package_References;
+with org.allbinary.layer.AllBinaryLayerManager_Package; use org.allbinary.layer.AllBinaryLayerManager_Package;
+with org.allbinary.logic.communication.log.LogUtil_Package; use org.allbinary.logic.communication.log.LogUtil_Package;
 
 package org.allbinary.input.DirectionalAnalogLocationInputProcessor_Package is
 
@@ -87,16 +84,6 @@ package org.allbinary.input.DirectionalAnalogLocationInputProcessor_Package is
    use type GameKeyFactory_Access_Array_Access_Array;
    subtype GameKeyFactory_Access_Array_Access_Array_Access is org.allbinary.game.input.GameKeyFactory_Package_References.GameKeyFactory_Access_Array_Access_Array_Access;
    use type GameKeyFactory_Access_Array_Access_Array_Access;
-   subtype AnalogLocationInput_Access is org.allbinary.game.input.analog.AnalogLocationInput_Package_References.AnalogLocationInput_Access;
-   use type AnalogLocationInput_Access;
-   subtype AnalogLocationInput_Access_Array is org.allbinary.game.input.analog.AnalogLocationInput_Package_References.AnalogLocationInput_Access_Array;
-   use type AnalogLocationInput_Access_Array;
-   subtype AnalogLocationInput_Access_Array_Access is org.allbinary.game.input.analog.AnalogLocationInput_Package_References.AnalogLocationInput_Access_Array_Access;
-   use type AnalogLocationInput_Access_Array_Access;
-   subtype AnalogLocationInput_Access_Array_Access_Array is org.allbinary.game.input.analog.AnalogLocationInput_Package_References.AnalogLocationInput_Access_Array_Access_Array;
-   use type AnalogLocationInput_Access_Array_Access_Array;
-   subtype AnalogLocationInput_Access_Array_Access_Array_Access is org.allbinary.game.input.analog.AnalogLocationInput_Package_References.AnalogLocationInput_Access_Array_Access_Array_Access;
-   use type AnalogLocationInput_Access_Array_Access_Array_Access;
    subtype GameKeyEvent_Access is org.allbinary.game.input.event.GameKeyEvent_Package_References.GameKeyEvent_Access;
    use type GameKeyEvent_Access;
    subtype GameKeyEvent_Access_Array is org.allbinary.game.input.event.GameKeyEvent_Package_References.GameKeyEvent_Access_Array;
@@ -107,26 +94,6 @@ package org.allbinary.input.DirectionalAnalogLocationInputProcessor_Package is
    use type GameKeyEvent_Access_Array_Access_Array;
    subtype GameKeyEvent_Access_Array_Access_Array_Access is org.allbinary.game.input.event.GameKeyEvent_Package_References.GameKeyEvent_Access_Array_Access_Array_Access;
    use type GameKeyEvent_Access_Array_Access_Array_Access;
-   subtype AllBinaryLayerManager_Access is org.allbinary.layer.AllBinaryLayerManager_Package_References.AllBinaryLayerManager_Access;
-   use type AllBinaryLayerManager_Access;
-   subtype AllBinaryLayerManager_Access_Array is org.allbinary.layer.AllBinaryLayerManager_Package_References.AllBinaryLayerManager_Access_Array;
-   use type AllBinaryLayerManager_Access_Array;
-   subtype AllBinaryLayerManager_Access_Array_Access is org.allbinary.layer.AllBinaryLayerManager_Package_References.AllBinaryLayerManager_Access_Array_Access;
-   use type AllBinaryLayerManager_Access_Array_Access;
-   subtype AllBinaryLayerManager_Access_Array_Access_Array is org.allbinary.layer.AllBinaryLayerManager_Package_References.AllBinaryLayerManager_Access_Array_Access_Array;
-   use type AllBinaryLayerManager_Access_Array_Access_Array;
-   subtype AllBinaryLayerManager_Access_Array_Access_Array_Access is org.allbinary.layer.AllBinaryLayerManager_Package_References.AllBinaryLayerManager_Access_Array_Access_Array_Access;
-   use type AllBinaryLayerManager_Access_Array_Access_Array_Access;
-   subtype LogUtil_Access is org.allbinary.logic.communication.log.LogUtil_Package_References.LogUtil_Access;
-   use type LogUtil_Access;
-   subtype LogUtil_Access_Array is org.allbinary.logic.communication.log.LogUtil_Package_References.LogUtil_Access_Array;
-   use type LogUtil_Access_Array;
-   subtype LogUtil_Access_Array_Access is org.allbinary.logic.communication.log.LogUtil_Package_References.LogUtil_Access_Array_Access;
-   use type LogUtil_Access_Array_Access;
-   subtype LogUtil_Access_Array_Access_Array is org.allbinary.logic.communication.log.LogUtil_Package_References.LogUtil_Access_Array_Access_Array;
-   use type LogUtil_Access_Array_Access_Array;
-   subtype LogUtil_Access_Array_Access_Array_Access is org.allbinary.logic.communication.log.LogUtil_Package_References.LogUtil_Access_Array_Access_Array_Access;
-   use type LogUtil_Access_Array_Access_Array_Access;
    end Reference_Types;
    use Reference_Types;
 

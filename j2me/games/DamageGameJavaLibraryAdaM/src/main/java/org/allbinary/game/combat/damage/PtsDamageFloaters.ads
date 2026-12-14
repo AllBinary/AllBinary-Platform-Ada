@@ -41,8 +41,7 @@ with Ada.Numerics.Long_Elementary_Functions;
 with Ada.Tags;
 with Ada.Text_IO;
 with AllBinary_Java; use AllBinary_Java;
-limited with javax.microedition.lcdui.Graphics_Package;
-with javax.microedition.lcdui.Graphics_Package_References;
+with javax.microedition.lcdui.Graphics_Package; use javax.microedition.lcdui.Graphics_Package;
 limited with org.allbinary.game.rand.MyRandomFactory_Package;
 with org.allbinary.game.rand.MyRandomFactory_Package_References;
 limited with org.allbinary.graphics.color.BasicColorArrayIndexer_Package;
@@ -67,16 +66,6 @@ package org.allbinary.game.combat.damage.PtsDamageFloaters_Package is
    package PrimitiveLongUtil_Package renames Standard.org.allbinary.logic.math.PrimitiveLongUtil_Package;
    package CircularIndexUtil_Package renames Standard.org.allbinary.util.CircularIndexUtil_Package;
    package Reference_Types is
-   subtype Graphics_Access is javax.microedition.lcdui.Graphics_Package_References.Graphics_Access;
-   use type Graphics_Access;
-   subtype Graphics_Access_Array is javax.microedition.lcdui.Graphics_Package_References.Graphics_Access_Array;
-   use type Graphics_Access_Array;
-   subtype Graphics_Access_Array_Access is javax.microedition.lcdui.Graphics_Package_References.Graphics_Access_Array_Access;
-   use type Graphics_Access_Array_Access;
-   subtype Graphics_Access_Array_Access_Array is javax.microedition.lcdui.Graphics_Package_References.Graphics_Access_Array_Access_Array;
-   use type Graphics_Access_Array_Access_Array;
-   subtype Graphics_Access_Array_Access_Array_Access is javax.microedition.lcdui.Graphics_Package_References.Graphics_Access_Array_Access_Array_Access;
-   use type Graphics_Access_Array_Access_Array_Access;
    subtype MyRandomFactory_Access is org.allbinary.game.rand.MyRandomFactory_Package_References.MyRandomFactory_Access;
    use type MyRandomFactory_Access;
    subtype MyRandomFactory_Access_Array is org.allbinary.game.rand.MyRandomFactory_Package_References.MyRandomFactory_Access_Array;
@@ -172,6 +161,7 @@ package org.allbinary.game.combat.damage.PtsDamageFloaters_Package is
    function Create (layerInterface_Param : access AllBinaryLayer_Package.AllBinaryLayer'Class) return PtsDamageFloaters_Access;
    procedure add (This : in out PtsDamageFloaters; damage : Integer);
    procedure paint (This : in out PtsDamageFloaters; graphics_Param : access Graphics_Package.Graphics'Class);
+   function getInstance return DamageFloaters_Access renames DamageFloaters_Package.getInstance;
 
 end org.allbinary.game.combat.damage.PtsDamageFloaters_Package;
 

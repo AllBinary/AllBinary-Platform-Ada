@@ -19,6 +19,12 @@ with org.allbinary.logic.math.BasicDecimal_Package_References;
 with org.allbinary.logic.string_Id.StringMaker_Package; use org.allbinary.logic.string_Id.StringMaker_Package;
 with org.allbinary.string_Id.CommonSeps_Package; use org.allbinary.string_Id.CommonSeps_Package;
 with org.allbinary.string_Id.CommonStrings_Package; use org.allbinary.string_Id.CommonStrings_Package;
+with org.allbinary.game.combat.weapon.SimpleWeaponProperties_Package; pragma Elaborate (org.allbinary.game.combat.weapon.SimpleWeaponProperties_Package);
+with org.allbinary.logic.communication.log.PreLogUtil_Package; pragma Elaborate (org.allbinary.logic.communication.log.PreLogUtil_Package);
+with org.allbinary.logic.math.BasicDecimal_Package; pragma Elaborate (org.allbinary.logic.math.BasicDecimal_Package);
+with org.allbinary.logic.string_Id.StringMaker_Package; pragma Elaborate (org.allbinary.logic.string_Id.StringMaker_Package);
+with org.allbinary.string_Id.CommonSeps_Package; pragma Elaborate (org.allbinary.string_Id.CommonSeps_Package);
+with org.allbinary.string_Id.CommonStrings_Package; pragma Elaborate (org.allbinary.string_Id.CommonStrings_Package);
 
 package body org.allbinary.game.combat.weapon.WeaponProperties_Package is
 
@@ -68,9 +74,9 @@ package body org.allbinary.game.combat.weapon.WeaponProperties_Package is
         WeaponProperties'Class (This).setDissipation (dissipation);
         WeaponProperties'Class (This).setSpeed (BasicDecimal_Package.Create (speed));
         if (Integer (dissipation)) /= (Integer (This.ZERO)) then
-            unscaledDamage := (This.speed.getUnscaled) * (Long_Long_Integer (damage));
-            scaledDissipation := (Integer (dissipation)) * (This.speed.getScaledFactorValue);
-            value := ((unscaledDamage) / (Long_Long_Integer (scaledDissipation)));
+            unscaledDamage := (This.speed.getUnscaled) * (Long_Long_Integer (Long_Long_Integer (damage)));
+            scaledDissipation := (Integer (Integer (dissipation))) * (This.speed.getScaledFactorValue);
+            value := ((unscaledDamage) / (Long_Long_Integer (Long_Long_Integer (scaledDissipation))));
             WeaponProperties'Class (This).setRange ((Integer (((value) * (9)))) / (10));
         end if;
    end Initialize;
@@ -115,7 +121,7 @@ package body org.allbinary.game.combat.weapon.WeaponProperties_Package is
 
    function getDamageI (This : in out WeaponProperties; range_Id : Integer) return Integer is
    begin
-        return (WeaponProperties'Class (This).getDamage) - (((((Integer (WeaponProperties'Class (This).getDissipation)) * (range_Id))) / (This.speed.getScaled)));
+        return (WeaponProperties'Class (This).getDamage) - (((((Integer (Integer (WeaponProperties'Class (This).getDissipation))) * (range_Id))) / (This.speed.getScaled)));
    end getDamageI;
 
    function toStringArray (This : in out WeaponProperties) return Unbounded_String_Array_Access is
@@ -154,12 +160,15 @@ package body org.allbinary.game.combat.weapon.WeaponProperties_Package is
    end getDamageI;
 
 begin
-   null;
-   NULL_WEAPON_PROPERTIES := WeaponProperties_Package.Create (0, 0, 0, 0, Short_Integer (0));
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.game.combat.weapon.WeaponProperties_Package");
+   NULL_WEAPON_PROPERTIES := WeaponProperties_Package.Create (0, 0, 0, 0, Java_To_Short (Long_Long_Integer (0)));
    messageSent := False;
    DAMAGE := To_Unbounded_String ("Damage: ");
    RANGE_Id := To_Unbounded_String ("Range: ");
    RELOAD := To_Unbounded_String ("Reload: ");
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.game.combat.weapon.WeaponProperties_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.game.combat.weapon.WeaponProperties_Package;
 
