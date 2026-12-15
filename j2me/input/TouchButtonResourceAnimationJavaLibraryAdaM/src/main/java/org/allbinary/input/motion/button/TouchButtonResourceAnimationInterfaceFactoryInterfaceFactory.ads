@@ -42,24 +42,13 @@ with Ada.Tags;
 with Ada.Text_IO;
 with AllBinary_Java; use AllBinary_Java;
 with org.allbinary.animation.resource.BaseResourceAnimationInterfaceFactoryInterfaceFactory_Package; use org.allbinary.animation.resource.BaseResourceAnimationInterfaceFactoryInterfaceFactory_Package;
-limited with org.allbinary.image.ImageCache_Package;
-with org.allbinary.image.ImageCache_Package_References;
+with org.allbinary.image.ImageCache_Package; use org.allbinary.image.ImageCache_Package;
 
 package org.allbinary.input.motion.button.TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory_Package is
 
    package BaseResourceAnimationInterfaceFactoryInterfaceFactory_Package renames Standard.org.allbinary.animation.resource.BaseResourceAnimationInterfaceFactoryInterfaceFactory_Package;
    package ImageCache_Package renames Standard.org.allbinary.image.ImageCache_Package;
    package Reference_Types is
-   subtype ImageCache_Access is org.allbinary.image.ImageCache_Package_References.ImageCache_Access;
-   use type ImageCache_Access;
-   subtype ImageCache_Access_Array is org.allbinary.image.ImageCache_Package_References.ImageCache_Access_Array;
-   use type ImageCache_Access_Array;
-   subtype ImageCache_Access_Array_Access is org.allbinary.image.ImageCache_Package_References.ImageCache_Access_Array_Access;
-   use type ImageCache_Access_Array_Access;
-   subtype ImageCache_Access_Array_Access_Array is org.allbinary.image.ImageCache_Package_References.ImageCache_Access_Array_Access_Array;
-   use type ImageCache_Access_Array_Access_Array;
-   subtype ImageCache_Access_Array_Access_Array_Access is org.allbinary.image.ImageCache_Package_References.ImageCache_Access_Array_Access_Array_Access;
-   use type ImageCache_Access_Array_Access_Array_Access;
    end Reference_Types;
    use Reference_Types;
 
