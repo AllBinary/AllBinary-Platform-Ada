@@ -19,8 +19,8 @@ with org.allbinary.time.TimeDelayHelper_Package; use org.allbinary.time.TimeDela
 with org.allbinary.time.TimeDelayHelper_Package_References;
 with org.allbinary.util.ABHashtable_Package; use org.allbinary.util.ABHashtable_Package;
 with org.allbinary.util.ABHashtable_Package_References;
-with org.allbinary.util.ABStack_Package;
-with org.allbinary.util.ABVector_Package;
+with org.allbinary.logic.StdUtil_Package; pragma Elaborate (org.allbinary.logic.StdUtil_Package);
+with org.allbinary.logic.math.SmallIntegerSingletonFactory_Package; pragma Elaborate (org.allbinary.logic.math.SmallIntegerSingletonFactory_Package);
 
 package body org.allbinary.game.ag.ai.InputProbability_Package is
 
@@ -102,8 +102,11 @@ package body org.allbinary.game.ag.ai.InputProbability_Package is
    end toHashtable;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.game.ag.ai.InputProbability_Package");
    INPUT_PROBABILITY := SmallIntegerSingletonFactory_Package.getInstance.getAt (0);
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.game.ag.ai.InputProbability_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.game.ag.ai.InputProbability_Package;
 
