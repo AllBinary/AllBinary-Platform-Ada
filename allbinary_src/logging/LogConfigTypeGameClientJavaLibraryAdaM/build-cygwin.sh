@@ -19,12 +19,39 @@ read -r -a compiler_flags <<< "$7"
 fail_on_error="$8"
 shift 8
 
+# Ada s30: the s25 resumable mode (was the scratch variant adaint/bcinc/build-cygwin-inc.sh, used for the SWT module whose
+# ~5000 units do not compile within one 55 minute part) is part of the one final script.
+# ADA_PERSIST_DIR=<dir outside target>: the object folder lives there, so "mvn clean" keeps it. Every pass chops all
+# sources into <dir>/new and generates the parent packages; when the chopped module and dependency units are byte
+# identical to the kept ones (diff -r), the kept split folders (with their old time stamps), the compiled objects of the
+# units whose compile finished with status 0 and the static initializer check folder (gnatmake objects) are reused, and
+# only units without a finished compile are compiled. Any difference moves the whole kept folder set to <dir>/trash_<time>
+# and the pass starts from nothing. Without ADA_PERSIST_DIR (every module build of the poms) nothing is kept or reused.
+persist_mode=false
+if [ -n "${ADA_PERSIST_DIR:-}" ]; then
+    persist_mode=true
+    object_dir="$(cygpath -u "$ADA_PERSIST_DIR")"
+fi
+
 split_dir="$object_dir/split"
 dependency_split_dir="$object_dir/split-dependencies"
 compiled_dir="$object_dir/compiled"
 
-rm -rf "$split_dir" "$dependency_split_dir" "$compiled_dir"
-mkdir -p "$split_dir" "$dependency_split_dir" "$compiled_dir" "$archive_dir" "$ada_output_dir"
+if [ "$persist_mode" = "true" ]; then
+    kept_split_dir="$split_dir"
+    kept_dependency_split_dir="$dependency_split_dir"
+    persist_trash="$object_dir/trash_$(date +%Y%m%d_%H%M%S)"
+    if [ -d "$object_dir/new" ]; then
+        mkdir -p "$persist_trash"
+        mv "$object_dir/new" "$persist_trash/new_old"
+    fi
+    split_dir="$object_dir/new/split"
+    dependency_split_dir="$object_dir/new/split-dependencies"
+    mkdir -p "$split_dir" "$dependency_split_dir" "$compiled_dir" "$archive_dir" "$ada_output_dir"
+else
+    rm -rf "$split_dir" "$dependency_split_dir" "$compiled_dir"
+    mkdir -p "$split_dir" "$dependency_split_dir" "$compiled_dir" "$archive_dir" "$ada_output_dir"
+fi
 
 failures=()
 
@@ -141,6 +168,56 @@ while IFS= read -r -d '' spec; do
     done
 done < <(find "$split_dir" "$dependency_split_dir" -type f -name '*.ads' -print0)
 
+persist_reuse=false
+declare -A persist_changed=()
+if [ "$persist_mode" = "true" ]; then
+    # s25b: body-only changes. When the dependency units are identical and the module differs only in existing .adb files
+    # (no spec changed, no unit added or removed), the changed bodies are copied over the kept ones (only they get a new time
+    # stamp, so gnatmake of the static initializer check recompiles only them) and only they are compiled again. Without
+    # cross-unit inlining (no -gnatn) a body change does not change any other unit's object.
+    persist_module_diff=""
+    persist_body_only=false
+    if [ -d "$kept_split_dir" ] && [ -d "$kept_dependency_split_dir" ] && diff -rq "$dependency_split_dir" "$kept_dependency_split_dir" > /dev/null 2>&1; then
+        persist_module_diff="$(diff -rq "$split_dir" "$kept_split_dir" 2>&1)"
+        persist_body_only=true
+        while IFS= read -r persist_line; do
+            [ -z "$persist_line" ] && continue
+            case "$persist_line" in
+                "Files "*".adb and "*".adb differ") ;;
+                *) persist_body_only=false ;;
+            esac
+        done <<< "$persist_module_diff"
+    fi
+    if [ "$persist_body_only" = "true" ]; then
+        persist_reuse=true
+        persist_count=0
+        while IFS= read -r persist_line; do
+            [ -z "$persist_line" ] && continue
+            persist_new="${persist_line#Files }"
+            persist_new="${persist_new%% and *}"
+            persist_name="$(basename "$persist_new")"
+            cp "$persist_new" "$kept_split_dir/$persist_name"
+            persist_changed["$kept_split_dir/$persist_name"]=1
+            persist_count=$((persist_count + 1))
+        done <<< "$persist_module_diff"
+        mkdir -p "$persist_trash"
+        mv "$object_dir/new" "$persist_trash/new_compared"
+        echo "Ada incremental: dependency units and specs identical, ${persist_count} changed bodies copied, reusing $object_dir"
+    else
+        mkdir -p "$persist_trash"
+        for kept in split split-dependencies compiled compile-logs static-initializer-check; do
+            [ -e "$object_dir/$kept" ] && mv "$object_dir/$kept" "$persist_trash/$kept"
+        done
+        mv "$split_dir" "$kept_split_dir"
+        mv "$dependency_split_dir" "$kept_dependency_split_dir"
+        mv "$object_dir/new" "$persist_trash/new_empty"
+        mkdir -p "$compiled_dir"
+        echo "Ada incremental: new or changed units, starting from nothing (old folders in $persist_trash)"
+    fi
+    split_dir="$kept_split_dir"
+    dependency_split_dir="$kept_dependency_split_dir"
+fi
+
 # Compile the body when it exists otherwise the spec. The units only read the split specs, so they are compiled in
 # parallel (ADA_COMPILE_JOBS, default the processor count up to 8; 1 compiles one at a time). Each compile's messages are
 # kept and shown in the unit order afterwards, and objects/failures are recorded in that order, as the serial loop did.
@@ -164,10 +241,17 @@ compile_jobs="${ADA_COMPILE_JOBS:-$(nproc 2> /dev/null || echo 1)}"
 [ "$compile_jobs" -gt 8 ] 2> /dev/null && compile_jobs=8
 [ "$compile_jobs" -ge 1 ] 2> /dev/null || compile_jobs=1
 compile_log_dir="$object_dir/compile-logs"
-rm -rf "$compile_log_dir"
+if [ "$persist_mode" != "true" ]; then
+    rm -rf "$compile_log_dir"
+fi
 mkdir -p "$compile_log_dir"
 running=0
+reused_units=0
 for index in "${!units[@]}"; do
+    if [ "$persist_reuse" = "true" ] && [ -z "${persist_changed[${units[$index]}]:-}" ] && [ "$(cat "$compile_log_dir/$index.status" 2> /dev/null)" = "0" ] && [ -f "$compiled_dir/$(basename "${units[$index]%.*}").o" ]; then
+        reused_units=$((reused_units + 1))
+        continue
+    fi
     (cd "$compiled_dir" && gcc -c "$ada_standard" "${compiler_flags[@]}" -I"$split_dir" -I"$dependency_split_dir" "${units[$index]}" > "$compile_log_dir/$index.log" 2>&1; echo $? > "$compile_log_dir/$index.status") &
     running=$((running + 1))
     if [ "$running" -ge "$compile_jobs" ]; then
@@ -176,6 +260,7 @@ for index in "${!units[@]}"; do
     fi
 done
 wait
+[ "$persist_mode" = "true" ] && echo "Ada incremental: ${reused_units} of ${#units[@]} units reused from an earlier pass"
 
 objects=()
 for index in "${!units[@]}"; do
@@ -203,8 +288,13 @@ cp "$split_dir"/. "$ada_output_dir"/ -R
 # so every static initializer of the module executes. An exception one leaves is reported on standard error and counted;
 # like Java's ExceptionInInitializerError it does not stop the others. The build fails when the program does not build,
 # crashes, hangs (ADA_STATIC_INITIALIZER_TIMEOUT seconds, default 300) or does not print its final count line.
-# ADA_STATIC_INITIALIZER_CHECK=false skips it.
-if [ "${ADA_STATIC_INITIALIZER_CHECK:-true}" = "true" ] && [ "${#failures[@]}" -eq 0 ]; then
+# Ada s30: each generation of the check program gets a new random key that only its main subprogram prints, after every
+# initializer ran. The run is done once (no retry); its standard output, CR stripped, must END with exactly the two lines
+# "Ada static initializers run: N (K left an exception)" and "Ada static initializer check key: <key>", and it must exit 0.
+# So an initializer that exits the program (even with status 0), prints a count line of its own, crashes or hangs fails the
+# module. A dependency closure that can not be linked (some initializers could not run) also fails the module now; the
+# check can not be switched off.
+if [ "${#failures[@]}" -eq 0 ]; then
     static_units=()
     while IFS= read -r -d '' body; do
         if grep -q 'AllBinary_Java.Java_Static_Initializer_Run (' "$body"; then
@@ -215,18 +305,31 @@ if [ "${ADA_STATIC_INITIALIZER_CHECK:-true}" = "true" ] && [ "${#failures[@]}" -
     done < <(find "$split_dir" -type f -name '*.adb' -print0 | sort -z)
     if [ "${#static_units[@]}" -gt 0 ]; then
         static_dir="$object_dir/static-initializer-check"
+        # Ada s30: every generation writes a new main with a new key; the Maven build runs clean first, so the check folder
+        # starts empty (gnatmake rebuilds the main because its source changed in any case)
         mkdir -p "$static_dir"
+        static_key="$(od -An -N16 -tx1 /dev/urandom 2> /dev/null | tr -d ' \n')"
+        if [ "${#static_key}" -ne 32 ]; then
+            failures+=("static initializer check: no random key (od /dev/urandom)")
+            static_key="none"
+        fi
         {
             for static_unit in "${static_units[@]}"; do
                 echo "with $static_unit;"
             done
             echo "with AllBinary_Java;"
+            echo "with Ada.Strings;"
+            echo "with Ada.Strings.Fixed;"
             echo "with Ada.Text_IO;"
             echo "with GNAT.OS_Lib;"
             echo "--  Generated by build-cygwin.sh: elaborating the withed packages runs their Java static initializers"
             echo "procedure Ada_Static_Initializer_Check is"
+            echo "   Run_Count : constant Natural := AllBinary_Java.Java_Static_Initializers_Run;"
+            echo "   Failed_Count : constant Natural := AllBinary_Java.Java_Static_Initializers_Failed;"
             echo "begin"
-            echo "   Ada.Text_IO.Put_Line (\"Ada static initializers run:\" & Natural'Image (AllBinary_Java.Java_Static_Initializers_Run) & \" (closure; ${#static_units[@]} classes of this module withed,\" & Natural'Image (AllBinary_Java.Java_Static_Initializers_Failed) & \" left an exception)\");"
+            echo "   Ada.Text_IO.Put_Line (\"Ada static initializer check: ${#static_units[@]} classes of this module withed, the count is the closure\");"
+            echo "   Ada.Text_IO.Put_Line (\"Ada static initializers run: \" & Ada.Strings.Fixed.Trim (Natural'Image (Run_Count), Ada.Strings.Left) & \" (\" & Ada.Strings.Fixed.Trim (Natural'Image (Failed_Count), Ada.Strings.Left) & \" left an exception)\");"
+            echo "   Ada.Text_IO.Put_Line (\"Ada static initializer check key: $static_key\");"
             echo "   Ada.Text_IO.Flush;"
             echo "   --  Threads a static initializer started are not waited for"
             echo "   GNAT.OS_Lib.OS_Exit (0);"
@@ -242,11 +345,11 @@ if [ "${ADA_STATIC_INITIALIZER_CHECK:-true}" = "true" ] && [ "${#failures[@]}" -
             (cd "$static_dir" && gnatmake -q -j"$compile_jobs" "$ada_standard" -gnatE -gnatws -I"$split_dir" -I"$dependency_split_dir" ada_static_initializer_check.adb > "$static_dir/gnatmake-parallel.log" 2>&1) && return 0
             local static_tries=0 static_spec static_body
             while [ "$static_tries" -lt 300 ]; do
-                (cd "$static_dir" && gnatmake -q "$ada_standard" -gnatE -gnatws -I"$split_dir" -I"$dependency_split_dir" ada_static_initializer_check.adb > "$static_dir/gnatmake.log" 2>&1) && return 0
+                # Ada s29: the retries also run with -j (a serial retry over a ~1800 unit closure took > 30 min, DamageGame)
+                (cd "$static_dir" && gnatmake -q -j"$compile_jobs" "$ada_standard" -gnatE -gnatws -I"$split_dir" -I"$dependency_split_dir" ada_static_initializer_check.adb > "$static_dir/gnatmake.log" 2>&1) && return 0
                 static_spec="$(grep -m 1 -oE 'cannot generate code for file [^ ]+\.ads' "$static_dir/gnatmake.log")"
                 static_spec="${static_spec##* }"
                 [ -n "$static_spec" ] || return 1
-                [ -f "$static_dir/${static_spec%.ads}.ali" ] && return 1
                 static_body="${static_spec%.ads}.adb"
                 if [ -f "$split_dir/$static_body" ]; then
                     static_body="$split_dir/$static_body"
@@ -255,6 +358,9 @@ if [ "${ADA_STATIC_INITIALIZER_CHECK:-true}" = "true" ] && [ "${#failures[@]}" -
                 else
                     return 1
                 fi
+                # Ada s29: under -j gnatmake can leave its own ALI of the body and still stop on the spec, so the old
+                # "ALI exists = give up" guard is now "this body was already compiled here once = give up"
+                [ -f "$static_dir/limited-with-bodies.txt" ] && grep -qxF "$static_body" "$static_dir/limited-with-bodies.txt" && return 1
                 (cd "$static_dir" && gcc -c "$ada_standard" -gnatE -gnatws -I"$split_dir" -I"$dependency_split_dir" -I- "$static_body" >> "$static_dir/gnatmake.log" 2>&1) || return 1
                 echo "$static_body" >> "$static_dir/limited-with-bodies.txt"
                 static_tries=$((static_tries + 1))
@@ -270,7 +376,9 @@ if [ "${ADA_STATIC_INITIALIZER_CHECK:-true}" = "true" ] && [ "${#failures[@]}" -
             # same way. Any other error fails the build.
             static_missing="$( (grep -oE 'error: file "[^"]+" not found' "$static_dir/gnatmake.log"; grep -oE 'cannot generate code for file [^ ]+' "$static_dir/gnatmake.log") | sort -u | tr '\n' ' ')"
             if [ -n "$static_missing" ] && ! grep -E ': error: ' "$static_dir/gnatmake.log" | grep -vE 'error: file "[^"]+" not found' | grep -vq '" depends on "'; then
-                echo "Ada static initializers SKIPPED: the dependency closure is incomplete: $static_missing"
+                # Ada s30: not every static initializer can run, so the module fails (was: reported as SKIPPED)
+                echo "Ada static initializers FAILED: the dependency closure is incomplete: $static_missing" >&2
+                failures+=("static initializer check: the dependency closure is incomplete: $static_missing")
             else
                 failures+=("static initializer check: gnatmake failed (see $static_dir/gnatmake.log)")
             fi
@@ -279,8 +387,16 @@ if [ "${ADA_STATIC_INITIALIZER_CHECK:-true}" = "true" ] && [ "${#failures[@]}" -
             static_status=$?
             [ -s "$static_dir/stderr.log" ] && cat "$static_dir/stderr.log" >&2
             echo "$static_output"
-            if [ "$static_status" -ne 0 ] || ! printf '%s\n' "$static_output" | grep -q '^Ada static initializers run:'; then
-                failures+=("static initializer check: exit status $static_status without the final count line")
+            # Ada s30: CR stripped, the last two lines must be exactly the count line and this generation's key line
+            static_lines="$(printf '%s\n' "$static_output" | tr -d '\r')"
+            static_count_line="$(printf '%s\n' "$static_lines" | tail -n 2 | head -n 1)"
+            static_key_line="$(printf '%s\n' "$static_lines" | tail -n 1)"
+            if [ "$static_status" -ne 0 ]; then
+                failures+=("static initializer check: exit status $static_status")
+            elif [ "$static_key_line" != "Ada static initializer check key: $static_key" ]; then
+                failures+=("static initializer check: the last line is not this generation's key line (an initializer exited, crashed or printed after the main)")
+            elif ! printf '%s\n' "$static_count_line" | grep -qxE 'Ada static initializers run: [0-9]+ \([0-9]+ left an exception\)'; then
+                failures+=("static initializer check: the line before the key line is not the count line")
             fi
         fi
     else
