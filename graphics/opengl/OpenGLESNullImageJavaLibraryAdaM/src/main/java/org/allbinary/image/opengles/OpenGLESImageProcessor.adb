@@ -18,16 +18,16 @@ with javax.microedition.khronos.opengles.GL10_Package_References;
 
 package body org.allbinary.image.opengles.OpenGLESImageProcessor_Package is
 
-   subtype GL10_Access is javax.microedition.khronos.opengles.GL10_Package_References.GL10_Access;
-   function "=" (Left, Right : GL10_Access) return Boolean renames javax.microedition.khronos.opengles.GL10_Package_References."=";
-   subtype GL10_Access_Array is javax.microedition.khronos.opengles.GL10_Package_References.GL10_Access_Array;
-   function "=" (Left, Right : GL10_Access_Array) return Boolean renames javax.microedition.khronos.opengles.GL10_Package_References."=";
-   subtype GL10_Access_Array_Access is javax.microedition.khronos.opengles.GL10_Package_References.GL10_Access_Array_Access;
-   function "=" (Left, Right : GL10_Access_Array_Access) return Boolean renames javax.microedition.khronos.opengles.GL10_Package_References."=";
-   subtype GL10_Access_Array_Access_Array is javax.microedition.khronos.opengles.GL10_Package_References.GL10_Access_Array_Access_Array;
-   function "=" (Left, Right : GL10_Access_Array_Access_Array) return Boolean renames javax.microedition.khronos.opengles.GL10_Package_References."=";
-   subtype GL10_Access_Array_Access_Array_Access is javax.microedition.khronos.opengles.GL10_Package_References.GL10_Access_Array_Access_Array_Access;
-   function "=" (Left, Right : GL10_Access_Array_Access_Array_Access) return Boolean renames javax.microedition.khronos.opengles.GL10_Package_References."=";
+   subtype GL10_Access is Standard.javax.microedition.khronos.opengles.GL10_Package_References.GL10_Access;
+   function "=" (Left, Right : GL10_Access) return Boolean renames Standard.javax.microedition.khronos.opengles.GL10_Package_References."=";
+   subtype GL10_Access_Array is Standard.javax.microedition.khronos.opengles.GL10_Package_References.GL10_Access_Array;
+   function "=" (Left, Right : GL10_Access_Array) return Boolean renames Standard.javax.microedition.khronos.opengles.GL10_Package_References."=";
+   subtype GL10_Access_Array_Access is Standard.javax.microedition.khronos.opengles.GL10_Package_References.GL10_Access_Array_Access;
+   function "=" (Left, Right : GL10_Access_Array_Access) return Boolean renames Standard.javax.microedition.khronos.opengles.GL10_Package_References."=";
+   subtype GL10_Access_Array_Access_Array is Standard.javax.microedition.khronos.opengles.GL10_Package_References.GL10_Access_Array_Access_Array;
+   function "=" (Left, Right : GL10_Access_Array_Access_Array) return Boolean renames Standard.javax.microedition.khronos.opengles.GL10_Package_References."=";
+   subtype GL10_Access_Array_Access_Array_Access is Standard.javax.microedition.khronos.opengles.GL10_Package_References.GL10_Access_Array_Access_Array_Access;
+   function "=" (Left, Right : GL10_Access_Array_Access_Array_Access) return Boolean renames Standard.javax.microedition.khronos.opengles.GL10_Package_References."=";
    procedure Initialize_Fields (This : in out OpenGLESImageProcessor'Class) is
    begin
       null;
@@ -76,8 +76,11 @@ package body org.allbinary.image.opengles.OpenGLESImageProcessor_Package is
    end colorMask;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.image.opengles.OpenGLESImageProcessor_Package");
    instance := OpenGLESImageProcessor_Package.Create;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.image.opengles.OpenGLESImageProcessor_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.image.opengles.OpenGLESImageProcessor_Package;
 

@@ -20,37 +20,23 @@ with org.allbinary.string_Id.CommonStrings_Package_References;
 with org.eclipse.swt.graphics.Resource_Package; use org.eclipse.swt.graphics.Resource_Package;
 with org.eclipse.swt.graphics.Resource_Package_References;
 with org.microemu.device.swt.SwtMutableImage_Package; use org.microemu.device.swt.SwtMutableImage_Package;
-with org.eclipse.swt.graphics.Color_Package;
-with org.eclipse.swt.graphics.Device_Package;
-with org.eclipse.swt.graphics.Drawable_Package;
-with org.eclipse.swt.graphics.Font_Package;
-with javax.microedition.lcdui.Font_Package;
-with org.eclipse.swt.graphics.FontMetrics_Package;
-with org.eclipse.swt.graphics.GC_Package;
-with javax.microedition.lcdui.Graphics_Package;
 with org.eclipse.swt.graphics.ImageData_Package;
 with org.microemu.device.MutableImage_Package;
-with org.eclipse.swt.graphics.PaletteData_Package;
-with org.eclipse.swt.graphics.Point_Package;
-with javax.microedition.lcdui.PostLoadImageProcessor_Package;
-with org.eclipse.swt.graphics.RGB_Package;
-with org.eclipse.swt.graphics.RGBA_Package;
-with org.eclipse.swt.graphics.Rectangle_Package;
-with org.eclipse.swt.graphics.Transform_Package;
+with org.allbinary.string_Id.CommonStrings_Package; pragma Elaborate (org.allbinary.string_Id.CommonStrings_Package);
 
 package body org.allbinary.DisposalUtil_Package is
 
    package SwtMutableImage_Package renames Standard.org.microemu.device.swt.SwtMutableImage_Package;
-   subtype Image_Access is javax.microedition.lcdui.Image_Package_References.Image_Access;
-   function "=" (Left, Right : Image_Access) return Boolean renames javax.microedition.lcdui.Image_Package_References."=";
-   subtype Image_Access_Array is javax.microedition.lcdui.Image_Package_References.Image_Access_Array;
-   function "=" (Left, Right : Image_Access_Array) return Boolean renames javax.microedition.lcdui.Image_Package_References."=";
-   subtype Image_Access_Array_Access is javax.microedition.lcdui.Image_Package_References.Image_Access_Array_Access;
-   function "=" (Left, Right : Image_Access_Array_Access) return Boolean renames javax.microedition.lcdui.Image_Package_References."=";
-   subtype Image_Access_Array_Access_Array is javax.microedition.lcdui.Image_Package_References.Image_Access_Array_Access_Array;
-   function "=" (Left, Right : Image_Access_Array_Access_Array) return Boolean renames javax.microedition.lcdui.Image_Package_References."=";
-   subtype Image_Access_Array_Access_Array_Access is javax.microedition.lcdui.Image_Package_References.Image_Access_Array_Access_Array_Access;
-   function "=" (Left, Right : Image_Access_Array_Access_Array_Access) return Boolean renames javax.microedition.lcdui.Image_Package_References."=";
+   subtype Image_Access is Standard.javax.microedition.lcdui.Image_Package_References.Image_Access;
+   function "=" (Left, Right : Image_Access) return Boolean renames Standard.javax.microedition.lcdui.Image_Package_References."=";
+   subtype Image_Access_Array is Standard.javax.microedition.lcdui.Image_Package_References.Image_Access_Array;
+   function "=" (Left, Right : Image_Access_Array) return Boolean renames Standard.javax.microedition.lcdui.Image_Package_References."=";
+   subtype Image_Access_Array_Access is Standard.javax.microedition.lcdui.Image_Package_References.Image_Access_Array_Access;
+   function "=" (Left, Right : Image_Access_Array_Access) return Boolean renames Standard.javax.microedition.lcdui.Image_Package_References."=";
+   subtype Image_Access_Array_Access_Array is Standard.javax.microedition.lcdui.Image_Package_References.Image_Access_Array_Access_Array;
+   function "=" (Left, Right : Image_Access_Array_Access_Array) return Boolean renames Standard.javax.microedition.lcdui.Image_Package_References."=";
+   subtype Image_Access_Array_Access_Array_Access is Standard.javax.microedition.lcdui.Image_Package_References.Image_Access_Array_Access_Array_Access;
+   function "=" (Left, Right : Image_Access_Array_Access_Array_Access) return Boolean renames Standard.javax.microedition.lcdui.Image_Package_References."=";
    subtype CommonStrings_Access is org.allbinary.string_Id.CommonStrings_Package_References.CommonStrings_Access;
    function "=" (Left, Right : CommonStrings_Access) return Boolean renames org.allbinary.string_Id.CommonStrings_Package_References."=";
    subtype CommonStrings_Access_Array is org.allbinary.string_Id.CommonStrings_Package_References.CommonStrings_Access_Array;
@@ -120,8 +106,11 @@ package body org.allbinary.DisposalUtil_Package is
    end disposeResource;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.DisposalUtil_Package");
    instance := DisposalUtil_Package.Create;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.DisposalUtil_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.DisposalUtil_Package;
 

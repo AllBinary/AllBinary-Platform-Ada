@@ -14,7 +14,6 @@
 
 
 with javax.microedition.khronos.opengles.GL_Package; use javax.microedition.khronos.opengles.GL_Package;
-with javax.microedition.khronos.opengles.GL_Package_References;
 with javax.microedition.khronos.opengles.GL10_Package; use javax.microedition.khronos.opengles.GL10_Package;
 with javax.microedition.khronos.opengles.GL10_Package_References;
 with javax.microedition.lcdui.Image_Package; use javax.microedition.lcdui.Image_Package;
@@ -36,40 +35,34 @@ with org.allbinary.image.opengles.OpenGLESImageProcessor_Package; use org.allbin
 with org.allbinary.image.opengles.OpenGLESImageProcessor_Package_References;
 with org.allbinary.image.opengles.OpenGLESImageTranslate_Package; use org.allbinary.image.opengles.OpenGLESImageTranslate_Package;
 with org.allbinary.image.opengles.OpenGLESImageTranslate_Package_References;
-with org.allbinary.util.ArrayUtil_Package;
 with org.allbinary.util.BasicArrayListS_Package;
-with org.allbinary.graphics.color.BasicColor_Package;
-with javax.microedition.lcdui.Font_Package;
-with javax.microedition.lcdui.Graphics_Package;
-with org.allbinary.logic.math.MathUtil_Package;
 with org.allbinary.image.opengles.OpenGLESImageProcessor_Package;
 with org.allbinary.image.opengles.OpenGLESImageProperties_Package;
 with org.allbinary.image.opengles.OpenGLESImageTranslate_Package;
+with javax.microedition.lcdui.Image_Package; pragma Elaborate (javax.microedition.lcdui.Image_Package);
+with javax.microedition.lcdui.NullImage_Package; pragma Elaborate (javax.microedition.lcdui.NullImage_Package);
+with org.allbinary.image.opengles.OpenGLESImageProcessor_Package; pragma Elaborate (org.allbinary.image.opengles.OpenGLESImageProcessor_Package);
+with org.allbinary.image.opengles.OpenGLESImageProperties_Package; pragma Elaborate (org.allbinary.image.opengles.OpenGLESImageProperties_Package);
+with org.allbinary.image.opengles.OpenGLESImageTranslate_Package; pragma Elaborate (org.allbinary.image.opengles.OpenGLESImageTranslate_Package);
+with org.allbinary.platform.graphics.PlatformBitmapBaseFactory_Package; pragma Elaborate (org.allbinary.platform.graphics.PlatformBitmapBaseFactory_Package);
+with org.allbinary.platform.opengles.PlatformTextureBaseFactory_Package; pragma Elaborate (org.allbinary.platform.opengles.PlatformTextureBaseFactory_Package);
+with org.allbinary.string_Id.CommonStrings_Package; pragma Elaborate (org.allbinary.string_Id.CommonStrings_Package);
+with org.allbinary.util.BasicArrayListD_Package; pragma Elaborate (org.allbinary.util.BasicArrayListD_Package);
 
 package body org.allbinary.image.opengles.OpenGLESImage_Package is
 
    package NullImage_Package renames Standard.javax.microedition.lcdui.NullImage_Package;
    package BasicArrayListD_Package renames Standard.org.allbinary.util.BasicArrayListD_Package;
-   subtype GL_Access is javax.microedition.khronos.opengles.GL_Package_References.GL_Access;
-   function "=" (Left, Right : GL_Access) return Boolean renames javax.microedition.khronos.opengles.GL_Package_References."=";
-   subtype GL_Access_Array is javax.microedition.khronos.opengles.GL_Package_References.GL_Access_Array;
-   function "=" (Left, Right : GL_Access_Array) return Boolean renames javax.microedition.khronos.opengles.GL_Package_References."=";
-   subtype GL_Access_Array_Access is javax.microedition.khronos.opengles.GL_Package_References.GL_Access_Array_Access;
-   function "=" (Left, Right : GL_Access_Array_Access) return Boolean renames javax.microedition.khronos.opengles.GL_Package_References."=";
-   subtype GL_Access_Array_Access_Array is javax.microedition.khronos.opengles.GL_Package_References.GL_Access_Array_Access_Array;
-   function "=" (Left, Right : GL_Access_Array_Access_Array) return Boolean renames javax.microedition.khronos.opengles.GL_Package_References."=";
-   subtype GL_Access_Array_Access_Array_Access is javax.microedition.khronos.opengles.GL_Package_References.GL_Access_Array_Access_Array_Access;
-   function "=" (Left, Right : GL_Access_Array_Access_Array_Access) return Boolean renames javax.microedition.khronos.opengles.GL_Package_References."=";
-   subtype GL10_Access is javax.microedition.khronos.opengles.GL10_Package_References.GL10_Access;
-   function "=" (Left, Right : GL10_Access) return Boolean renames javax.microedition.khronos.opengles.GL10_Package_References."=";
-   subtype GL10_Access_Array is javax.microedition.khronos.opengles.GL10_Package_References.GL10_Access_Array;
-   function "=" (Left, Right : GL10_Access_Array) return Boolean renames javax.microedition.khronos.opengles.GL10_Package_References."=";
-   subtype GL10_Access_Array_Access is javax.microedition.khronos.opengles.GL10_Package_References.GL10_Access_Array_Access;
-   function "=" (Left, Right : GL10_Access_Array_Access) return Boolean renames javax.microedition.khronos.opengles.GL10_Package_References."=";
-   subtype GL10_Access_Array_Access_Array is javax.microedition.khronos.opengles.GL10_Package_References.GL10_Access_Array_Access_Array;
-   function "=" (Left, Right : GL10_Access_Array_Access_Array) return Boolean renames javax.microedition.khronos.opengles.GL10_Package_References."=";
-   subtype GL10_Access_Array_Access_Array_Access is javax.microedition.khronos.opengles.GL10_Package_References.GL10_Access_Array_Access_Array_Access;
-   function "=" (Left, Right : GL10_Access_Array_Access_Array_Access) return Boolean renames javax.microedition.khronos.opengles.GL10_Package_References."=";
+   subtype GL10_Access is Standard.javax.microedition.khronos.opengles.GL10_Package_References.GL10_Access;
+   function "=" (Left, Right : GL10_Access) return Boolean renames Standard.javax.microedition.khronos.opengles.GL10_Package_References."=";
+   subtype GL10_Access_Array is Standard.javax.microedition.khronos.opengles.GL10_Package_References.GL10_Access_Array;
+   function "=" (Left, Right : GL10_Access_Array) return Boolean renames Standard.javax.microedition.khronos.opengles.GL10_Package_References."=";
+   subtype GL10_Access_Array_Access is Standard.javax.microedition.khronos.opengles.GL10_Package_References.GL10_Access_Array_Access;
+   function "=" (Left, Right : GL10_Access_Array_Access) return Boolean renames Standard.javax.microedition.khronos.opengles.GL10_Package_References."=";
+   subtype GL10_Access_Array_Access_Array is Standard.javax.microedition.khronos.opengles.GL10_Package_References.GL10_Access_Array_Access_Array;
+   function "=" (Left, Right : GL10_Access_Array_Access_Array) return Boolean renames Standard.javax.microedition.khronos.opengles.GL10_Package_References."=";
+   subtype GL10_Access_Array_Access_Array_Access is Standard.javax.microedition.khronos.opengles.GL10_Package_References.GL10_Access_Array_Access_Array_Access;
+   function "=" (Left, Right : GL10_Access_Array_Access_Array_Access) return Boolean renames Standard.javax.microedition.khronos.opengles.GL10_Package_References."=";
    subtype PlatformBitmapBase_Access is org.allbinary.platform.graphics.PlatformBitmapBase_Package_References.PlatformBitmapBase_Access;
    function "=" (Left, Right : PlatformBitmapBase_Access) return Boolean renames org.allbinary.platform.graphics.PlatformBitmapBase_Package_References."=";
    subtype PlatformBitmapBase_Access_Array is org.allbinary.platform.graphics.PlatformBitmapBase_Package_References.PlatformBitmapBase_Access_Array;
@@ -218,10 +211,13 @@ package body org.allbinary.image.opengles.OpenGLESImage_Package is
    end initTexture;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.image.opengles.OpenGLESImage_Package");
    NULL_OPENGL_IMAGE := OpenGLESImage_Package.Create (NullImage_Package.NULL_IMAGE, PlatformBitmapBaseFactory_Package.NULL_PLATFORM_BITMAP_BASE_FACTORY, PlatformTextureBaseFactory_Package.NULL_PLATFORM_TEXTURE_BASE_FACTORY);
    texture2dList := BasicArrayList_Access (BasicArrayListD_Package.Create);
    
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.image.opengles.OpenGLESImage_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.image.opengles.OpenGLESImage_Package;
 

@@ -36,8 +36,11 @@ package body org.allbinary.game.ag.vector.MineVectorData_Package is
    end Create;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.game.ag.vector.MineVectorData_Package");
    points := new Integer_Array_Access_Array_Access_Array'(0 => new Integer_Array_Access_Array'(new Integer_Array'(10, 5), new Integer_Array'(2, 6), new Integer_Array'(1000, 1000), new Integer_Array'(2, 2), new Integer_Array'(10, 9), new Integer_Array'(1000, 1000), new Integer_Array'(10, 2), new Integer_Array'(2, 9), new Integer_Array'(1000, 1000), new Integer_Array'(2, 5), new Integer_Array'(10, 6), new Integer_Array'(1000, 1000), new Integer_Array'(7, 9), new Integer_Array'(5, 2), new Integer_Array'(1000, 1000), new Integer_Array'(7, 2), new Integer_Array'(5, 9), new Integer_Array'(1000, 1000)));
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.game.ag.vector.MineVectorData_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.game.ag.vector.MineVectorData_Package;
 

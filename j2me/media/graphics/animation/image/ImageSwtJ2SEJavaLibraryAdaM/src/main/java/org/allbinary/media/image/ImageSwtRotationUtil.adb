@@ -29,62 +29,30 @@ with org.eclipse.swt.graphics.Image_Package; use org.eclipse.swt.graphics.Image_
 with org.eclipse.swt.graphics.Image_Package_References;
 with org.allbinary.media.image.ImageUtil_Package; use org.allbinary.media.image.ImageUtil_Package;
 with org.allbinary.media.image.ImageUtil_Package_References;
-with org.allbinary.util.ABHashtable_Package;
-with org.allbinary.util.ArrayUtil_Package;
-with org.allbinary.util.BasicArrayList_Package;
-with org.eclipse.swt.widgets.Button_Package;
 with org.eclipse.swt.widgets.Canvas_Package;
-with org.eclipse.swt.graphics.Color_Package;
 with org.allbinary.string_Id.CommonSeps_Package;
 with org.eclipse.swt.widgets.Composite_Package;
 with org.eclipse.swt.widgets.Control_Package;
-with org.eclipse.swt.widgets.Decorations_Package;
 with org.eclipse.swt.graphics.Device_Package;
-with org.eclipse.swt.widgets.Display_Package;
-with org.eclipse.swt.events.DragDetectEvent_Package;
-with org.eclipse.swt.events.DragDetectListener_Package;
 with org.eclipse.swt.graphics.Drawable_Package;
-with org.eclipse.swt.widgets.Event_Package;
-with org.allbinary.logic.java.exception_Id.ExceptionUtil_Package;
 with org.allbinary.game.configuration.feature.Feature_Package;
-with org.eclipse.swt.graphics.Font_Package;
-with org.eclipse.swt.graphics.FontMetrics_Package;
-with org.allbinary.game.configuration.feature.GameFeature_Package;
 with org.allbinary.media.image.ImageUtil_Package;
-with org.eclipse.swt.events.KeyEvent_Package;
-with org.eclipse.swt.events.KeyListener_Package;
-with org.eclipse.swt.widgets.Layout_Package;
-with org.eclipse.swt.widgets.Listener_Package;
-with org.allbinary.logic.communication.log.Log_Package;
-with org.allbinary.logic.communication.log.LogFormatUtil_Package;
-with org.allbinary.logic.math.MathUtil_Package;
-with org.eclipse.swt.widgets.Menu_Package;
-with org.eclipse.swt.events.MouseEvent_Package;
-with org.eclipse.swt.events.MouseListener_Package;
-with org.eclipse.swt.events.MouseMoveListener_Package;
-with org.eclipse.swt.events.MouseWheelListener_Package;
-with org.allbinary.logic.NullUtil_Package;
 with org.eclipse.swt.events.PaintEvent_Package;
 with org.eclipse.swt.events.PaintListener_Package;
-with org.eclipse.swt.graphics.PaletteData_Package;
 with org.eclipse.swt.graphics.Point_Package;
-with org.eclipse.swt.graphics.RGB_Package;
-with org.eclipse.swt.graphics.RGBA_Package;
 with org.eclipse.swt.graphics.Rectangle_Package;
 with org.eclipse.swt.graphics.Resource_Package;
 with org.eclipse.swt.internal.SWTEventObject_Package;
 with org.eclipse.swt.widgets.Scrollable_Package;
-with org.eclipse.swt.events.SelectionEvent_Package;
-with org.eclipse.swt.events.SelectionListener_Package;
-with org.eclipse.swt.widgets.Shell_Package;
-with org.eclipse.swt.events.ShellEvent_Package;
-with org.eclipse.swt.events.ShellListener_Package;
-with org.allbinary.logic.string_Id.StringMaker_Package;
-with org.allbinary.logic.string_Id.StringUtil_Package;
-with org.allbinary.time.TimeStampUtil_Package;
-with org.eclipse.swt.graphics.Transform_Package;
 with org.eclipse.swt.events.TypedEvent_Package;
 with org.eclipse.swt.widgets.Widget_Package;
+with org.allbinary.game.configuration.feature.Features_Package; pragma Elaborate (org.allbinary.game.configuration.feature.Features_Package);
+with org.allbinary.game.configuration.feature.GameFeatureFactory_Package; pragma Elaborate (org.allbinary.game.configuration.feature.GameFeatureFactory_Package);
+with org.allbinary.logic.communication.log.LogUtil_Package; pragma Elaborate (org.allbinary.logic.communication.log.LogUtil_Package);
+with org.allbinary.media.image.ImageUtil_Package; pragma Elaborate (org.allbinary.media.image.ImageUtil_Package);
+with org.allbinary.string_Id.CommonStrings_Package; pragma Elaborate (org.allbinary.string_Id.CommonStrings_Package);
+with org.eclipse.swt.SWT_Package; pragma Elaborate (org.eclipse.swt.SWT_Package);
+with org.eclipse.swt.graphics.GC_Package; pragma Elaborate (org.eclipse.swt.graphics.GC_Package);
 
 package body org.allbinary.media.image.ImageSwtRotationUtil_Package is
 
@@ -334,8 +302,11 @@ package body org.allbinary.media.image.ImageSwtRotationUtil_Package is
    end createSpriteImage;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.media.image.ImageSwtRotationUtil_Package");
    instance := ImageSwtRotationUtil_Package.Create;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.media.image.ImageSwtRotationUtil_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.media.image.ImageSwtRotationUtil_Package;
 

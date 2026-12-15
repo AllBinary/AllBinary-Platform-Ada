@@ -39,125 +39,38 @@ with org.microemu.device.swt.PostLoadSwtImmutableImageProcessor_Package; use org
 with org.microemu.device.swt.PostLoadSwtMutableImageProcessor_Package; use org.microemu.device.swt.PostLoadSwtMutableImageProcessor_Package;
 with org.microemu.device.swt.SwtImmutableImage_Package; use org.microemu.device.swt.SwtImmutableImage_Package;
 with org.microemu.device.swt.SwtMutableImage_Package; use org.microemu.device.swt.SwtMutableImage_Package;
+with org.allbinary.media.image.SwtOpenGLESImageBridge_Package; use org.allbinary.media.image.SwtOpenGLESImageBridge_Package;
 with org.eclipse.swt.graphics.Image_Package;
 with org.eclipse.swt.graphics.Image_Package_References; use type org.eclipse.swt.graphics.Image_Package_References.Image_Access;
-with org.allbinary.util.ABHashtable_Package;
-with javax.microedition.lcdui.Alert_Package;
-with javax.microedition.lcdui.AlertType_Package;
-with org.microemu.device.ui.AlertUI_Package;
-with org.allbinary.logic.util.event.AllBinaryEventObject_Package;
-with org.allbinary.util.ArrayUtil_Package;
-with javax.microedition.lcdui.BaseDisplay_Package;
-with org.allbinary.graphics.displayable.BaseScalable_Package;
-with org.allbinary.util.BasicArrayList_Package;
-with org.allbinary.graphics.color.BasicColor_Package;
-with org.eclipse.swt.widgets.Button_Package;
-with javax.microedition.lcdui.Canvas_Package;
 with org.eclipse.swt.widgets.Canvas_Package;
-with org.microemu.device.ui.CanvasUI_Package;
-with javax.microedition.lcdui.ChoiceGroup_Package;
-with javax.microedition.lcdui.ChoiceItem_Package;
-with org.eclipse.swt.graphics.Color_Package;
-with javax.microedition.lcdui.Command_Package;
-with javax.microedition.lcdui.CommandListener_Package;
-with org.microemu.device.ui.CommandUI_Package;
-with org.allbinary.string_Id.CommonLabels_Package;
-with org.allbinary.string_Id.CommonSeps_Package;
 with org.eclipse.swt.widgets.Composite_Package;
 with org.eclipse.swt.widgets.Control_Package;
-with org.eclipse.swt.widgets.Decorations_Package;
-with org.microemu.device.Device_Package;
-with org.eclipse.swt.graphics.Device_Package;
-with org.microemu.device.DeviceDisplay_Package;
-with javax.microedition.lcdui.Display_Package;
-with org.eclipse.swt.widgets.Display_Package;
-with javax.microedition.lcdui.DisplayAccessor_Package;
-with org.allbinary.graphics.displayable.event.DisplayChangeEvent_Package;
-with javax.microedition.lcdui.Displayable_Package;
-with org.microemu.device.ui.DisplayableUI_Package;
-with org.eclipse.swt.events.DragDetectEvent_Package;
-with org.eclipse.swt.events.DragDetectListener_Package;
-with org.eclipse.swt.graphics.Drawable_Package;
-with javax.microedition.lcdui.Event_Package;
-with org.eclipse.swt.widgets.Event_Package;
-with org.microemu.device.ui.EventDispatcher_Package;
-with org.allbinary.logic.java.exception_Id.ExceptionUtil_Package;
 with org.allbinary.game.configuration.feature.Feature_Package;
-with org.eclipse.swt.graphics.Font_Package;
-with javax.microedition.lcdui.Font_Package;
-with org.microemu.device.FontManager_Package;
-with org.eclipse.swt.graphics.FontMetrics_Package;
-with javax.microedition.lcdui.Form_Package;
-with org.microemu.device.ui.FormUI_Package;
-with org.eclipse.swt.graphics.GC_Package;
-with javax.microedition.khronos.opengles.GL_Package;
-with javax.microedition.khronos.opengles.GL10_Package;
-with org.allbinary.game.configuration.feature.GameFeature_Package;
-with javax.microedition.lcdui.Gauge_Package;
-with javax.microedition.lcdui.Graphics_Package;
-with javax.microedition.lcdui.ImageStringItem_Package;
-with org.microemu.device.InputMethod_Package;
-with org.microemu.device.InputMethodEvent_Package;
-with org.microemu.device.InputMethodListener_Package;
-with javax.microedition.lcdui.Item_Package;
-with javax.microedition.lcdui.ItemCommandListener_Package;
-with javax.microedition.lcdui.ItemStateListener_Package;
-with org.eclipse.swt.events.KeyEvent_Package;
-with org.eclipse.swt.events.KeyListener_Package;
-with org.eclipse.swt.widgets.Layout_Package;
-with javax.microedition.lcdui.List_Package;
-with org.microemu.device.ui.ListUI_Package;
-with org.eclipse.swt.widgets.Listener_Package;
-with org.allbinary.logic.communication.log.Log_Package;
-with org.allbinary.logic.communication.log.LogFormatUtil_Package;
-with javax.microedition.midlet.MIDlet_Package;
-with org.allbinary.logic.math.MathUtil_Package;
-with org.eclipse.swt.widgets.Menu_Package;
-with org.eclipse.swt.events.MouseEvent_Package;
-with org.eclipse.swt.events.MouseListener_Package;
-with org.eclipse.swt.events.MouseMoveListener_Package;
-with org.eclipse.swt.events.MouseWheelListener_Package;
 with org.microemu.device.MutableImage_Package;
-with org.allbinary.logic.NullUtil_Package;
-with org.allbinary.image.opengles.OpenGLESImageProcessor_Package;
 with org.allbinary.image.opengles.OpenGLESImageTranslate_Package;
 with org.allbinary.graphics.opengles.OpenGLFeature_Package;
-with org.eclipse.swt.events.PaintEvent_Package;
-with org.microemu.device.ui.PaintEvent_Package;
-with org.eclipse.swt.events.PaintListener_Package;
-with org.eclipse.swt.graphics.PaletteData_Package;
 with org.allbinary.platform.graphics.PlatformBitmapBase_Package;
-with org.allbinary.platform.graphics.PlatformBitmapBaseFactory_Package;
-with org.allbinary.platform.opengles.PlatformTextureBaseFactory_Package;
-with org.eclipse.swt.graphics.Point_Package;
-with org.microemu.device.ui.PointerEvent_Package;
 with javax.microedition.lcdui.PostLoadImageProcessor_Package;
-with org.eclipse.swt.graphics.RGB_Package;
-with org.eclipse.swt.graphics.RGBA_Package;
-with org.eclipse.swt.graphics.Rectangle_Package;
 with org.eclipse.swt.graphics.Resource_Package;
-with org.eclipse.swt.internal.SWTEventObject_Package;
-with org.allbinary.graphics.displayable.ScalableListener_Package;
-with javax.microedition.lcdui.Screen_Package;
 with org.eclipse.swt.widgets.Scrollable_Package;
-with org.eclipse.swt.events.SelectionEvent_Package;
-with org.eclipse.swt.events.SelectionListener_Package;
-with org.eclipse.swt.widgets.Shell_Package;
-with org.eclipse.swt.events.ShellEvent_Package;
-with org.eclipse.swt.events.ShellListener_Package;
-with javax.microedition.lcdui.StringComponent_Package;
-with org.allbinary.logic.string_Id.StringMaker_Package;
-with org.allbinary.logic.string_Id.StringUtil_Package;
-with org.allbinary.thread.SynchObject_Package;
-with javax.microedition.lcdui.TextBox_Package;
-with org.microemu.device.ui.TextBoxUI_Package;
-with javax.microedition.lcdui.TextField_Package;
-with javax.microedition.lcdui.Ticker_Package;
-with org.allbinary.time.TimeStampUtil_Package;
-with org.eclipse.swt.graphics.Transform_Package;
-with org.eclipse.swt.events.TypedEvent_Package;
-with org.microemu.device.ui.UIFactory_Package;
+with org.allbinary.media.image.SwtOpenGLESImageBridge_Package;
 with org.eclipse.swt.widgets.Widget_Package;
+with org.allbinary.game.configuration.feature.Features_Package; pragma Elaborate (org.allbinary.game.configuration.feature.Features_Package);
+with org.allbinary.game.configuration.feature.GameFeatureFactory_Package; pragma Elaborate (org.allbinary.game.configuration.feature.GameFeatureFactory_Package);
+with org.allbinary.graphics.displayable.DisplayInfoSingleton_Package; pragma Elaborate (org.allbinary.graphics.displayable.DisplayInfoSingleton_Package);
+with org.allbinary.graphics.opengles.OpenGLFeatureFactory_Package; pragma Elaborate (org.allbinary.graphics.opengles.OpenGLFeatureFactory_Package);
+with org.allbinary.graphics.opengles.OpenGLUtil_Package; pragma Elaborate (org.allbinary.graphics.opengles.OpenGLUtil_Package);
+with org.allbinary.image.opengles.OpenGLESDeviceImageTranslate_Package; pragma Elaborate (org.allbinary.image.opengles.OpenGLESDeviceImageTranslate_Package);
+with org.allbinary.image.opengles.OpenGLESImage_Package; pragma Elaborate (org.allbinary.image.opengles.OpenGLESImage_Package);
+with org.allbinary.image.opengles.OpenGLESImageExclusionUtil_Package; pragma Elaborate (org.allbinary.image.opengles.OpenGLESImageExclusionUtil_Package);
+with org.allbinary.logic.communication.log.LogUtil_Package; pragma Elaborate (org.allbinary.logic.communication.log.LogUtil_Package);
+with org.allbinary.media.image.SwtOpenGLESImageBridge_Package; pragma Elaborate (org.allbinary.media.image.SwtOpenGLESImageBridge_Package);
+with org.allbinary.string_Id.CommonStrings_Package; pragma Elaborate (org.allbinary.string_Id.CommonStrings_Package);
+with org.microemu.app.ui.swt.SwtDeviceComponent_Package; pragma Elaborate (org.microemu.app.ui.swt.SwtDeviceComponent_Package);
+with org.microemu.device.swt.PostLoadSwtImmutableImageProcessor_Package; pragma Elaborate (org.microemu.device.swt.PostLoadSwtImmutableImageProcessor_Package);
+with org.microemu.device.swt.PostLoadSwtMutableImageProcessor_Package; pragma Elaborate (org.microemu.device.swt.PostLoadSwtMutableImageProcessor_Package);
+with org.microemu.device.swt.SwtImmutableImage_Package; pragma Elaborate (org.microemu.device.swt.SwtImmutableImage_Package);
+with org.microemu.device.swt.SwtMutableImage_Package; pragma Elaborate (org.microemu.device.swt.SwtMutableImage_Package);
 
 package body org.allbinary.media.image.ImageCopyUtil_Package is
 
@@ -171,16 +84,16 @@ package body org.allbinary.media.image.ImageCopyUtil_Package is
    package PostLoadSwtMutableImageProcessor_Package renames Standard.org.microemu.device.swt.PostLoadSwtMutableImageProcessor_Package;
    package SwtImmutableImage_Package renames Standard.org.microemu.device.swt.SwtImmutableImage_Package;
    package SwtMutableImage_Package renames Standard.org.microemu.device.swt.SwtMutableImage_Package;
-   subtype Image_Access is javax.microedition.lcdui.Image_Package_References.Image_Access;
-   function "=" (Left, Right : Image_Access) return Boolean renames javax.microedition.lcdui.Image_Package_References."=";
-   subtype Image_Access_Array is javax.microedition.lcdui.Image_Package_References.Image_Access_Array;
-   function "=" (Left, Right : Image_Access_Array) return Boolean renames javax.microedition.lcdui.Image_Package_References."=";
-   subtype Image_Access_Array_Access is javax.microedition.lcdui.Image_Package_References.Image_Access_Array_Access;
-   function "=" (Left, Right : Image_Access_Array_Access) return Boolean renames javax.microedition.lcdui.Image_Package_References."=";
-   subtype Image_Access_Array_Access_Array is javax.microedition.lcdui.Image_Package_References.Image_Access_Array_Access_Array;
-   function "=" (Left, Right : Image_Access_Array_Access_Array) return Boolean renames javax.microedition.lcdui.Image_Package_References."=";
-   subtype Image_Access_Array_Access_Array_Access is javax.microedition.lcdui.Image_Package_References.Image_Access_Array_Access_Array_Access;
-   function "=" (Left, Right : Image_Access_Array_Access_Array_Access) return Boolean renames javax.microedition.lcdui.Image_Package_References."=";
+   subtype Image_Access is Standard.javax.microedition.lcdui.Image_Package_References.Image_Access;
+   function "=" (Left, Right : Image_Access) return Boolean renames Standard.javax.microedition.lcdui.Image_Package_References."=";
+   subtype Image_Access_Array is Standard.javax.microedition.lcdui.Image_Package_References.Image_Access_Array;
+   function "=" (Left, Right : Image_Access_Array) return Boolean renames Standard.javax.microedition.lcdui.Image_Package_References."=";
+   subtype Image_Access_Array_Access is Standard.javax.microedition.lcdui.Image_Package_References.Image_Access_Array_Access;
+   function "=" (Left, Right : Image_Access_Array_Access) return Boolean renames Standard.javax.microedition.lcdui.Image_Package_References."=";
+   subtype Image_Access_Array_Access_Array is Standard.javax.microedition.lcdui.Image_Package_References.Image_Access_Array_Access_Array;
+   function "=" (Left, Right : Image_Access_Array_Access_Array) return Boolean renames Standard.javax.microedition.lcdui.Image_Package_References."=";
+   subtype Image_Access_Array_Access_Array_Access is Standard.javax.microedition.lcdui.Image_Package_References.Image_Access_Array_Access_Array_Access;
+   function "=" (Left, Right : Image_Access_Array_Access_Array_Access) return Boolean renames Standard.javax.microedition.lcdui.Image_Package_References."=";
    subtype Features_Access is org.allbinary.game.configuration.feature.Features_Package_References.Features_Access;
    function "=" (Left, Right : Features_Access) return Boolean renames org.allbinary.game.configuration.feature.Features_Package_References."=";
    subtype Features_Access_Array is org.allbinary.game.configuration.feature.Features_Package_References.Features_Access_Array;
@@ -293,7 +206,7 @@ package body org.allbinary.media.image.ImageCopyUtil_Package is
    begin
         if This.features.isFeature (This.openGLFeatureFactory.OPENGL) then
             image := originalImage;
-            image := This.openGLUtil.addImage (image);
+            image := SwtOpenGLESImageBridge_Package.addImage (This.openGLUtil, image);
             return image;
         else
             return ImageCopyUtil'Class (This).createImage (originalImage);
@@ -316,8 +229,8 @@ package body org.allbinary.media.image.ImageCopyUtil_Package is
         originalImage2 := originalImage;
         if This.features.isFeature (This.openGLFeatureFactory.OPENGL) then
             if (originalImage.getType) >= (OpenGLESImage_Package.TYPE_Id) then
-                openGLESImage := (OpenGLESImage_Access (originalImage));
-                originalImage2 := openGLESImage.openGLBitmap.getImage;
+                openGLESImage := SwtOpenGLESImageBridge_Package.getOpenGLESImage (originalImage);
+                originalImage2 := SwtOpenGLESImageBridge_Package.getBitmapImage (openGLESImage);
             end if;
         end if;
         image := null;
@@ -328,7 +241,7 @@ package body org.allbinary.media.image.ImageCopyUtil_Package is
             originalImmutableImage := SwtImmutableImage_Access (originalImage2);
             image := Image_Access (SwtMutableImage_Package.Create (SwtDeviceComponent_Package.createImage (originalImmutableImage.image.getImageData)));
         end if;
-        image := This.openGLUtil.addImage (image);
+        image := SwtOpenGLESImageBridge_Package.addImage (This.openGLUtil, image);
         return image;
    end createImage;
 
@@ -349,12 +262,12 @@ package body org.allbinary.media.image.ImageCopyUtil_Package is
             return originalImage;
         end if;
         if This.features.isFeature (This.openGLFeatureFactory.OPENGL) then
-            if This.openGLESImageExclusionUtil.isCustomScaling (originalImage) then
+            if SwtOpenGLESImageBridge_Package.isCustomScaling (This.openGLESImageExclusionUtil, originalImage) then
                 return ImageCopyUtil'Class (This).createImage2 (originalImage, width, height, mutable);
             end if;
             if (originalImage.getType) >= (OpenGLESImage_Package.TYPE_Id) then
-                openGLESImage := (OpenGLESImage_Access (originalImage));
-                originalImage2 := openGLESImage.openGLBitmap.getImage;
+                openGLESImage := SwtOpenGLESImageBridge_Package.getOpenGLESImage (originalImage);
+                originalImage2 := SwtOpenGLESImageBridge_Package.getBitmapImage (openGLESImage);
             end if;
         end if;
         image := null;
@@ -382,7 +295,7 @@ package body org.allbinary.media.image.ImageCopyUtil_Package is
                 image := Image_Access (SwtImmutableImage_Package.Create (originalImmutableImage.getName, PostLoadSwtImmutableImageProcessor_Package.Create (originalImmutableImage)));
             end if;
         end if;
-        image := This.openGLUtil.addImage (image);
+        image := SwtOpenGLESImageBridge_Package.addImage (This.openGLUtil, image);
         return image;
    end createImageWH;
 
@@ -411,7 +324,7 @@ package body org.allbinary.media.image.ImageCopyUtil_Package is
         if This.features.isFeature (This.openGLFeatureFactory.OPENGL) then
             displayInfoSingleton := DisplayInfoSingleton_Package.getInstance;
             if (originalImage.getType) >= (OpenGLESImage_Package.TYPE_Id) then
-                openGLESImage := (OpenGLESImage_Access (originalImage));
+                openGLESImage := SwtOpenGLESImageBridge_Package.getOpenGLESImage (originalImage);
                 openGLESImageProperties := OpenGLESImageProperties_Access (openGLESImage.openGLESImageProperties);
                 openGLWidth := openGLESImage.openGLBitmap.getWidth;
                 openGLHeight := openGLESImage.openGLBitmap.getHeight;
@@ -425,10 +338,10 @@ package body org.allbinary.media.image.ImageCopyUtil_Package is
                     openGLESImageProperties.scaleX2 := (openGLESImageProperties.scaleX2) + ((1.0) / (Float (openGLWidth)));
                     openGLESImageProperties.scaleY2 := (openGLESImageProperties.scaleY2) + ((1.0) / (Float (openGLHeight)));
                 end if;
-                image := Image_Access (openGLESImage);
+                image := SwtOpenGLESImageBridge_Package.asImage (openGLESImage);
             else
                 image := originalImage;
-                openGLESImage := OpenGLESImage_Access (This.openGLUtil.addImage (image));
+                openGLESImage := SwtOpenGLESImageBridge_Package.getOpenGLESImage (SwtOpenGLESImageBridge_Package.addImage (This.openGLUtil, image));
                 openGLESImageProperties := OpenGLESImageProperties_Access (openGLESImage.openGLESImageProperties);
                 openGLESImageProperties.scaleX2 := (((Float (width))) / (Float (openGLESImage.getWidth)));
                 openGLESImageProperties.scaleX := openGLESImageProperties.scaleX2;
@@ -456,7 +369,7 @@ package body org.allbinary.media.image.ImageCopyUtil_Package is
                         openGLESImageProperties.scaleY := 1.0;
                     end if;
                 end if;
-                image := Image_Access (openGLESImage);
+                image := SwtOpenGLESImageBridge_Package.asImage (openGLESImage);
             end if;
         else
             if (originalImage2.isMutable) and then (mutable) then
@@ -478,7 +391,7 @@ package body org.allbinary.media.image.ImageCopyUtil_Package is
                     image := Image_Access (SwtImmutableImage_Package.Create (originalImmutableImage.getName, PostLoadSwtImmutableImageProcessor_Package.Create (originalImmutableImage)));
                 end if;
             end if;
-            image := This.openGLUtil.addImage (image);
+            image := SwtOpenGLESImageBridge_Package.addImage (This.openGLUtil, image);
         end if;
         return image;
    end createImage2;
@@ -518,7 +431,7 @@ package body org.allbinary.media.image.ImageCopyUtil_Package is
         end if;
         image := ImageCopyUtil'Class (This).createImageWH (originalImage, newWidth, newHeight, True);
         if image.isMutable then
-            originalImageData := org.eclipse.swt.graphics.Image_Package_References.Image_Access (originalImage.getImage).getImageData;
+            originalImageData := Standard.org.eclipse.swt.graphics.Image_Package_References.Image_Access (originalImage.getImage).getImageData;
             mutableImage2 := SwtMutableImage_Access (image);
             halfWidthDelta := (((newWidth) - (originalImage.getWidth))) / (2);
             halfHeightDelta := (((newHeight) - (originalImage.getHeight))) / (2);
@@ -534,11 +447,11 @@ package body org.allbinary.media.image.ImageCopyUtil_Package is
                     newPixelArray ((index) + (((index2) * (width)))) := originalPixelArray ((((index) - (halfWidthDelta))) + (((((index2) - (halfHeightDelta))) * (width))));
                 end loop;
             end loop;
-            org.eclipse.swt.graphics.Image_Package_References.Image_Access (mutableImage2.getImage).getImageData.setPixels (0, 0, image.getWidth, newPixelArray, 0);
+            Standard.org.eclipse.swt.graphics.Image_Package_References.Image_Access (mutableImage2.getImage).getImageData.setPixels (0, 0, image.getWidth, newPixelArray, 0);
             return image;
         else
             originalImmutableImage := SwtImmutableImage_Access (image);
-            originalImageData := org.eclipse.swt.graphics.Image_Package_References.Image_Access (originalImage.getImage).getImageData;
+            originalImageData := Standard.org.eclipse.swt.graphics.Image_Package_References.Image_Access (originalImage.getImage).getImageData;
             halfWidthDelta := (((newWidth) - (originalImage.getWidth))) / (2);
             halfHeightDelta := (((newHeight) - (originalImage.getHeight))) / (2);
             originalPixelArray := new Integer_Array'(0 .. ((originalImage.getWidth) * (originalImage.getHeight)) - 1 => 0);
@@ -553,7 +466,7 @@ package body org.allbinary.media.image.ImageCopyUtil_Package is
                     newPixelArray ((index) + (((index2) * (width)))) := originalPixelArray ((((index) - (halfWidthDelta))) + (((((index2) - (halfHeightDelta))) * (width))));
                 end loop;
             end loop;
-            org.eclipse.swt.graphics.Image_Package_References.Image_Access (originalImmutableImage.getImage).getImageData.setPixels (0, 0, image.getWidth, newPixelArray, 0);
+            Standard.org.eclipse.swt.graphics.Image_Package_References.Image_Access (originalImmutableImage.getImage).getImageData.setPixels (0, 0, image.getWidth, newPixelArray, 0);
             return image;
         end if;
    end createImageScale;
@@ -594,8 +507,11 @@ package body org.allbinary.media.image.ImageCopyUtil_Package is
    end createImageScale;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.media.image.ImageCopyUtil_Package");
    instance := ImageCopyUtil_Package.Create;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.media.image.ImageCopyUtil_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.media.image.ImageCopyUtil_Package;
 

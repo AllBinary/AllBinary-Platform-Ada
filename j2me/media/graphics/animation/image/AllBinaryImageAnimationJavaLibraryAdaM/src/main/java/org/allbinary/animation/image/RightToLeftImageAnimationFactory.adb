@@ -14,11 +14,8 @@
 
 
 with javax.microedition.lcdui.Image_Package; use javax.microedition.lcdui.Image_Package;
-with javax.microedition.lcdui.Image_Package_References;
 with org.allbinary.animation.Animation_Package; use org.allbinary.animation.Animation_Package;
-with org.allbinary.animation.Animation_Package_References;
 with org.allbinary.animation.AnimationBehaviorFactory_Package; use org.allbinary.animation.AnimationBehaviorFactory_Package;
-with org.allbinary.animation.AnimationBehaviorFactory_Package_References;
 with org.allbinary.logic.math.PrimitiveIntUtil_Package; use org.allbinary.logic.math.PrimitiveIntUtil_Package;
 with org.allbinary.animation.image.RightToLeftImageAnimation_Package; use org.allbinary.animation.image.RightToLeftImageAnimation_Package;
 with org.allbinary.animation.image.AdjustedRightToLeftImageAnimation_Package; use org.allbinary.animation.image.AdjustedRightToLeftImageAnimation_Package;
@@ -27,62 +24,22 @@ with org.allbinary.animation.AnimationBehavior_Package;
 with org.allbinary.image.AnimationFactoryImageScaleUtil_Package;
 with org.allbinary.animation.image.AnimationFactoryInitializationVisitor_Package;
 with org.allbinary.animation.AnimationInterfaceFactoryInterface_Package;
-with org.allbinary.graphics.color.BasicColor_Package;
-with org.allbinary.graphics.color.BasicColorSetUtil_Package;
 with org.allbinary.util.CircularIndexUtil_Package;
-with org.allbinary.string_Id.CommonSeps_Package;
-with org.allbinary.string_Id.CommonStrings_Package;
-with org.allbinary.logic.java.exception_Id.ExceptionUtil_Package;
-with javax.microedition.lcdui.Font_Package;
-with javax.microedition.khronos.opengles.GL_Package;
 with javax.microedition.lcdui.Graphics_Package;
 with org.allbinary.animation.image.ImageAnimation_Package;
 with org.allbinary.media.image.ImageJ2MEScaleUtil_Package;
 with org.allbinary.animation.image.ImageSegmentAnimation_Package;
 with org.allbinary.animation.IndexedAnimation_Package;
-with org.allbinary.logic.communication.log.Log_Package;
-with org.allbinary.logic.communication.log.LogFormatUtil_Package;
-with org.allbinary.logic.communication.log.LogUtil_Package;
-with org.allbinary.logic.NullUtil_Package;
 with org.allbinary.animation.image.RightToLeftImageAnimation_Package;
 with org.allbinary.media.ScaleProperties_Package;
-with org.allbinary.logic.string_Id.StringMaker_Package;
-with org.allbinary.logic.string_Id.StringUtil_Package;
-with org.allbinary.time.TimeStampUtil_Package;
+with org.allbinary.animation.image.AdjustedRightToLeftImageAnimation_Package; pragma Elaborate (org.allbinary.animation.image.AdjustedRightToLeftImageAnimation_Package);
+with org.allbinary.animation.image.BaseImageAnimationFactory_Package; pragma Elaborate (org.allbinary.animation.image.BaseImageAnimationFactory_Package);
+with org.allbinary.animation.image.RightToLeftImageAnimation_Package; pragma Elaborate (org.allbinary.animation.image.RightToLeftImageAnimation_Package);
+with org.allbinary.logic.math.PrimitiveIntUtil_Package; pragma Elaborate (org.allbinary.logic.math.PrimitiveIntUtil_Package);
 
 package body org.allbinary.animation.image.RightToLeftImageAnimationFactory_Package is
 
    package PrimitiveIntUtil_Package renames Standard.org.allbinary.logic.math.PrimitiveIntUtil_Package;
-   subtype Image_Access is javax.microedition.lcdui.Image_Package_References.Image_Access;
-   function "=" (Left, Right : Image_Access) return Boolean renames javax.microedition.lcdui.Image_Package_References."=";
-   subtype Image_Access_Array is javax.microedition.lcdui.Image_Package_References.Image_Access_Array;
-   function "=" (Left, Right : Image_Access_Array) return Boolean renames javax.microedition.lcdui.Image_Package_References."=";
-   subtype Image_Access_Array_Access is javax.microedition.lcdui.Image_Package_References.Image_Access_Array_Access;
-   function "=" (Left, Right : Image_Access_Array_Access) return Boolean renames javax.microedition.lcdui.Image_Package_References."=";
-   subtype Image_Access_Array_Access_Array is javax.microedition.lcdui.Image_Package_References.Image_Access_Array_Access_Array;
-   function "=" (Left, Right : Image_Access_Array_Access_Array) return Boolean renames javax.microedition.lcdui.Image_Package_References."=";
-   subtype Image_Access_Array_Access_Array_Access is javax.microedition.lcdui.Image_Package_References.Image_Access_Array_Access_Array_Access;
-   function "=" (Left, Right : Image_Access_Array_Access_Array_Access) return Boolean renames javax.microedition.lcdui.Image_Package_References."=";
-   subtype Animation_Access is org.allbinary.animation.Animation_Package_References.Animation_Access;
-   function "=" (Left, Right : Animation_Access) return Boolean renames org.allbinary.animation.Animation_Package_References."=";
-   subtype Animation_Access_Array is org.allbinary.animation.Animation_Package_References.Animation_Access_Array;
-   function "=" (Left, Right : Animation_Access_Array) return Boolean renames org.allbinary.animation.Animation_Package_References."=";
-   subtype Animation_Access_Array_Access is org.allbinary.animation.Animation_Package_References.Animation_Access_Array_Access;
-   function "=" (Left, Right : Animation_Access_Array_Access) return Boolean renames org.allbinary.animation.Animation_Package_References."=";
-   subtype Animation_Access_Array_Access_Array is org.allbinary.animation.Animation_Package_References.Animation_Access_Array_Access_Array;
-   function "=" (Left, Right : Animation_Access_Array_Access_Array) return Boolean renames org.allbinary.animation.Animation_Package_References."=";
-   subtype Animation_Access_Array_Access_Array_Access is org.allbinary.animation.Animation_Package_References.Animation_Access_Array_Access_Array_Access;
-   function "=" (Left, Right : Animation_Access_Array_Access_Array_Access) return Boolean renames org.allbinary.animation.Animation_Package_References."=";
-   subtype AnimationBehaviorFactory_Access is org.allbinary.animation.AnimationBehaviorFactory_Package_References.AnimationBehaviorFactory_Access;
-   function "=" (Left, Right : AnimationBehaviorFactory_Access) return Boolean renames org.allbinary.animation.AnimationBehaviorFactory_Package_References."=";
-   subtype AnimationBehaviorFactory_Access_Array is org.allbinary.animation.AnimationBehaviorFactory_Package_References.AnimationBehaviorFactory_Access_Array;
-   function "=" (Left, Right : AnimationBehaviorFactory_Access_Array) return Boolean renames org.allbinary.animation.AnimationBehaviorFactory_Package_References."=";
-   subtype AnimationBehaviorFactory_Access_Array_Access is org.allbinary.animation.AnimationBehaviorFactory_Package_References.AnimationBehaviorFactory_Access_Array_Access;
-   function "=" (Left, Right : AnimationBehaviorFactory_Access_Array_Access) return Boolean renames org.allbinary.animation.AnimationBehaviorFactory_Package_References."=";
-   subtype AnimationBehaviorFactory_Access_Array_Access_Array is org.allbinary.animation.AnimationBehaviorFactory_Package_References.AnimationBehaviorFactory_Access_Array_Access_Array;
-   function "=" (Left, Right : AnimationBehaviorFactory_Access_Array_Access_Array) return Boolean renames org.allbinary.animation.AnimationBehaviorFactory_Package_References."=";
-   subtype AnimationBehaviorFactory_Access_Array_Access_Array_Access is org.allbinary.animation.AnimationBehaviorFactory_Package_References.AnimationBehaviorFactory_Access_Array_Access_Array_Access;
-   function "=" (Left, Right : AnimationBehaviorFactory_Access_Array_Access_Array_Access) return Boolean renames org.allbinary.animation.AnimationBehaviorFactory_Package_References."=";
    procedure Initialize_Fields (This : in out RightToLeftImageAnimationFactory'Class) is
    begin
       null;

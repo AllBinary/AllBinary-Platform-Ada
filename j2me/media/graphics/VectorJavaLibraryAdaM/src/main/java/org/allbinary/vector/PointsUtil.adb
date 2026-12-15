@@ -108,8 +108,11 @@ package body org.allbinary.vector.PointsUtil_Package is
    end adjust;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.vector.PointsUtil_Package");
    instance := PointsUtil_Package.Create;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.vector.PointsUtil_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.vector.PointsUtil_Package;
 

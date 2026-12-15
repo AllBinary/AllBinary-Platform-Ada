@@ -91,7 +91,7 @@ package org.allbinary.game.ag.layer.weapon.mine.MineLayerCircularStaticPool_Pack
    function Java_Unbox_MineLayerCircularStaticPool_Access_Array_Access_Array (Value : access Java_Object'Class) return MineLayerCircularStaticPool_Access_Array_Access_Array_Access renames org.allbinary.game.ag.layer.weapon.mine.MineLayerCircularStaticPool_Package_References.Java_Unbox_MineLayerCircularStaticPool_Access_Array_Access_Array;
 
    type MineLayerCircularStaticPool is new Java_Object with null record;
-   WEAPON_LAYER_CIRCULAR_STATIC_POOL : WeaponLayerCircularPool_Access;
+   WEAPON_LAYER_CIRCULAR_STATIC_POOL : WeaponLayerCircularPool_Access := null;
 
    procedure Initialize (This : in out MineLayerCircularStaticPool'Class);
    function Create return MineLayerCircularStaticPool_Access;

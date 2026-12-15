@@ -41,8 +41,7 @@ with Ada.Numerics.Long_Elementary_Functions;
 with Ada.Tags;
 with Ada.Text_IO;
 with AllBinary_Java; use AllBinary_Java;
-limited with javax.microedition.khronos.opengles.GL10_Package;
-with javax.microedition.khronos.opengles.GL10_Package_References;
+with javax.microedition.khronos.opengles.GL10_Package; use javax.microedition.khronos.opengles.GL10_Package;
 with org.allbinary.image.opengles.OpenGLESImageTranslate_Package; use org.allbinary.image.opengles.OpenGLESImageTranslate_Package;
 limited with org.allbinary.image.opengles.OpenGLESImage_Package;
 with org.allbinary.image.opengles.OpenGLESImage_Package_References;
@@ -51,16 +50,6 @@ package org.allbinary.image.opengles.OpenGLESDeviceImageTranslate_Package is
 
    package GL10_Package renames Standard.javax.microedition.khronos.opengles.GL10_Package;
    package Reference_Types is
-   subtype GL10_Access is javax.microedition.khronos.opengles.GL10_Package_References.GL10_Access;
-   use type GL10_Access;
-   subtype GL10_Access_Array is javax.microedition.khronos.opengles.GL10_Package_References.GL10_Access_Array;
-   use type GL10_Access_Array;
-   subtype GL10_Access_Array_Access is javax.microedition.khronos.opengles.GL10_Package_References.GL10_Access_Array_Access;
-   use type GL10_Access_Array_Access;
-   subtype GL10_Access_Array_Access_Array is javax.microedition.khronos.opengles.GL10_Package_References.GL10_Access_Array_Access_Array;
-   use type GL10_Access_Array_Access_Array;
-   subtype GL10_Access_Array_Access_Array_Access is javax.microedition.khronos.opengles.GL10_Package_References.GL10_Access_Array_Access_Array_Access;
-   use type GL10_Access_Array_Access_Array_Access;
    subtype OpenGLESImage_Access is org.allbinary.image.opengles.OpenGLESImage_Package_References.OpenGLESImage_Access;
    use type OpenGLESImage_Access;
    subtype OpenGLESImage_Access_Array is org.allbinary.image.opengles.OpenGLESImage_Package_References.OpenGLESImage_Access_Array;
@@ -101,6 +90,7 @@ package org.allbinary.image.opengles.OpenGLESDeviceImageTranslate_Package is
    function Create return OpenGLESDeviceImageTranslate_Access;
    procedure translate (This : in out OpenGLESDeviceImageTranslate; gl_Param : access GL10_Package.GL10'Class; openGLESImage_Param : access OpenGLESImage_Package.OpenGLESImage'Class; x : Float; y : Float);
    procedure translate2 (This : in out OpenGLESDeviceImageTranslate; gl_Param : access GL10_Package.GL10'Class; openGLESImage_Param : access OpenGLESImage_Package.OpenGLESImage'Class);
+   function getInstance return OpenGLESImageTranslate_Access renames OpenGLESImageTranslate_Package.getInstance;
 
 end org.allbinary.image.opengles.OpenGLESDeviceImageTranslate_Package;
 

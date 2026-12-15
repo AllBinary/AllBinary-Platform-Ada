@@ -47,12 +47,10 @@ with org.allbinary.game.layer.pickup.CountedPickedUpLayerInterfaceFactory_Packag
 with org.allbinary.game.layer.pickup.PickedUpLayerInterfaceFactoryInterface_Package; use org.allbinary.game.layer.pickup.PickedUpLayerInterfaceFactoryInterface_Package;
 limited with org.allbinary.game.layer.weapon.WeaponLayerCircularPool_Package;
 with org.allbinary.game.layer.weapon.WeaponLayerCircularPool_Package_References;
-limited with org.allbinary.layer.AllBinaryLayer_Package;
-with org.allbinary.layer.AllBinaryLayer_Package_References;
+with org.allbinary.layer.AllBinaryLayer_Package; use org.allbinary.layer.AllBinaryLayer_Package;
 limited with org.allbinary.logic.math.SmallIntegerSingletonFactory_Package;
 with org.allbinary.logic.math.SmallIntegerSingletonFactory_Package_References;
-limited with org.allbinary.util.ABHashtable_Package;
-with org.allbinary.util.ABHashtable_Package_References;
+with org.allbinary.util.ABHashtable_Package; use org.allbinary.util.ABHashtable_Package;
 
 package org.allbinary.game.ag.layer.weapon.mine.MineCountedPickedUpLayerInterfaceFactory_Package is
 
@@ -84,16 +82,6 @@ package org.allbinary.game.ag.layer.weapon.mine.MineCountedPickedUpLayerInterfac
    use type WeaponLayerCircularPool_Access_Array_Access_Array;
    subtype WeaponLayerCircularPool_Access_Array_Access_Array_Access is org.allbinary.game.layer.weapon.WeaponLayerCircularPool_Package_References.WeaponLayerCircularPool_Access_Array_Access_Array_Access;
    use type WeaponLayerCircularPool_Access_Array_Access_Array_Access;
-   subtype AllBinaryLayer_Access is org.allbinary.layer.AllBinaryLayer_Package_References.AllBinaryLayer_Access;
-   use type AllBinaryLayer_Access;
-   subtype AllBinaryLayer_Access_Array is org.allbinary.layer.AllBinaryLayer_Package_References.AllBinaryLayer_Access_Array;
-   use type AllBinaryLayer_Access_Array;
-   subtype AllBinaryLayer_Access_Array_Access is org.allbinary.layer.AllBinaryLayer_Package_References.AllBinaryLayer_Access_Array_Access;
-   use type AllBinaryLayer_Access_Array_Access;
-   subtype AllBinaryLayer_Access_Array_Access_Array is org.allbinary.layer.AllBinaryLayer_Package_References.AllBinaryLayer_Access_Array_Access_Array;
-   use type AllBinaryLayer_Access_Array_Access_Array;
-   subtype AllBinaryLayer_Access_Array_Access_Array_Access is org.allbinary.layer.AllBinaryLayer_Package_References.AllBinaryLayer_Access_Array_Access_Array_Access;
-   use type AllBinaryLayer_Access_Array_Access_Array_Access;
    subtype SmallIntegerSingletonFactory_Access is org.allbinary.logic.math.SmallIntegerSingletonFactory_Package_References.SmallIntegerSingletonFactory_Access;
    use type SmallIntegerSingletonFactory_Access;
    subtype SmallIntegerSingletonFactory_Access_Array is org.allbinary.logic.math.SmallIntegerSingletonFactory_Package_References.SmallIntegerSingletonFactory_Access_Array;
@@ -104,16 +92,6 @@ package org.allbinary.game.ag.layer.weapon.mine.MineCountedPickedUpLayerInterfac
    use type SmallIntegerSingletonFactory_Access_Array_Access_Array;
    subtype SmallIntegerSingletonFactory_Access_Array_Access_Array_Access is org.allbinary.logic.math.SmallIntegerSingletonFactory_Package_References.SmallIntegerSingletonFactory_Access_Array_Access_Array_Access;
    use type SmallIntegerSingletonFactory_Access_Array_Access_Array_Access;
-   subtype ABHashtable_Access is org.allbinary.util.ABHashtable_Package_References.ABHashtable_Access;
-   use type ABHashtable_Access;
-   subtype ABHashtable_Access_Array is org.allbinary.util.ABHashtable_Package_References.ABHashtable_Access_Array;
-   use type ABHashtable_Access_Array;
-   subtype ABHashtable_Access_Array_Access is org.allbinary.util.ABHashtable_Package_References.ABHashtable_Access_Array_Access;
-   use type ABHashtable_Access_Array_Access;
-   subtype ABHashtable_Access_Array_Access_Array is org.allbinary.util.ABHashtable_Package_References.ABHashtable_Access_Array_Access_Array;
-   use type ABHashtable_Access_Array_Access_Array;
-   subtype ABHashtable_Access_Array_Access_Array_Access is org.allbinary.util.ABHashtable_Package_References.ABHashtable_Access_Array_Access_Array_Access;
-   use type ABHashtable_Access_Array_Access_Array_Access;
    end Reference_Types;
    use Reference_Types;
 
@@ -138,7 +116,7 @@ package org.allbinary.game.ag.layer.weapon.mine.MineCountedPickedUpLayerInterfac
       weaponProperties : WeaponProperties_Access;
       smallIntegerSingletonFactory : SmallIntegerSingletonFactory_Access;
    end record;
-   pickedUpLayerInterfaceFactoryInterface : PickedUpLayerInterfaceFactoryInterface_Access;
+   pickedUpLayerInterfaceFactoryInterface : PickedUpLayerInterfaceFactoryInterface_Access := null;
 
    procedure Initialize (This : in out MineCountedPickedUpLayerInterfaceFactory'Class);
    function Create return MineCountedPickedUpLayerInterfaceFactory_Access;

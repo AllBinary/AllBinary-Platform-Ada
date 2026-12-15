@@ -42,8 +42,7 @@ with Ada.Tags;
 with Ada.Text_IO;
 with AllBinary_Java; use AllBinary_Java;
 with org.allbinary.game.layer.weapon.SimpleWeaponLayer_Package; use org.allbinary.game.layer.weapon.SimpleWeaponLayer_Package;
-limited with org.allbinary.view.ViewPositionBase_Package;
-with org.allbinary.view.ViewPositionBase_Package_References;
+with org.allbinary.view.ViewPositionBase_Package; use org.allbinary.view.ViewPositionBase_Package;
 limited with org.allbinary.view.event.ViewPositionEventHandler_Package;
 with org.allbinary.view.event.ViewPositionEventHandler_Package_References;
 
@@ -53,16 +52,6 @@ package org.allbinary.game.ag.layer.weapon.mine.MineLayer_Package is
    package ViewPositionBase_Package renames Standard.org.allbinary.view.ViewPositionBase_Package;
    package ViewPositionEventHandler_Package renames Standard.org.allbinary.view.event.ViewPositionEventHandler_Package;
    package Reference_Types is
-   subtype ViewPositionBase_Access is org.allbinary.view.ViewPositionBase_Package_References.ViewPositionBase_Access;
-   use type ViewPositionBase_Access;
-   subtype ViewPositionBase_Access_Array is org.allbinary.view.ViewPositionBase_Package_References.ViewPositionBase_Access_Array;
-   use type ViewPositionBase_Access_Array;
-   subtype ViewPositionBase_Access_Array_Access is org.allbinary.view.ViewPositionBase_Package_References.ViewPositionBase_Access_Array_Access;
-   use type ViewPositionBase_Access_Array_Access;
-   subtype ViewPositionBase_Access_Array_Access_Array is org.allbinary.view.ViewPositionBase_Package_References.ViewPositionBase_Access_Array_Access_Array;
-   use type ViewPositionBase_Access_Array_Access_Array;
-   subtype ViewPositionBase_Access_Array_Access_Array_Access is org.allbinary.view.ViewPositionBase_Package_References.ViewPositionBase_Access_Array_Access_Array_Access;
-   use type ViewPositionBase_Access_Array_Access_Array_Access;
    subtype ViewPositionEventHandler_Access is org.allbinary.view.event.ViewPositionEventHandler_Package_References.ViewPositionEventHandler_Access;
    use type ViewPositionEventHandler_Access;
    subtype ViewPositionEventHandler_Access_Array is org.allbinary.view.event.ViewPositionEventHandler_Package_References.ViewPositionEventHandler_Access_Array;

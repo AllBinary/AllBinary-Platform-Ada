@@ -20,6 +20,9 @@ with org.allbinary.game.terrain.BasicTerrainInfo_Package; use org.allbinary.game
 with org.allbinary.game.terrain.BasicTerrainInfo_Package_References;
 with org.allbinary.math.Angle_Package;
 with org.allbinary.game.terrain.BasicTerrainInfo_Package;
+with org.allbinary.game.terrain.BasicTerrainInfo_Package; pragma Elaborate (org.allbinary.game.terrain.BasicTerrainInfo_Package);
+with org.allbinary.logic.string_Id.StringMaker_Package; pragma Elaborate (org.allbinary.logic.string_Id.StringMaker_Package);
+with org.allbinary.logic.util.event.AllBinaryEventObject_Package; pragma Elaborate (org.allbinary.logic.util.event.AllBinaryEventObject_Package);
 
 package body org.allbinary.game.terrain.TerrainEvent_Package is
 

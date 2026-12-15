@@ -2,10 +2,7 @@
 
 
 with org.allbinary.platform.graphics.PlatformBitmapBase_Package; use org.allbinary.platform.graphics.PlatformBitmapBase_Package;
-with org.allbinary.graphics.color.BasicColor_Package;
-with javax.microedition.lcdui.Font_Package;
-with javax.microedition.lcdui.Graphics_Package;
-with javax.microedition.lcdui.Image_Package;
+with org.allbinary.platform.graphics.PlatformBitmapBase_Package; pragma Elaborate (org.allbinary.platform.graphics.PlatformBitmapBase_Package);
 
 package body org.allbinary.graphics.OpenGLBitmap_Package is
 

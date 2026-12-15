@@ -53,8 +53,11 @@ package body org.allbinary.game.BasicGameInfoFactory_Package is
    end howManyLeft;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.game.BasicGameInfoFactory_Package");
    SINGLETON := BasicGameInfoFactory_Package.Create;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.game.BasicGameInfoFactory_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.game.BasicGameInfoFactory_Package;
 

@@ -24,19 +24,15 @@ with org.allbinary.util.BasicArrayList_Package_References;
 with org.allbinary.util.BasicArrayListS_Package; use org.allbinary.util.BasicArrayListS_Package;
 with org.allbinary.animation.VectorAnimationUtil_Package; use org.allbinary.animation.VectorAnimationUtil_Package;
 with org.allbinary.animation.VectorAnimationUtil_Package_References;
-with org.allbinary.math.Angle_Package;
-with org.allbinary.util.ArrayUtil_Package;
-with org.allbinary.string_Id.CommonSeps_Package;
-with org.allbinary.logic.java.exception_Id.ExceptionUtil_Package;
 with org.allbinary.graphics.GPoint_Package;
-with org.allbinary.logic.communication.log.Log_Package;
-with org.allbinary.logic.communication.log.LogFormatUtil_Package;
-with org.allbinary.logic.math.MathUtil_Package;
-with org.allbinary.math.NoDecimalTrigTable_Package;
-with org.allbinary.logic.string_Id.StringMaker_Package;
-with org.allbinary.logic.string_Id.StringUtil_Package;
-with org.allbinary.time.TimeStampUtil_Package;
 with org.allbinary.animation.VectorAnimationUtil_Package;
+with org.allbinary.animation.VectorAnimationUtil_Package; pragma Elaborate (org.allbinary.animation.VectorAnimationUtil_Package);
+with org.allbinary.graphics.PointFactory_Package; pragma Elaborate (org.allbinary.graphics.PointFactory_Package);
+with org.allbinary.graphics.pipeline.BasicGraphicsPipeline_Package; pragma Elaborate (org.allbinary.graphics.pipeline.BasicGraphicsPipeline_Package);
+with org.allbinary.logic.NullUtil_Package; pragma Elaborate (org.allbinary.logic.NullUtil_Package);
+with org.allbinary.logic.communication.log.LogUtil_Package; pragma Elaborate (org.allbinary.logic.communication.log.LogUtil_Package);
+with org.allbinary.string_Id.CommonStrings_Package; pragma Elaborate (org.allbinary.string_Id.CommonStrings_Package);
+with org.allbinary.util.BasicArrayListS_Package; pragma Elaborate (org.allbinary.util.BasicArrayListS_Package);
 
 package body org.allbinary.animation.VectorMirrorGenerator_Package is
 
@@ -165,15 +161,19 @@ package body org.allbinary.animation.VectorMirrorGenerator_Package is
    end getInstance;
 
    procedure getInstance (This : in out VectorMirrorGenerator; pointBasicArrayList_Param : access BasicArrayList_Package.BasicArrayList'Class; width : Integer) is
-      Java_Result : constant BasicArrayList_Access := VectorMirrorGenerator'Class (This).getInstance (pointBasicArrayList_Param => pointBasicArrayList_Param, width => width);
+      function Java_Function (This : in out VectorMirrorGenerator; pointBasicArrayList_Param : access BasicArrayList_Package.BasicArrayList'Class; width : Integer) return BasicArrayList_Access renames getInstance;
+      Java_Result : constant BasicArrayList_Access := Java_Function (This, pointBasicArrayList_Param => pointBasicArrayList_Param, width => width);
       pragma Unreferenced (Java_Result);
    begin
       null;
    end getInstance;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.animation.VectorMirrorGenerator_Package");
    instance := VectorMirrorGenerator_Package.Create;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.animation.VectorMirrorGenerator_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.animation.VectorMirrorGenerator_Package;
 

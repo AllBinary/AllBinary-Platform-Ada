@@ -41,12 +41,9 @@ with Ada.Numerics.Long_Elementary_Functions;
 with Ada.Tags;
 with Ada.Text_IO;
 with AllBinary_Java; use AllBinary_Java;
-limited with javax.microedition.lcdui.Image_Package;
-with javax.microedition.lcdui.Image_Package_References;
-limited with org.allbinary.animation.AnimationBehavior_Package;
-with org.allbinary.animation.AnimationBehavior_Package_References;
-limited with org.allbinary.math.AngleInfo_Package;
-with org.allbinary.math.AngleInfo_Package_References;
+with javax.microedition.lcdui.Image_Package; use javax.microedition.lcdui.Image_Package;
+with org.allbinary.animation.AnimationBehavior_Package; use org.allbinary.animation.AnimationBehavior_Package;
+with org.allbinary.math.AngleInfo_Package; use org.allbinary.math.AngleInfo_Package;
 with org.allbinary.animation.image.ImageArrayBaseRotationAnimation_Package; use org.allbinary.animation.image.ImageArrayBaseRotationAnimation_Package;
 
 package org.allbinary.animation.image.ImageArrayRotationAnimation_Package is
@@ -55,36 +52,6 @@ package org.allbinary.animation.image.ImageArrayRotationAnimation_Package is
    package AnimationBehavior_Package renames Standard.org.allbinary.animation.AnimationBehavior_Package;
    package AngleInfo_Package renames Standard.org.allbinary.math.AngleInfo_Package;
    package Reference_Types is
-   subtype Image_Access is javax.microedition.lcdui.Image_Package_References.Image_Access;
-   use type Image_Access;
-   subtype Image_Access_Array is javax.microedition.lcdui.Image_Package_References.Image_Access_Array;
-   use type Image_Access_Array;
-   subtype Image_Access_Array_Access is javax.microedition.lcdui.Image_Package_References.Image_Access_Array_Access;
-   use type Image_Access_Array_Access;
-   subtype Image_Access_Array_Access_Array is javax.microedition.lcdui.Image_Package_References.Image_Access_Array_Access_Array;
-   use type Image_Access_Array_Access_Array;
-   subtype Image_Access_Array_Access_Array_Access is javax.microedition.lcdui.Image_Package_References.Image_Access_Array_Access_Array_Access;
-   use type Image_Access_Array_Access_Array_Access;
-   subtype AnimationBehavior_Access is org.allbinary.animation.AnimationBehavior_Package_References.AnimationBehavior_Access;
-   use type AnimationBehavior_Access;
-   subtype AnimationBehavior_Access_Array is org.allbinary.animation.AnimationBehavior_Package_References.AnimationBehavior_Access_Array;
-   use type AnimationBehavior_Access_Array;
-   subtype AnimationBehavior_Access_Array_Access is org.allbinary.animation.AnimationBehavior_Package_References.AnimationBehavior_Access_Array_Access;
-   use type AnimationBehavior_Access_Array_Access;
-   subtype AnimationBehavior_Access_Array_Access_Array is org.allbinary.animation.AnimationBehavior_Package_References.AnimationBehavior_Access_Array_Access_Array;
-   use type AnimationBehavior_Access_Array_Access_Array;
-   subtype AnimationBehavior_Access_Array_Access_Array_Access is org.allbinary.animation.AnimationBehavior_Package_References.AnimationBehavior_Access_Array_Access_Array_Access;
-   use type AnimationBehavior_Access_Array_Access_Array_Access;
-   subtype AngleInfo_Access is org.allbinary.math.AngleInfo_Package_References.AngleInfo_Access;
-   use type AngleInfo_Access;
-   subtype AngleInfo_Access_Array is org.allbinary.math.AngleInfo_Package_References.AngleInfo_Access_Array;
-   use type AngleInfo_Access_Array;
-   subtype AngleInfo_Access_Array_Access is org.allbinary.math.AngleInfo_Package_References.AngleInfo_Access_Array_Access;
-   use type AngleInfo_Access_Array_Access;
-   subtype AngleInfo_Access_Array_Access_Array is org.allbinary.math.AngleInfo_Package_References.AngleInfo_Access_Array_Access_Array;
-   use type AngleInfo_Access_Array_Access_Array;
-   subtype AngleInfo_Access_Array_Access_Array_Access is org.allbinary.math.AngleInfo_Package_References.AngleInfo_Access_Array_Access_Array_Access;
-   use type AngleInfo_Access_Array_Access_Array_Access;
    end Reference_Types;
    use Reference_Types;
 
@@ -112,7 +79,7 @@ package org.allbinary.animation.image.ImageArrayRotationAnimation_Package is
    function Create (imageArray : Image_Access_Array_Access; angleInfo_Param : access AngleInfo_Package.AngleInfo'Class; totalAngle : Integer; animationBehavior_Param : access AnimationBehavior_Package.AnimationBehavior'Class) return ImageArrayRotationAnimation_Access;
    function createAnimation (anyType_Param : access Java_Object'Class; animationBehavior_Param : access AnimationBehavior_Package.AnimationBehavior'Class) return ImageArrayRotationAnimation_Access;
    procedure createAnimation (anyType_Param : access Java_Object'Class; animationBehavior_Param : access AnimationBehavior_Package.AnimationBehavior'Class);
-   procedure init (This : in out ImageArrayRotationAnimation; imageArray : Image_Access_Array_Access; angleInfo_Param : access AngleInfo_Package.AngleInfo'Class; totalAngle : Integer);
+   procedure initImageArray (This : in out ImageArrayRotationAnimation; imageArray : Image_Access_Array_Access; angleInfo_Param : access AngleInfo_Package.AngleInfo'Class; totalAngle : Integer);
    procedure setImageArray (This : in out ImageArrayRotationAnimation; imageArray : Image_Access_Array_Access);
 
 end org.allbinary.animation.image.ImageArrayRotationAnimation_Package;

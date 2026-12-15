@@ -35,8 +35,11 @@ package body org.allbinary.ag.game.vector.HealthVectorData_Package is
 
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.ag.game.vector.HealthVectorData_Package");
    points := new Integer_Array_Access_Array_Access_Array'(0 => new Integer_Array_Access_Array'(new Integer_Array'(2, 1), new Integer_Array'(3, 2), new Integer_Array'(3, 2), new Integer_Array'(4, 1), new Integer_Array'(4, 1), new Integer_Array'(5, 1), new Integer_Array'(5, 1), new Integer_Array'(6, 2), new Integer_Array'(6, 2), new Integer_Array'(6, 3), new Integer_Array'(6, 3), new Integer_Array'(3, 6), new Integer_Array'(3, 6), new Integer_Array'(0, 3), new Integer_Array'(0, 3), new Integer_Array'(0, 2), new Integer_Array'(0, 2), new Integer_Array'(1, 1), new Integer_Array'(1, 1), new Integer_Array'(2, 1), new Integer_Array'(1000, 1000)));
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.ag.game.vector.HealthVectorData_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.ag.game.vector.HealthVectorData_Package;
 

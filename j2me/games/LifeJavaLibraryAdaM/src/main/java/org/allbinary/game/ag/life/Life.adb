@@ -28,7 +28,7 @@ package body org.allbinary.game.ag.life.Life_Package is
    function createLife return Life_Access is
    begin
         begin
-            return Life_Package.Create (Short_Integer (0), Short_Integer (0));
+            return Life_Package.Create (Java_To_Short (Long_Long_Integer (0)), Java_To_Short (Long_Long_Integer (0)));
         exception
             when Java_Occurrence : others =>
                 declare
@@ -75,8 +75,8 @@ package body org.allbinary.game.ag.life.Life_Package is
    procedure add (This : in out Life; lives : Short_Integer) is
    begin
         if not (Life'Class (This).reachedLimit) then
-            if ((Integer (This.lives)) + (Integer (lives))) <= (Integer (Life'Class (This).getMaxlives)) then
-                This.lives := Short_Integer (((Integer (This.lives)) + (Integer (lives))));
+            if ((Integer (This.lives)) + (Integer (lives))) <= (Integer (Integer (Life'Class (This).getMaxlives))) then
+                This.lives := Java_To_Short (Long_Long_Integer (((Integer (This.lives)) + (Integer (lives)))));
             else
                 This.lives := Life'Class (This).getMaxlives;
             end if;
@@ -85,7 +85,7 @@ package body org.allbinary.game.ag.life.Life_Package is
 
    function isAlive (This : in out Life) return Boolean is
    begin
-        if (Integer (This.lives)) <= (0) then
+        if (Integer (Integer (This.lives))) <= (0) then
             return False;
         else
             return True;
@@ -99,7 +99,7 @@ package body org.allbinary.game.ag.life.Life_Package is
 
    function reachedLimit (This : in out Life) return Boolean is
    begin
-        if ((Integer (This.lives)) > (Integer (This.maxlives))) or else ((Integer (This.lives)) < (0)) then
+        if ((Integer (This.lives)) > (Integer (This.maxlives))) or else ((Integer (Integer (This.lives))) < (0)) then
             return True;
         else
             return False;
@@ -110,7 +110,7 @@ package body org.allbinary.game.ag.life.Life_Package is
    begin
         if not (Life'Class (This).reachedLimit) then
             if ((Integer (This.lives)) - (Integer (lives))) >= (0) then
-                This.lives := Short_Integer (((Integer (This.lives)) - (Integer (lives))));
+                This.lives := Java_To_Short (Long_Long_Integer (((Integer (This.lives)) - (Integer (lives)))));
             else
                 This.lives := 0;
             end if;
@@ -128,8 +128,11 @@ package body org.allbinary.game.ag.life.Life_Package is
    end setStartLives;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.game.ag.life.Life_Package");
    NO_LIFE := Life_Package.createLife;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.game.ag.life.Life_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.game.ag.life.Life_Package;
 

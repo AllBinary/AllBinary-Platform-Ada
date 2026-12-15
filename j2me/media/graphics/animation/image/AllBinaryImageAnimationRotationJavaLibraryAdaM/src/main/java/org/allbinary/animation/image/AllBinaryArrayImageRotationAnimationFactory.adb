@@ -14,12 +14,9 @@
 
 
 with javax.microedition.lcdui.Image_Package; use javax.microedition.lcdui.Image_Package;
-with javax.microedition.lcdui.Image_Package_References;
 with javax.microedition.lcdui.NullImage_Package; use javax.microedition.lcdui.NullImage_Package;
 with org.allbinary.animation.Animation_Package; use org.allbinary.animation.Animation_Package;
-with org.allbinary.animation.Animation_Package_References;
 with org.allbinary.animation.AnimationBehaviorFactory_Package; use org.allbinary.animation.AnimationBehaviorFactory_Package;
-with org.allbinary.animation.AnimationBehaviorFactory_Package_References;
 with org.allbinary.game.configuration.GameConfigurationCentral_Package; use org.allbinary.game.configuration.GameConfigurationCentral_Package;
 with org.allbinary.logic.math.PrimitiveIntUtil_Package; use org.allbinary.logic.math.PrimitiveIntUtil_Package;
 with org.allbinary.math.AngleFactory_Package; use org.allbinary.math.AngleFactory_Package;
@@ -27,47 +24,27 @@ with org.allbinary.math.AngleInfo_Package; use org.allbinary.math.AngleInfo_Pack
 with org.allbinary.media.image.ImageToRotationImageArrayUtil_Package; use org.allbinary.media.image.ImageToRotationImageArrayUtil_Package;
 with org.allbinary.animation.image.ImageArrayRotationAnimation_Package; use org.allbinary.animation.image.ImageArrayRotationAnimation_Package;
 with org.allbinary.animation.image.AdjustedImageArrayRotationAnimation_Package; use org.allbinary.animation.image.AdjustedImageArrayRotationAnimation_Package;
-with org.allbinary.util.ABHashtable_Package;
-with org.allbinary.logic.system.security.licensing.AbeClientInformationInterface_Package;
 with org.allbinary.animation.image.AdjustedImageArrayRotationAnimation_Package;
-with org.allbinary.math.Angle_Package;
 with org.allbinary.math.AngleIncrementInfo_Package;
 with org.allbinary.animation.AnimationBehavior_Package;
 with org.allbinary.image.AnimationFactoryImageScaleUtil_Package;
 with org.allbinary.animation.image.AnimationFactoryInitializationVisitor_Package;
-with org.allbinary.util.ArrayUtil_Package;
-with org.allbinary.util.BasicArrayList_Package;
-with org.allbinary.graphics.color.BasicColor_Package;
-with org.allbinary.graphics.color.BasicColorSetUtil_Package;
-with org.allbinary.logic.java.character_Id.CharacterSet_Package;
-with org.allbinary.util.CircularIndexUtil_Package;
-with org.allbinary.string_Id.CommonSeps_Package;
-with org.allbinary.string_Id.CommonStrings_Package;
-with org.allbinary.direction.Direction_Package;
-with org.allbinary.direction.DirectionUtil_Package;
-with org.allbinary.logic.java.exception_Id.ExceptionUtil_Package;
-with javax.microedition.lcdui.Font_Package;
-with org.allbinary.math.FrameUtil_Package;
-with javax.microedition.khronos.opengles.GL_Package;
-with org.allbinary.game.configuration.GameConfiguration_Package;
-with org.allbinary.logic.system.os.GenericOperatingSystem_Package;
 with javax.microedition.lcdui.Graphics_Package;
 with org.allbinary.animation.image.ImageArrayBaseRotationAnimation_Package;
 with org.allbinary.animation.image.ImageArrayRotationAnimation_Package;
-with org.allbinary.media.image.ImageJ2MEScaleUtil_Package;
-with org.allbinary.media.image.ImageModifierUtil_Package;
 with org.allbinary.animation.IndexedAnimation_Package;
-with org.allbinary.logic.communication.log.Log_Package;
-with org.allbinary.logic.communication.log.LogFormatUtil_Package;
-with org.allbinary.logic.communication.log.LogUtil_Package;
-with org.allbinary.logic.math.MathUtil_Package;
-with org.allbinary.math.NamedAngle_Package;
-with org.allbinary.logic.NullUtil_Package;
 with org.allbinary.animation.RotationAnimation_Package;
 with org.allbinary.media.ScaleProperties_Package;
-with org.allbinary.logic.string_Id.StringMaker_Package;
-with org.allbinary.logic.string_Id.StringUtil_Package;
-with org.allbinary.time.TimeStampUtil_Package;
+with javax.microedition.lcdui.NullImage_Package; pragma Elaborate (javax.microedition.lcdui.NullImage_Package);
+with org.allbinary.animation.AnimationBehaviorFactory_Package; pragma Elaborate (org.allbinary.animation.AnimationBehaviorFactory_Package);
+with org.allbinary.animation.image.AdjustedImageArrayRotationAnimation_Package; pragma Elaborate (org.allbinary.animation.image.AdjustedImageArrayRotationAnimation_Package);
+with org.allbinary.animation.image.BaseImageAnimationFactory_Package; pragma Elaborate (org.allbinary.animation.image.BaseImageAnimationFactory_Package);
+with org.allbinary.animation.image.ImageArrayRotationAnimation_Package; pragma Elaborate (org.allbinary.animation.image.ImageArrayRotationAnimation_Package);
+with org.allbinary.game.configuration.GameConfigurationCentral_Package; pragma Elaborate (org.allbinary.game.configuration.GameConfigurationCentral_Package);
+with org.allbinary.logic.math.PrimitiveIntUtil_Package; pragma Elaborate (org.allbinary.logic.math.PrimitiveIntUtil_Package);
+with org.allbinary.math.AngleFactory_Package; pragma Elaborate (org.allbinary.math.AngleFactory_Package);
+with org.allbinary.math.AngleInfo_Package; pragma Elaborate (org.allbinary.math.AngleInfo_Package);
+with org.allbinary.media.image.ImageToRotationImageArrayUtil_Package; pragma Elaborate (org.allbinary.media.image.ImageToRotationImageArrayUtil_Package);
 
 package body org.allbinary.animation.image.AllBinaryArrayImageRotationAnimationFactory_Package is
 
@@ -77,36 +54,6 @@ package body org.allbinary.animation.image.AllBinaryArrayImageRotationAnimationF
    package AngleFactory_Package renames Standard.org.allbinary.math.AngleFactory_Package;
    package AngleInfo_Package renames Standard.org.allbinary.math.AngleInfo_Package;
    package ImageToRotationImageArrayUtil_Package renames Standard.org.allbinary.media.image.ImageToRotationImageArrayUtil_Package;
-   subtype Image_Access is javax.microedition.lcdui.Image_Package_References.Image_Access;
-   function "=" (Left, Right : Image_Access) return Boolean renames javax.microedition.lcdui.Image_Package_References."=";
-   subtype Image_Access_Array is javax.microedition.lcdui.Image_Package_References.Image_Access_Array;
-   function "=" (Left, Right : Image_Access_Array) return Boolean renames javax.microedition.lcdui.Image_Package_References."=";
-   subtype Image_Access_Array_Access is javax.microedition.lcdui.Image_Package_References.Image_Access_Array_Access;
-   function "=" (Left, Right : Image_Access_Array_Access) return Boolean renames javax.microedition.lcdui.Image_Package_References."=";
-   subtype Image_Access_Array_Access_Array is javax.microedition.lcdui.Image_Package_References.Image_Access_Array_Access_Array;
-   function "=" (Left, Right : Image_Access_Array_Access_Array) return Boolean renames javax.microedition.lcdui.Image_Package_References."=";
-   subtype Image_Access_Array_Access_Array_Access is javax.microedition.lcdui.Image_Package_References.Image_Access_Array_Access_Array_Access;
-   function "=" (Left, Right : Image_Access_Array_Access_Array_Access) return Boolean renames javax.microedition.lcdui.Image_Package_References."=";
-   subtype Animation_Access is org.allbinary.animation.Animation_Package_References.Animation_Access;
-   function "=" (Left, Right : Animation_Access) return Boolean renames org.allbinary.animation.Animation_Package_References."=";
-   subtype Animation_Access_Array is org.allbinary.animation.Animation_Package_References.Animation_Access_Array;
-   function "=" (Left, Right : Animation_Access_Array) return Boolean renames org.allbinary.animation.Animation_Package_References."=";
-   subtype Animation_Access_Array_Access is org.allbinary.animation.Animation_Package_References.Animation_Access_Array_Access;
-   function "=" (Left, Right : Animation_Access_Array_Access) return Boolean renames org.allbinary.animation.Animation_Package_References."=";
-   subtype Animation_Access_Array_Access_Array is org.allbinary.animation.Animation_Package_References.Animation_Access_Array_Access_Array;
-   function "=" (Left, Right : Animation_Access_Array_Access_Array) return Boolean renames org.allbinary.animation.Animation_Package_References."=";
-   subtype Animation_Access_Array_Access_Array_Access is org.allbinary.animation.Animation_Package_References.Animation_Access_Array_Access_Array_Access;
-   function "=" (Left, Right : Animation_Access_Array_Access_Array_Access) return Boolean renames org.allbinary.animation.Animation_Package_References."=";
-   subtype AnimationBehaviorFactory_Access is org.allbinary.animation.AnimationBehaviorFactory_Package_References.AnimationBehaviorFactory_Access;
-   function "=" (Left, Right : AnimationBehaviorFactory_Access) return Boolean renames org.allbinary.animation.AnimationBehaviorFactory_Package_References."=";
-   subtype AnimationBehaviorFactory_Access_Array is org.allbinary.animation.AnimationBehaviorFactory_Package_References.AnimationBehaviorFactory_Access_Array;
-   function "=" (Left, Right : AnimationBehaviorFactory_Access_Array) return Boolean renames org.allbinary.animation.AnimationBehaviorFactory_Package_References."=";
-   subtype AnimationBehaviorFactory_Access_Array_Access is org.allbinary.animation.AnimationBehaviorFactory_Package_References.AnimationBehaviorFactory_Access_Array_Access;
-   function "=" (Left, Right : AnimationBehaviorFactory_Access_Array_Access) return Boolean renames org.allbinary.animation.AnimationBehaviorFactory_Package_References."=";
-   subtype AnimationBehaviorFactory_Access_Array_Access_Array is org.allbinary.animation.AnimationBehaviorFactory_Package_References.AnimationBehaviorFactory_Access_Array_Access_Array;
-   function "=" (Left, Right : AnimationBehaviorFactory_Access_Array_Access_Array) return Boolean renames org.allbinary.animation.AnimationBehaviorFactory_Package_References."=";
-   subtype AnimationBehaviorFactory_Access_Array_Access_Array_Access is org.allbinary.animation.AnimationBehaviorFactory_Package_References.AnimationBehaviorFactory_Access_Array_Access_Array_Access;
-   function "=" (Left, Right : AnimationBehaviorFactory_Access_Array_Access_Array_Access) return Boolean renames org.allbinary.animation.AnimationBehaviorFactory_Package_References."=";
    procedure Initialize_Fields (This : in out AllBinaryArrayImageRotationAnimationFactory'Class) is
    begin
       null;
@@ -120,7 +67,7 @@ package body org.allbinary.animation.image.AllBinaryArrayImageRotationAnimationF
       image : constant Image_Access := Image_Access (image_Param);
       arrayImageRotationAnimationFactory : AllBinaryArrayImageRotationAnimationFactory_Access;
    begin
-        arrayImageRotationAnimationFactory := AllBinaryArrayImageRotationAnimationFactory_Package.Create (image, image.getWidth, image.getHeight, (Integer (AngleFactory_Package.getInstance.TOTAL_ANGLE)) / (GameConfigurationCentral_Package.getInstance.getGameControlFidelity), AnimationBehaviorFactory_Package.getInstance);
+        arrayImageRotationAnimationFactory := AllBinaryArrayImageRotationAnimationFactory_Package.Create (image, image.getWidth, image.getHeight, (Integer (Integer (AngleFactory_Package.getInstance.TOTAL_ANGLE))) / (GameConfigurationCentral_Package.getInstance.getGameControlFidelity), AnimationBehaviorFactory_Package.getInstance);
         arrayImageRotationAnimationFactory.initDXY (dx, dy);
         return arrayImageRotationAnimationFactory;
    end createFactory;
@@ -181,9 +128,9 @@ package body org.allbinary.animation.image.AllBinaryArrayImageRotationAnimationF
         end loop;
         if ((This.animationFactoryInitializationVisitor.dx) /= (0)) or else ((This.animationFactoryInitializationVisitor.dy) /= (0)) then
             This.animationFactoryImageScaleUtil.processAdjust (AllBinaryArrayImageRotationAnimationFactory_Access'(This'Unchecked_Access));
-            return Animation_Access (AdjustedImageArrayRotationAnimation_Package.Create (scaledImageArray, AngleInfo_Package.getInstance (Short_Integer (AllBinaryArrayImageRotationAnimationFactory'Class (This).getAngleIncrement)), Integer (AngleFactory_Package.getInstance.TOTAL_ANGLE), This.animationFactoryInitializationVisitor.dx, This.animationFactoryInitializationVisitor.dy, This.animationBehaviorFactory.getOrCreateInstance));
+            return Animation_Access (AdjustedImageArrayRotationAnimation_Package.Create (scaledImageArray, AngleInfo_Package.getInstance (Java_To_Short (Long_Long_Integer (AllBinaryArrayImageRotationAnimationFactory'Class (This).getAngleIncrement))), Integer (AngleFactory_Package.getInstance.TOTAL_ANGLE), This.animationFactoryInitializationVisitor.dx, This.animationFactoryInitializationVisitor.dy, This.animationBehaviorFactory.getOrCreateInstance));
         else
-            return Animation_Access (ImageArrayRotationAnimation_Package.Create (scaledImageArray, AngleInfo_Package.getInstance (Short_Integer (AllBinaryArrayImageRotationAnimationFactory'Class (This).getAngleIncrement)), Integer (AngleFactory_Package.getInstance.TOTAL_ANGLE), This.animationBehaviorFactory.getOrCreateInstance));
+            return Animation_Access (ImageArrayRotationAnimation_Package.Create (scaledImageArray, AngleInfo_Package.getInstance (Java_To_Short (Long_Long_Integer (AllBinaryArrayImageRotationAnimationFactory'Class (This).getAngleIncrement))), Integer (AngleFactory_Package.getInstance.TOTAL_ANGLE), This.animationBehaviorFactory.getOrCreateInstance));
         end if;
    end getInstance;
 

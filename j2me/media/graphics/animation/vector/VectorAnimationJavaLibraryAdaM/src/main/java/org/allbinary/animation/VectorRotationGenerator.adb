@@ -30,20 +30,16 @@ with org.allbinary.vector.VectorInfo_Package; use org.allbinary.vector.VectorInf
 with org.allbinary.vector.VectorInfo_Package_References;
 with org.allbinary.animation.VectorAnimationUtil_Package; use org.allbinary.animation.VectorAnimationUtil_Package;
 with org.allbinary.animation.VectorAnimationUtil_Package_References;
-with org.allbinary.util.ArrayUtil_Package;
-with org.allbinary.string_Id.CommonSeps_Package;
-with org.allbinary.logic.java.exception_Id.ExceptionUtil_Package;
-with org.allbinary.math.FrameUtil_Package;
 with org.allbinary.graphics.GPoint_Package;
-with org.allbinary.logic.communication.log.Log_Package;
-with org.allbinary.logic.communication.log.LogFormatUtil_Package;
-with org.allbinary.logic.math.MathUtil_Package;
-with org.allbinary.math.NamedAngle_Package;
-with org.allbinary.math.NoDecimalTrigTable_Package;
-with org.allbinary.logic.string_Id.StringMaker_Package;
-with org.allbinary.logic.string_Id.StringUtil_Package;
-with org.allbinary.time.TimeStampUtil_Package;
 with org.allbinary.animation.VectorAnimationUtil_Package;
+with org.allbinary.animation.VectorAnimationUtil_Package; pragma Elaborate (org.allbinary.animation.VectorAnimationUtil_Package);
+with org.allbinary.graphics.PointFactory_Package; pragma Elaborate (org.allbinary.graphics.PointFactory_Package);
+with org.allbinary.graphics.pipeline.BasicGraphicsPipeline_Package; pragma Elaborate (org.allbinary.graphics.pipeline.BasicGraphicsPipeline_Package);
+with org.allbinary.logic.NullUtil_Package; pragma Elaborate (org.allbinary.logic.NullUtil_Package);
+with org.allbinary.logic.communication.log.LogUtil_Package; pragma Elaborate (org.allbinary.logic.communication.log.LogUtil_Package);
+with org.allbinary.math.AngleFactory_Package; pragma Elaborate (org.allbinary.math.AngleFactory_Package);
+with org.allbinary.string_Id.CommonStrings_Package; pragma Elaborate (org.allbinary.string_Id.CommonStrings_Package);
+with org.allbinary.util.BasicArrayListS_Package; pragma Elaborate (org.allbinary.util.BasicArrayListS_Package);
 
 package body org.allbinary.animation.VectorRotationGenerator_Package is
 
@@ -158,8 +154,8 @@ package body org.allbinary.animation.VectorRotationGenerator_Package is
    begin
         begin
             totalAngle := This.angleFactory.TOTAL_ANGLE;
-            angleIncrement := (Integer (totalAngle)) / (frames);
-            pointsBasicArrayList := BasicArrayList_Access (BasicArrayListS_Package.Create ((Integer (totalAngle)) / (angleIncrement)));
+            angleIncrement := (Integer (Integer (totalAngle))) / (frames);
+            pointsBasicArrayList := BasicArrayList_Access (BasicArrayListS_Package.Create ((Integer (Integer (totalAngle))) / (angleIncrement)));
             pointBasicArrayList := BasicArrayList_Access (BasicArrayListS_Package.Create (points'Length));
             pointFactory := PointFactory_Package.getInstance;
             size := points'Length;
@@ -167,7 +163,7 @@ package body org.allbinary.animation.VectorRotationGenerator_Package is
                 pointBasicArrayList.add (pointFactory.createXY (points (index) (0), points (index) (1)));
             end loop;
             index := 0;
-            while (index) < (Integer (totalAngle)) loop
+            while (index) < (Integer (Integer (totalAngle))) loop
                 pointsBasicArrayList.add (Java_Object_Access (VectorRotationGenerator'Class (This).getListAtAngle (width, height, pointBasicArrayList, This.angleFactory.getAt (index))));
                 index := (index) + (angleIncrement);
             end loop;
@@ -221,8 +217,11 @@ package body org.allbinary.animation.VectorRotationGenerator_Package is
    end getListAtAngle;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.animation.VectorRotationGenerator_Package");
    instance := VectorRotationGenerator_Package.Create;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.animation.VectorRotationGenerator_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.animation.VectorRotationGenerator_Package;
 

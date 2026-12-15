@@ -16,8 +16,6 @@
 with org.allbinary.graphics.GPoint_Package; use org.allbinary.graphics.GPoint_Package;
 with org.allbinary.util.BasicArrayList_Package; use org.allbinary.util.BasicArrayList_Package;
 with org.allbinary.util.BasicArrayList_Package_References;
-with org.allbinary.util.ArrayUtil_Package;
-with org.allbinary.logic.math.MathUtil_Package;
 
 package body org.allbinary.animation.VectorAnimationUtil_Package is
 
@@ -144,8 +142,11 @@ package body org.allbinary.animation.VectorAnimationUtil_Package is
    end toFrameArrayFromPointBasicArrayList;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.animation.VectorAnimationUtil_Package");
    instance := VectorAnimationUtil_Package.Create;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.animation.VectorAnimationUtil_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.animation.VectorAnimationUtil_Package;
 

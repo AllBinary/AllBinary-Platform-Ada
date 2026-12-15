@@ -41,8 +41,7 @@ with Ada.Numerics.Long_Elementary_Functions;
 with Ada.Tags;
 with Ada.Text_IO;
 with AllBinary_Java; use AllBinary_Java;
-limited with org.allbinary.graphics.Rectangle_Package;
-with org.allbinary.graphics.Rectangle_Package_References;
+with org.allbinary.graphics.Rectangle_Package; use org.allbinary.graphics.Rectangle_Package;
 with org.allbinary.bounds.LayerBounds_Package; use org.allbinary.bounds.LayerBounds_Package;
 limited with org.allbinary.bounds.BoundsVisitorInterface_Package;
 with org.allbinary.bounds.BoundsVisitorInterface_Package_References;
@@ -51,16 +50,6 @@ package org.allbinary.bounds.TopULayerBounds_Package is
 
    package Rectangle_Package renames Standard.org.allbinary.graphics.Rectangle_Package;
    package Reference_Types is
-   subtype Rectangle_Access is org.allbinary.graphics.Rectangle_Package_References.Rectangle_Access;
-   use type Rectangle_Access;
-   subtype Rectangle_Access_Array is org.allbinary.graphics.Rectangle_Package_References.Rectangle_Access_Array;
-   use type Rectangle_Access_Array;
-   subtype Rectangle_Access_Array_Access is org.allbinary.graphics.Rectangle_Package_References.Rectangle_Access_Array_Access;
-   use type Rectangle_Access_Array_Access;
-   subtype Rectangle_Access_Array_Access_Array is org.allbinary.graphics.Rectangle_Package_References.Rectangle_Access_Array_Access_Array;
-   use type Rectangle_Access_Array_Access_Array;
-   subtype Rectangle_Access_Array_Access_Array_Access is org.allbinary.graphics.Rectangle_Package_References.Rectangle_Access_Array_Access_Array_Access;
-   use type Rectangle_Access_Array_Access_Array_Access;
    subtype BoundsVisitorInterface_Access is org.allbinary.bounds.BoundsVisitorInterface_Package_References.BoundsVisitorInterface_Access;
    use type BoundsVisitorInterface_Access;
    subtype BoundsVisitorInterface_Access_Array is org.allbinary.bounds.BoundsVisitorInterface_Package_References.BoundsVisitorInterface_Access_Array;

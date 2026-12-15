@@ -21,6 +21,8 @@ with org.allbinary.game.terrain.TerrainEvent_Package; use org.allbinary.game.ter
 with org.allbinary.math.Angle_Package;
 with org.allbinary.game.terrain.BasicTerrainInfo_Package;
 with org.allbinary.game.terrain.TerrainEvent_Package;
+with org.allbinary.game.terrain.TerrainEvent_Package; pragma Elaborate (org.allbinary.game.terrain.TerrainEvent_Package);
+with org.allbinary.logic.NullUtil_Package; pragma Elaborate (org.allbinary.logic.NullUtil_Package);
 
 package body org.allbinary.game.terrain.TerrainEventFactory_Package is
 

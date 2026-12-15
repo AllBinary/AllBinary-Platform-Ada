@@ -24,24 +24,9 @@ with org.allbinary.animation.image.ImageArrayRotationAnimationInfo_Package; use 
 with org.allbinary.animation.image.ImageArrayRotationAnimationCacheable_Package; use org.allbinary.animation.image.ImageArrayRotationAnimationCacheable_Package;
 with org.allbinary.logic.util.cache.AbstractArrayListPool_Package;
 with org.allbinary.animation.image.AdjustedImageArrayRotationAnimation_Package;
-with org.allbinary.math.Angle_Package;
-with org.allbinary.math.AngleIncrementInfo_Package;
 with org.allbinary.math.AngleInfo_Package;
 with org.allbinary.animation.Animation_Package;
 with org.allbinary.animation.AnimationBehavior_Package;
-with org.allbinary.util.ArrayUtil_Package;
-with org.allbinary.util.BasicArrayList_Package;
-with org.allbinary.graphics.color.BasicColor_Package;
-with org.allbinary.graphics.color.BasicColorSetUtil_Package;
-with org.allbinary.util.CircularIndexUtil_Package;
-with org.allbinary.string_Id.CommonSeps_Package;
-with org.allbinary.string_Id.CommonStrings_Package;
-with org.allbinary.direction.Direction_Package;
-with org.allbinary.direction.DirectionUtil_Package;
-with org.allbinary.logic.java.exception_Id.ExceptionUtil_Package;
-with javax.microedition.lcdui.Font_Package;
-with org.allbinary.math.FrameUtil_Package;
-with javax.microedition.khronos.opengles.GL_Package;
 with javax.microedition.lcdui.Graphics_Package;
 with javax.microedition.lcdui.Image_Package;
 with org.allbinary.animation.image.ImageArrayBaseRotationAnimation_Package;
@@ -49,17 +34,10 @@ with org.allbinary.animation.image.ImageArrayRotationAnimation_Package;
 with org.allbinary.animation.image.ImageArrayRotationAnimationCacheable_Package;
 with org.allbinary.animation.image.ImageArrayRotationAnimationCacheableInterfaceFactory_Package;
 with org.allbinary.animation.image.ImageArrayRotationAnimationInfo_Package;
-with org.allbinary.media.image.ImageModifierUtil_Package;
 with org.allbinary.animation.IndexedAnimation_Package;
-with org.allbinary.logic.communication.log.Log_Package;
-with org.allbinary.logic.communication.log.LogFormatUtil_Package;
-with org.allbinary.logic.communication.log.LogUtil_Package;
-with org.allbinary.logic.math.MathUtil_Package;
-with org.allbinary.logic.NullUtil_Package;
 with org.allbinary.animation.RotationAnimation_Package;
-with org.allbinary.logic.string_Id.StringMaker_Package;
-with org.allbinary.logic.string_Id.StringUtil_Package;
-with org.allbinary.time.TimeStampUtil_Package;
+with org.allbinary.animation.image.ImageArrayRotationAnimationCacheableInterfaceFactory_Package; pragma Elaborate (org.allbinary.animation.image.ImageArrayRotationAnimationCacheableInterfaceFactory_Package);
+with org.allbinary.logic.util.cache.BasicArrayListResetablePool_Package; pragma Elaborate (org.allbinary.logic.util.cache.BasicArrayListResetablePool_Package);
 
 package body org.allbinary.animation.image.ImageArrayRotationAnimationPool_Package is
 
@@ -141,8 +119,11 @@ package body org.allbinary.animation.image.ImageArrayRotationAnimationPool_Packa
    end remove;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.animation.image.ImageArrayRotationAnimationPool_Package");
    IMAGE_ROTATION_ANIMATION_POOL := PoolInterface_Access (ImageArrayRotationAnimationPool_Package.Create (ImageArrayRotationAnimationCacheableInterfaceFactory_Package.Create));
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.animation.image.ImageArrayRotationAnimationPool_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.animation.image.ImageArrayRotationAnimationPool_Package;
 
