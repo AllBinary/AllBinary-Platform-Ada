@@ -126,7 +126,7 @@ package org.allbinary.math.AngleFactory_Package is
       RIGHT : NamedAngle_Access;
       frameUtil : FrameUtil_Access;
    end record;
-   instance : AngleFactory_Access;
+   instance : AngleFactory_Access := null;
 
    procedure Initialize (This : in out AngleFactory'Class);
    function Create return AngleFactory_Access;

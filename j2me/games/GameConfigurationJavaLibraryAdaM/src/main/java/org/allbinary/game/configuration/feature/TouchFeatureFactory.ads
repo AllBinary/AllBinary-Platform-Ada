@@ -82,7 +82,7 @@ package org.allbinary.game.configuration.feature.TouchFeatureFactory_Package is
       AUTO_HIDE_SHOW_SCREEN_BUTTONS : TouchFeature_Access;
       HIDE_SCREEN_BUTTONS : TouchFeature_Access;
    end record;
-   instance : TouchFeatureFactory_Access;
+   instance : TouchFeatureFactory_Access := null;
 
    procedure Initialize (This : in out TouchFeatureFactory'Class);
    function Create return TouchFeatureFactory_Access;

@@ -86,7 +86,7 @@ package org.allbinary.game.configuration.feature.SensorFeatureFactory_Package is
       PITCH : SensorFeature_Access;
       ROLL : SensorFeature_Access;
    end record;
-   instance : SensorFeatureFactory_Access;
+   instance : SensorFeatureFactory_Access := null;
 
    procedure Initialize (This : in out SensorFeatureFactory'Class);
    function Create return SensorFeatureFactory_Access;

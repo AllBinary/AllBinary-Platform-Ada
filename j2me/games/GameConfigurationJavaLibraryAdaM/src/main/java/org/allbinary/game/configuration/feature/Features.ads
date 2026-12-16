@@ -121,7 +121,7 @@ package org.allbinary.game.configuration.feature.Features_Package is
       list : BasicArrayList_Access;
       defaultList : BasicArrayList_Access;
    end record;
-   SINGLETON : Java_Object_Access;
+   SINGLETON : Java_Object_Access := null;
 
    procedure Initialize (This : in out Features'Class);
    function Create return Features_Access;

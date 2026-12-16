@@ -117,7 +117,7 @@ package org.allbinary.logic.io.path.PathUtil_Package is
       abPathData : AbPathData_Access;
       filePathData : FilePathData_Access;
    end record;
-   instance : PathUtil_Access;
+   instance : PathUtil_Access := null;
 
    procedure Initialize (This : in out PathUtil'Class);
    function Create return PathUtil_Access;

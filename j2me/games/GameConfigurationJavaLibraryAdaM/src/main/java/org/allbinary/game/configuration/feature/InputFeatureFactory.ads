@@ -83,7 +83,7 @@ package org.allbinary.game.configuration.feature.InputFeatureFactory_Package is
       SINGLE_KEY_REPEAT_PRESS : InputFeature_Access;
       SINGLE_KEY_PRESS : InputFeature_Access;
    end record;
-   instance : InputFeatureFactory_Access;
+   instance : InputFeatureFactory_Access := null;
 
    procedure Initialize (This : in out InputFeatureFactory'Class);
    function Create return InputFeatureFactory_Access;

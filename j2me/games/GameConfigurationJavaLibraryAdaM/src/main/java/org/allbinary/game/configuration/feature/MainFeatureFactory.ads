@@ -83,7 +83,7 @@ package org.allbinary.game.configuration.feature.MainFeatureFactory_Package is
       LOAD_ONDEMAND : Feature_Access;
       LOAD_ALL : Feature_Access;
    end record;
-   instance : MainFeatureFactory_Access;
+   instance : MainFeatureFactory_Access := null;
 
    procedure Initialize (This : in out MainFeatureFactory'Class);
    function Create return MainFeatureFactory_Access;

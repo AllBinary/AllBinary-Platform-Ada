@@ -106,7 +106,7 @@ package org.allbinary.game.configuration.feature.GameFeatureFactory_Package is
       COLLISIONS_WITH_SOURCE : GameFeature_Access;
       COLLISIONS_FORCED_TWO_DIMENSIONAL : GameFeature_Access;
    end record;
-   instance : GameFeatureFactory_Access;
+   instance : GameFeatureFactory_Access := null;
 
    procedure Initialize (This : in out GameFeatureFactory'Class);
    function Create return GameFeatureFactory_Access;

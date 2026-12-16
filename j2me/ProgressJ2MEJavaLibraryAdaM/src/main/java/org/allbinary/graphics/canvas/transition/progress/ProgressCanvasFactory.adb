@@ -22,7 +22,14 @@ with org.allbinary.logic.string_Id.StringUtil_Package; use org.allbinary.logic.s
 with org.allbinary.graphics.canvas.transition.progress.ProgressCanvas_Package; use org.allbinary.graphics.canvas.transition.progress.ProgressCanvas_Package;
 with org.allbinary.graphics.canvas.transition.progress.ProgressCanvas_Package_References;
 with org.allbinary.graphics.color.BasicColor_Package;
+with javax.microedition.lcdui.Canvas_Package;
+with javax.microedition.lcdui.Displayable_Package;
+with org.allbinary.graphics.displayable.MyCanvas_Package;
 with org.allbinary.graphics.paint.Paintable_Package;
+with org.allbinary.graphics.canvas.transition.progress.ProgressCanvas_Package;
+with org.allbinary.graphics.canvas.transition.progress.ProgressEndListener_Package;
+with org.allbinary.canvas.RunnableCanvas_Package;
+with org.allbinary.graphics.canvas.transition.progress.ProgressCanvas_Package; pragma Elaborate (org.allbinary.graphics.canvas.transition.progress.ProgressCanvas_Package);
 with org.allbinary.graphics.color.BasicColorFactory_Package; pragma Elaborate (org.allbinary.graphics.color.BasicColorFactory_Package);
 with org.allbinary.graphics.paint.NullPaintable_Package; pragma Elaborate (org.allbinary.graphics.paint.NullPaintable_Package);
 with org.allbinary.logic.NullUtil_Package; pragma Elaborate (org.allbinary.logic.NullUtil_Package);

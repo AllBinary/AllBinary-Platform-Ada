@@ -80,7 +80,7 @@ package org.allbinary.game.configuration.feature.Feature_Package is
    type Feature is new Java_Object with record
       name : Unbounded_String;
    end record;
-   hashtable : ABHashtable_Access;
+   hashtable : ABHashtable_Access := null;
 
    procedure Initialize (This : in out Feature'Class; name : Unbounded_String);
    function Create (name : Unbounded_String) return Feature_Access;

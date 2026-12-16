@@ -135,7 +135,7 @@ package org.allbinary.game.configuration.feature.GameFeatureUtil_Package is
       ON_GAME_FEATURE_CHANGE : Unbounded_String;
       GAME_FEATURE_CHANGED : Unbounded_String;
    end record;
-   instance : GameFeatureUtil_Access;
+   instance : GameFeatureUtil_Access := null;
 
    procedure Initialize (This : in out GameFeatureUtil'Class);
    function Create return GameFeatureUtil_Access;

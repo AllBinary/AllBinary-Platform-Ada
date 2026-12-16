@@ -54,8 +54,7 @@ limited with org.allbinary.logic.system.hardware.components.interfaces.HardDrive
 with org.allbinary.logic.system.hardware.components.interfaces.HardDriveControllerInterface_Package_References;
 limited with org.allbinary.logic.system.hardware.components.interfaces.HardDriveInterface_Package;
 with org.allbinary.logic.system.hardware.components.interfaces.HardDriveInterface_Package_References;
-limited with org.allbinary.logic.system.hardware.components.interfaces.HardwareComponentInterface_Package;
-with org.allbinary.logic.system.hardware.components.interfaces.HardwareComponentInterface_Package_References;
+with org.allbinary.logic.system.hardware.components.interfaces.HardwareComponentInterface_Package; use org.allbinary.logic.system.hardware.components.interfaces.HardwareComponentInterface_Package;
 limited with org.allbinary.logic.system.hardware.components.interfaces.MachineAccessControlAddressInterface_Package;
 with org.allbinary.logic.system.hardware.components.interfaces.MachineAccessControlAddressInterface_Package_References;
 limited with org.allbinary.logic.system.hardware.components.interfaces.MediaInterface_Package;
@@ -66,8 +65,7 @@ limited with org.allbinary.logic.system.hardware.components.interfaces.UsbInterf
 with org.allbinary.logic.system.hardware.components.interfaces.UsbInterface_Package_References;
 limited with org.allbinary.logic.system.hardware.components.interfaces.VideoInterface_Package;
 with org.allbinary.logic.system.hardware.components.interfaces.VideoInterface_Package_References;
-limited with org.allbinary.util.ABHashtable_Package;
-with org.allbinary.util.ABHashtable_Package_References;
+with org.allbinary.util.ABHashtable_Package; use org.allbinary.util.ABHashtable_Package;
 
 package org.allbinary.logic.system.hardware.windows.WindowsHardware_Package is
 
@@ -146,16 +144,6 @@ package org.allbinary.logic.system.hardware.windows.WindowsHardware_Package is
    use type HardDriveInterface_Access_Array_Access_Array;
    subtype HardDriveInterface_Access_Array_Access_Array_Access is org.allbinary.logic.system.hardware.components.interfaces.HardDriveInterface_Package_References.HardDriveInterface_Access_Array_Access_Array_Access;
    use type HardDriveInterface_Access_Array_Access_Array_Access;
-   subtype HardwareComponentInterface_Access is org.allbinary.logic.system.hardware.components.interfaces.HardwareComponentInterface_Package_References.HardwareComponentInterface_Access;
-   use type HardwareComponentInterface_Access;
-   subtype HardwareComponentInterface_Access_Array is org.allbinary.logic.system.hardware.components.interfaces.HardwareComponentInterface_Package_References.HardwareComponentInterface_Access_Array;
-   use type HardwareComponentInterface_Access_Array;
-   subtype HardwareComponentInterface_Access_Array_Access is org.allbinary.logic.system.hardware.components.interfaces.HardwareComponentInterface_Package_References.HardwareComponentInterface_Access_Array_Access;
-   use type HardwareComponentInterface_Access_Array_Access;
-   subtype HardwareComponentInterface_Access_Array_Access_Array is org.allbinary.logic.system.hardware.components.interfaces.HardwareComponentInterface_Package_References.HardwareComponentInterface_Access_Array_Access_Array;
-   use type HardwareComponentInterface_Access_Array_Access_Array;
-   subtype HardwareComponentInterface_Access_Array_Access_Array_Access is org.allbinary.logic.system.hardware.components.interfaces.HardwareComponentInterface_Package_References.HardwareComponentInterface_Access_Array_Access_Array_Access;
-   use type HardwareComponentInterface_Access_Array_Access_Array_Access;
    subtype MachineAccessControlAddressInterface_Access is org.allbinary.logic.system.hardware.components.interfaces.MachineAccessControlAddressInterface_Package_References.MachineAccessControlAddressInterface_Access;
    use type MachineAccessControlAddressInterface_Access;
    subtype MachineAccessControlAddressInterface_Access_Array is org.allbinary.logic.system.hardware.components.interfaces.MachineAccessControlAddressInterface_Package_References.MachineAccessControlAddressInterface_Access_Array;
@@ -206,16 +194,6 @@ package org.allbinary.logic.system.hardware.windows.WindowsHardware_Package is
    use type VideoInterface_Access_Array_Access_Array;
    subtype VideoInterface_Access_Array_Access_Array_Access is org.allbinary.logic.system.hardware.components.interfaces.VideoInterface_Package_References.VideoInterface_Access_Array_Access_Array_Access;
    use type VideoInterface_Access_Array_Access_Array_Access;
-   subtype ABHashtable_Access is org.allbinary.util.ABHashtable_Package_References.ABHashtable_Access;
-   use type ABHashtable_Access;
-   subtype ABHashtable_Access_Array is org.allbinary.util.ABHashtable_Package_References.ABHashtable_Access_Array;
-   use type ABHashtable_Access_Array;
-   subtype ABHashtable_Access_Array_Access is org.allbinary.util.ABHashtable_Package_References.ABHashtable_Access_Array_Access;
-   use type ABHashtable_Access_Array_Access;
-   subtype ABHashtable_Access_Array_Access_Array is org.allbinary.util.ABHashtable_Package_References.ABHashtable_Access_Array_Access_Array;
-   use type ABHashtable_Access_Array_Access_Array;
-   subtype ABHashtable_Access_Array_Access_Array_Access is org.allbinary.util.ABHashtable_Package_References.ABHashtable_Access_Array_Access_Array_Access;
-   use type ABHashtable_Access_Array_Access_Array_Access;
    end Reference_Types;
    use Reference_Types;
 

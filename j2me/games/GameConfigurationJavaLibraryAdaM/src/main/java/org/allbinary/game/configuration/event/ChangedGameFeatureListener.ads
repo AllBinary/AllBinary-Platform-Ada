@@ -79,7 +79,7 @@ package org.allbinary.game.configuration.event.ChangedGameFeatureListener_Packag
    function Java_Unbox_ChangedGameFeatureListener_Access_Array_Access_Array (Value : access Java_Object'Class) return ChangedGameFeatureListener_Access_Array_Access_Array_Access renames org.allbinary.game.configuration.event.ChangedGameFeatureListener_Package_References.Java_Unbox_ChangedGameFeatureListener_Access_Array_Access_Array;
 
    type ChangedGameFeatureListener is new BaseChangedGameFeatureListener with null record;
-   gameFeatureListener : ChangedGameFeatureListener_Access;
+   gameFeatureListener : ChangedGameFeatureListener_Access := null;
 
    procedure Initialize (This : in out ChangedGameFeatureListener'Class);
    function Create return ChangedGameFeatureListener_Access;

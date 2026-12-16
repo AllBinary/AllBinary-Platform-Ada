@@ -65,7 +65,7 @@ package org.allbinary.math.FrameUtil_Package is
    function Java_Unbox_FrameUtil_Access_Array_Access_Array (Value : access Java_Object'Class) return FrameUtil_Access_Array_Access_Array_Access renames org.allbinary.math.FrameUtil_Package_References.Java_Unbox_FrameUtil_Access_Array_Access_Array;
 
    type FrameUtil is new Java_Object with null record;
-   instance : FrameUtil_Access;
+   instance : FrameUtil_Access := null;
 
    procedure Initialize (This : in out FrameUtil'Class);
    function Create return FrameUtil_Access;
