@@ -42,8 +42,7 @@ with Ada.Tags;
 with Ada.Text_IO;
 with AllBinary_Java; use AllBinary_Java;
 with com.jogamp.opengl.GL_Package; use com.jogamp.opengl.GL_Package;
-limited with com.jogamp.opengl.GL2_Package;
-with com.jogamp.opengl.GL2_Package_References;
+with com.jogamp.opengl.GL2_Package; use com.jogamp.opengl.GL2_Package;
 with java.nio.Buffer_Package; use java.nio.Buffer_Package;
 with java.nio.FloatBuffer_Package; use java.nio.FloatBuffer_Package;
 with java.nio.IntBuffer_Package; use java.nio.IntBuffer_Package;
@@ -59,16 +58,6 @@ package org.allbinary.opengles.JOGL11_Package is
    package IntBuffer_Package renames Standard.java.nio.IntBuffer_Package;
    package GL11_Package renames Standard.javax.microedition.khronos.opengles.GL11_Package;
    package Reference_Types is
-   subtype GL2_Access is com.jogamp.opengl.GL2_Package_References.GL2_Access;
-   use type GL2_Access;
-   subtype GL2_Access_Array is com.jogamp.opengl.GL2_Package_References.GL2_Access_Array;
-   use type GL2_Access_Array;
-   subtype GL2_Access_Array_Access is com.jogamp.opengl.GL2_Package_References.GL2_Access_Array_Access;
-   use type GL2_Access_Array_Access;
-   subtype GL2_Access_Array_Access_Array is com.jogamp.opengl.GL2_Package_References.GL2_Access_Array_Access_Array;
-   use type GL2_Access_Array_Access_Array;
-   subtype GL2_Access_Array_Access_Array_Access is com.jogamp.opengl.GL2_Package_References.GL2_Access_Array_Access_Array_Access;
-   use type GL2_Access_Array_Access_Array_Access;
    end Reference_Types;
    use Reference_Types;
 

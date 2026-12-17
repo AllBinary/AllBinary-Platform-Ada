@@ -21,6 +21,10 @@ with org.allbinary.util.ABStack_Package; use org.allbinary.util.ABStack_Package;
 with org.allbinary.util.ABStack_Package_References;
 with org.allbinary.util.ABVector_Package; use org.allbinary.util.ABVector_Package;
 with org.allbinary.util.ABVector_Package_References;
+with org.allbinary.util.ABHashMap_Package; pragma Elaborate (org.allbinary.util.ABHashMap_Package);
+with org.allbinary.util.ABHashtable_Package; pragma Elaborate (org.allbinary.util.ABHashtable_Package);
+with org.allbinary.util.ABStack_Package; pragma Elaborate (org.allbinary.util.ABStack_Package);
+with org.allbinary.util.ABVector_Package; pragma Elaborate (org.allbinary.util.ABVector_Package);
 
 package body org.allbinary.logic.StdUtil_Package is
 
@@ -111,8 +115,11 @@ package body org.allbinary.logic.StdUtil_Package is
    end createHashMap;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.logic.StdUtil_Package");
    instance := StdUtil_Package.Create;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.logic.StdUtil_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.logic.StdUtil_Package;
 

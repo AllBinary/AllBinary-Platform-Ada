@@ -41,8 +41,11 @@ package body org.allbinary.game.physics.friction.FrictionData_Package is
    end getFrictionDenominator;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.game.physics.friction.FrictionData_Package");
    
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.game.physics.friction.FrictionData_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.game.physics.friction.FrictionData_Package;
 

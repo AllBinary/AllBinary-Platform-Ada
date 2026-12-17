@@ -20,6 +20,8 @@ with org.allbinary.logic.java.exception_Id.ExceptionUtil_Package;
 with org.allbinary.logic.string_Id.StringMaker_Package;
 with org.allbinary.logic.string_Id.StringUtil_Package;
 with org.allbinary.time.TimeStampUtil_Package;
+with org.allbinary.logic.NullUtil_Package; pragma Elaborate (org.allbinary.logic.NullUtil_Package);
+with org.allbinary.logic.communication.log.LogFormatUtil_Package; pragma Elaborate (org.allbinary.logic.communication.log.LogFormatUtil_Package);
 
 package body org.allbinary.logic.communication.log.PreLogUtil_Package is
 
@@ -80,8 +82,11 @@ package body org.allbinary.logic.communication.log.PreLogUtil_Package is
    end putSE;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.logic.communication.log.PreLogUtil_Package");
    LABEL := To_Unbounded_String ("org.allbinary");
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.logic.communication.log.PreLogUtil_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.logic.communication.log.PreLogUtil_Package;
 

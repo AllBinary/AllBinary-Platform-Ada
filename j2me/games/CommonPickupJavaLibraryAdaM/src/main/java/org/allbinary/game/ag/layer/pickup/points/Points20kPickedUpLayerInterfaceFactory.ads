@@ -44,8 +44,7 @@ with AllBinary_Java; use AllBinary_Java;
 with org.allbinary.game.layer.pickup.PickedUpLayerInterfaceFactory_Package; use org.allbinary.game.layer.pickup.PickedUpLayerInterfaceFactory_Package;
 with org.allbinary.game.layer.pickup.PickedUpLayerInterfaceFactoryInterface_Package; use org.allbinary.game.layer.pickup.PickedUpLayerInterfaceFactoryInterface_Package;
 with org.allbinary.game.layer.pickup.PickupProcessorInterface_Package; use org.allbinary.game.layer.pickup.PickupProcessorInterface_Package;
-limited with org.allbinary.layer.AllBinaryLayer_Package;
-with org.allbinary.layer.AllBinaryLayer_Package_References;
+with org.allbinary.layer.AllBinaryLayer_Package; use org.allbinary.layer.AllBinaryLayer_Package;
 limited with org.allbinary.game.ag.layer.pickup.points.PointsLayerCircularStaticPool_Package;
 with org.allbinary.game.ag.layer.pickup.points.PointsLayerCircularStaticPool_Package_References;
 
@@ -56,16 +55,6 @@ package org.allbinary.game.ag.layer.pickup.points.Points20kPickedUpLayerInterfac
    package PickupProcessorInterface_Package renames Standard.org.allbinary.game.layer.pickup.PickupProcessorInterface_Package;
    package AllBinaryLayer_Package renames Standard.org.allbinary.layer.AllBinaryLayer_Package;
    package Reference_Types is
-   subtype AllBinaryLayer_Access is org.allbinary.layer.AllBinaryLayer_Package_References.AllBinaryLayer_Access;
-   use type AllBinaryLayer_Access;
-   subtype AllBinaryLayer_Access_Array is org.allbinary.layer.AllBinaryLayer_Package_References.AllBinaryLayer_Access_Array;
-   use type AllBinaryLayer_Access_Array;
-   subtype AllBinaryLayer_Access_Array_Access is org.allbinary.layer.AllBinaryLayer_Package_References.AllBinaryLayer_Access_Array_Access;
-   use type AllBinaryLayer_Access_Array_Access;
-   subtype AllBinaryLayer_Access_Array_Access_Array is org.allbinary.layer.AllBinaryLayer_Package_References.AllBinaryLayer_Access_Array_Access_Array;
-   use type AllBinaryLayer_Access_Array_Access_Array;
-   subtype AllBinaryLayer_Access_Array_Access_Array_Access is org.allbinary.layer.AllBinaryLayer_Package_References.AllBinaryLayer_Access_Array_Access_Array_Access;
-   use type AllBinaryLayer_Access_Array_Access_Array_Access;
    subtype PointsLayerCircularStaticPool_Access is org.allbinary.game.ag.layer.pickup.points.PointsLayerCircularStaticPool_Package_References.PointsLayerCircularStaticPool_Access;
    use type PointsLayerCircularStaticPool_Access;
    subtype PointsLayerCircularStaticPool_Access_Array is org.allbinary.game.ag.layer.pickup.points.PointsLayerCircularStaticPool_Package_References.PointsLayerCircularStaticPool_Access_Array;

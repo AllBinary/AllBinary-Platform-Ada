@@ -22,29 +22,31 @@ with java.nio.Buffer_Package; use java.nio.Buffer_Package;
 with java.nio.FloatBuffer_Package; use java.nio.FloatBuffer_Package;
 with java.nio.IntBuffer_Package; use java.nio.IntBuffer_Package;
 with javax.microedition.khronos.opengles.GL10_Package; use javax.microedition.khronos.opengles.GL10_Package;
+with com.jogamp.opengl.GL2_Package; pragma Elaborate (com.jogamp.opengl.GL2_Package);
+with com.jogamp.opengl.glu.GLU_Package; pragma Elaborate (com.jogamp.opengl.glu.GLU_Package);
 
 package body org.allbinary.opengles.JOGL10_Package is
 
-   subtype GLU_Access is com.jogamp.opengl.glu.GLU_Package_References.GLU_Access;
-   function "=" (Left, Right : GLU_Access) return Boolean renames com.jogamp.opengl.glu.GLU_Package_References."=";
-   subtype GLU_Access_Array is com.jogamp.opengl.glu.GLU_Package_References.GLU_Access_Array;
-   function "=" (Left, Right : GLU_Access_Array) return Boolean renames com.jogamp.opengl.glu.GLU_Package_References."=";
-   subtype GLU_Access_Array_Access is com.jogamp.opengl.glu.GLU_Package_References.GLU_Access_Array_Access;
-   function "=" (Left, Right : GLU_Access_Array_Access) return Boolean renames com.jogamp.opengl.glu.GLU_Package_References."=";
-   subtype GLU_Access_Array_Access_Array is com.jogamp.opengl.glu.GLU_Package_References.GLU_Access_Array_Access_Array;
-   function "=" (Left, Right : GLU_Access_Array_Access_Array) return Boolean renames com.jogamp.opengl.glu.GLU_Package_References."=";
-   subtype GLU_Access_Array_Access_Array_Access is com.jogamp.opengl.glu.GLU_Package_References.GLU_Access_Array_Access_Array_Access;
-   function "=" (Left, Right : GLU_Access_Array_Access_Array_Access) return Boolean renames com.jogamp.opengl.glu.GLU_Package_References."=";
-   subtype GL2_Access is com.jogamp.opengl.GL2_Package_References.GL2_Access;
-   function "=" (Left, Right : GL2_Access) return Boolean renames com.jogamp.opengl.GL2_Package_References."=";
-   subtype GL2_Access_Array is com.jogamp.opengl.GL2_Package_References.GL2_Access_Array;
-   function "=" (Left, Right : GL2_Access_Array) return Boolean renames com.jogamp.opengl.GL2_Package_References."=";
-   subtype GL2_Access_Array_Access is com.jogamp.opengl.GL2_Package_References.GL2_Access_Array_Access;
-   function "=" (Left, Right : GL2_Access_Array_Access) return Boolean renames com.jogamp.opengl.GL2_Package_References."=";
-   subtype GL2_Access_Array_Access_Array is com.jogamp.opengl.GL2_Package_References.GL2_Access_Array_Access_Array;
-   function "=" (Left, Right : GL2_Access_Array_Access_Array) return Boolean renames com.jogamp.opengl.GL2_Package_References."=";
-   subtype GL2_Access_Array_Access_Array_Access is com.jogamp.opengl.GL2_Package_References.GL2_Access_Array_Access_Array_Access;
-   function "=" (Left, Right : GL2_Access_Array_Access_Array_Access) return Boolean renames com.jogamp.opengl.GL2_Package_References."=";
+   subtype GLU_Access is Standard.com.jogamp.opengl.glu.GLU_Package_References.GLU_Access;
+   function "=" (Left, Right : GLU_Access) return Boolean renames Standard.com.jogamp.opengl.glu.GLU_Package_References."=";
+   subtype GLU_Access_Array is Standard.com.jogamp.opengl.glu.GLU_Package_References.GLU_Access_Array;
+   function "=" (Left, Right : GLU_Access_Array) return Boolean renames Standard.com.jogamp.opengl.glu.GLU_Package_References."=";
+   subtype GLU_Access_Array_Access is Standard.com.jogamp.opengl.glu.GLU_Package_References.GLU_Access_Array_Access;
+   function "=" (Left, Right : GLU_Access_Array_Access) return Boolean renames Standard.com.jogamp.opengl.glu.GLU_Package_References."=";
+   subtype GLU_Access_Array_Access_Array is Standard.com.jogamp.opengl.glu.GLU_Package_References.GLU_Access_Array_Access_Array;
+   function "=" (Left, Right : GLU_Access_Array_Access_Array) return Boolean renames Standard.com.jogamp.opengl.glu.GLU_Package_References."=";
+   subtype GLU_Access_Array_Access_Array_Access is Standard.com.jogamp.opengl.glu.GLU_Package_References.GLU_Access_Array_Access_Array_Access;
+   function "=" (Left, Right : GLU_Access_Array_Access_Array_Access) return Boolean renames Standard.com.jogamp.opengl.glu.GLU_Package_References."=";
+   subtype GL2_Access is Standard.com.jogamp.opengl.GL2_Package_References.GL2_Access;
+   function "=" (Left, Right : GL2_Access) return Boolean renames Standard.com.jogamp.opengl.GL2_Package_References."=";
+   subtype GL2_Access_Array is Standard.com.jogamp.opengl.GL2_Package_References.GL2_Access_Array;
+   function "=" (Left, Right : GL2_Access_Array) return Boolean renames Standard.com.jogamp.opengl.GL2_Package_References."=";
+   subtype GL2_Access_Array_Access is Standard.com.jogamp.opengl.GL2_Package_References.GL2_Access_Array_Access;
+   function "=" (Left, Right : GL2_Access_Array_Access) return Boolean renames Standard.com.jogamp.opengl.GL2_Package_References."=";
+   subtype GL2_Access_Array_Access_Array is Standard.com.jogamp.opengl.GL2_Package_References.GL2_Access_Array_Access_Array;
+   function "=" (Left, Right : GL2_Access_Array_Access_Array) return Boolean renames Standard.com.jogamp.opengl.GL2_Package_References."=";
+   subtype GL2_Access_Array_Access_Array_Access is Standard.com.jogamp.opengl.GL2_Package_References.GL2_Access_Array_Access_Array_Access;
+   function "=" (Left, Right : GL2_Access_Array_Access_Array_Access) return Boolean renames Standard.com.jogamp.opengl.GL2_Package_References."=";
    procedure Initialize_Fields (This : in out JOGL10'Class) is
    begin
       null;

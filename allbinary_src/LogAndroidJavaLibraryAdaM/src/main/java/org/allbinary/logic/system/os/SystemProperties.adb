@@ -65,8 +65,11 @@ package body org.allbinary.logic.system.os.SystemProperties_Package is
    end getUserHomePath;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.logic.system.os.SystemProperties_Package");
    instance := SystemProperties_Package.Create;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.logic.system.os.SystemProperties_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.logic.system.os.SystemProperties_Package;
 

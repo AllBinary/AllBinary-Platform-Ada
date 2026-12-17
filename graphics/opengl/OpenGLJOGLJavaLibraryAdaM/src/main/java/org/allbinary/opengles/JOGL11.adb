@@ -15,26 +15,16 @@
 
 with com.jogamp.opengl.GL_Package; use com.jogamp.opengl.GL_Package;
 with com.jogamp.opengl.GL2_Package; use com.jogamp.opengl.GL2_Package;
-with com.jogamp.opengl.GL2_Package_References;
 with java.nio.Buffer_Package; use java.nio.Buffer_Package;
 with java.nio.FloatBuffer_Package; use java.nio.FloatBuffer_Package;
 with java.nio.IntBuffer_Package; use java.nio.IntBuffer_Package;
 with javax.microedition.khronos.opengles.GL11_Package; use javax.microedition.khronos.opengles.GL11_Package;
 with javax.microedition.khronos.opengles.GL10_Package;
 with com.jogamp.opengl.glu.GLU_Package;
+with org.allbinary.opengles.JOGL10_Package; pragma Elaborate (org.allbinary.opengles.JOGL10_Package);
 
 package body org.allbinary.opengles.JOGL11_Package is
 
-   subtype GL2_Access is com.jogamp.opengl.GL2_Package_References.GL2_Access;
-   function "=" (Left, Right : GL2_Access) return Boolean renames com.jogamp.opengl.GL2_Package_References."=";
-   subtype GL2_Access_Array is com.jogamp.opengl.GL2_Package_References.GL2_Access_Array;
-   function "=" (Left, Right : GL2_Access_Array) return Boolean renames com.jogamp.opengl.GL2_Package_References."=";
-   subtype GL2_Access_Array_Access is com.jogamp.opengl.GL2_Package_References.GL2_Access_Array_Access;
-   function "=" (Left, Right : GL2_Access_Array_Access) return Boolean renames com.jogamp.opengl.GL2_Package_References."=";
-   subtype GL2_Access_Array_Access_Array is com.jogamp.opengl.GL2_Package_References.GL2_Access_Array_Access_Array;
-   function "=" (Left, Right : GL2_Access_Array_Access_Array) return Boolean renames com.jogamp.opengl.GL2_Package_References."=";
-   subtype GL2_Access_Array_Access_Array_Access is com.jogamp.opengl.GL2_Package_References.GL2_Access_Array_Access_Array_Access;
-   function "=" (Left, Right : GL2_Access_Array_Access_Array_Access) return Boolean renames com.jogamp.opengl.GL2_Package_References."=";
    procedure Initialize_Fields (This : in out JOGL11'Class) is
    begin
       null;
@@ -61,7 +51,7 @@ package body org.allbinary.opengles.JOGL11_Package is
    begin
         JOGL10_Package.Initialize (This, gl, gl2);
         Initialize_Fields (This);
-        This.gl11 := JOGL11'Class (This).getJOGLGL;
+        This.gl11 := GL2_Access (JOGL11'Class (This).getJOGLGL);
    end Initialize;
 
    function Create (gl_Param : access GL_Package.GL'Class; gl2_Param : access GL2_Package.GL2'Class) return JOGL11_Access is
