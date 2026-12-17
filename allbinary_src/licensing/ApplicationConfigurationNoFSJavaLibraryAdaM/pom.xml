@@ -7,6 +7,27 @@
     <packaging>jar</packaging>
     <name>ApplicationConfigurationNoFSJavaLibraryAda</name>
     <dependencies>
+        <!-- Ada s31: direct optional providers for the static initializer check closure (same set as
+             ApplicationConfigurationJavaLibraryAda: TsUtil + AndroidUtil + J2MEUtil from J2SEForJ2ME, javax.microedition) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>NoSystemJavaLibraryAda</artifactId>
+            <version>1.0.0-SNAPSHOT</version>
+            <optional>true</optional>
+        </dependency>
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>J2SEForJ2MEJavaLibraryAda</artifactId>
+            <version>1.0.0-SNAPSHOT</version>
+            <optional>true</optional>
+        </dependency>
+        <dependency>
+            <groupId>org.microemu</groupId>
+            <artifactId>microemu-midp-for-polyglotAda</artifactId>
+            <version>2.0.4</version>
+            <optional>true</optional>
+        </dependency>
+
         <dependency>
             <groupId>org.allbinary</groupId>
             <artifactId>LoggingJ2MEAllAda</artifactId>

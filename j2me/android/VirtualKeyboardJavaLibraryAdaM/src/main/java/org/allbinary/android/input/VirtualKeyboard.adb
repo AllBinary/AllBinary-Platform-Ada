@@ -19,6 +19,8 @@ with org.allbinary.logic.communication.log.ForcedLogUtil_Package; use org.allbin
 with org.allbinary.logic.util.event.AllBinaryEventObject_Package; use org.allbinary.logic.util.event.AllBinaryEventObject_Package;
 with org.allbinary.logic.util.event.AllBinaryEventObject_Package_References;
 with org.allbinary.logic.util.event.EventStrings_Package; use org.allbinary.logic.util.event.EventStrings_Package;
+with org.allbinary.logic.communication.log.ForcedLogUtil_Package; pragma Elaborate (org.allbinary.logic.communication.log.ForcedLogUtil_Package);
+with org.allbinary.logic.util.event.EventStrings_Package; pragma Elaborate (org.allbinary.logic.util.event.EventStrings_Package);
 
 package body org.allbinary.android.input.VirtualKeyboard_Package is
 
@@ -85,8 +87,11 @@ package body org.allbinary.android.input.VirtualKeyboard_Package is
    end hide;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.android.input.VirtualKeyboard_Package");
    NULL_VIRTUAL_KEYBOARD := VirtualKeyboard_Package.Create;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.android.input.VirtualKeyboard_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.android.input.VirtualKeyboard_Package;
 
