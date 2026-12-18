@@ -36,6 +36,30 @@
     </properties>
 
     <dependencies>
+        <!-- Ada s16: direct optional provider for the static initializer check closure -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>BasePreloaderFileJavaLibraryAda</artifactId>
+            <version>1.0.0-SNAPSHOT</version>
+            <optional>true</optional>
+        </dependency>
+
+        <!-- Ada s16: direct optional provider for the static initializer check closure -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>NoSystemJavaLibraryAda</artifactId>
+            <version>1.0.0-SNAPSHOT</version>
+            <optional>true</optional>
+        </dependency>
+
+        <!-- Ada s16: direct optional provider for the static initializer check closure -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>J2SEForJ2MEJavaLibraryAda</artifactId>
+            <version>1.0.0-SNAPSHOT</version>
+            <optional>true</optional>
+        </dependency>
+
         <dependency>
             <groupId>junit</groupId>
             <artifactId>junit</artifactId>
@@ -97,6 +121,13 @@
             <groupId>org.microemu</groupId>
             <artifactId>microemu-midp-for-polyglotAda</artifactId>
             <version>2.0.4</version>
+            <optional>true</optional>
+        </dependency>
+        <!-- Ada s32: the full AbPathData (getExtension) of LogJ2SE must be the LAST unpacked copy (s31 f4d precedent) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>LogJ2SEJavaLibraryAda</artifactId>
+            <version>1.0.0-SNAPSHOT</version>
             <optional>true</optional>
         </dependency>
     </dependencies>

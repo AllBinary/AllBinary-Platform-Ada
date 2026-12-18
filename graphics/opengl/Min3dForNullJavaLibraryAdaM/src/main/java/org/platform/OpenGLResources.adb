@@ -108,8 +108,11 @@ package body org.platform.OpenGLResources_Package is
    end getResourceAsStream;
 
 begin
-   null;
+   AllBinary_Java.Java_Static_Initializer_Run ("org.platform.OpenGLResources_Package");
    instance := OpenGLResources_Package.Create;
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.platform.OpenGLResources_Package", Java_Static_Initializer_Error);
 
 end org.platform.OpenGLResources_Package;
 

@@ -13,14 +13,28 @@
 --  Generated Code Do Not Modify
 
 
+with javax.sound.sampled.AudioFormat_Package; use javax.sound.sampled.AudioFormat_Package;
+with javax.sound.sampled.AudioInputStream_Package; use javax.sound.sampled.AudioInputStream_Package;
+with javax.sound.sampled.BooleanControl_Package; use javax.sound.sampled.BooleanControl_Package;
+with javax.sound.sampled.Clip_Package; use javax.sound.sampled.Clip_Package;
+with javax.sound.sampled.Control_Package; use javax.sound.sampled.Control_Package;
+with javax.sound.sampled.Control_Type_Package; use javax.sound.sampled.Control_Type_Package;
+with javax.sound.sampled.DataLine_Info_Package; use javax.sound.sampled.DataLine_Info_Package;
+with javax.sound.sampled.LineListener_Package; use javax.sound.sampled.LineListener_Package;
+with javax.sound.sampled.LineUnavailableException_Package; use javax.sound.sampled.LineUnavailableException_Package;
+with javax.sound.sampled.BooleanControl_Type_Package; use javax.sound.sampled.BooleanControl_Type_Package;
 with org.allbinary.media.audio.NullJ2SEControl_Package; use org.allbinary.media.audio.NullJ2SEControl_Package;
 with org.allbinary.media.audio.NullJ2SEControl_Package_References;
 with org.allbinary.media.audio.NullAudioFormat_Package; use org.allbinary.media.audio.NullAudioFormat_Package;
 with org.allbinary.media.audio.NullAudioFormat_Package;
 with org.allbinary.media.audio.NullJ2SEControl_Package;
+with org.allbinary.media.audio.NullAudioFormat_Package; pragma Elaborate (org.allbinary.media.audio.NullAudioFormat_Package);
+with org.allbinary.media.audio.NullJ2SEControl_Package; pragma Elaborate (org.allbinary.media.audio.NullJ2SEControl_Package);
 
 package body org.allbinary.media.audio.NullClip_Package is
 
+   package LineUnavailableException_Package renames Standard.javax.sound.sampled.LineUnavailableException_Package;
+   package BooleanControl_Type_Package renames Standard.javax.sound.sampled.BooleanControl_Type_Package;
    subtype NullJ2SEControl_Access is org.allbinary.media.audio.NullJ2SEControl_Package_References.NullJ2SEControl_Access;
    function "=" (Left, Right : NullJ2SEControl_Access) return Boolean renames org.allbinary.media.audio.NullJ2SEControl_Package_References."=";
    subtype NullJ2SEControl_Access_Array is org.allbinary.media.audio.NullJ2SEControl_Package_References.NullJ2SEControl_Access_Array;
@@ -158,9 +172,9 @@ package body org.allbinary.media.audio.NullClip_Package is
         return 0.0;
    end getLevel;
 
-   function getLineInfo (This : in out NullClip) return Info_Access is
+   function getLineInfo (This : in out NullClip) return DataLine_Info_Access is
    begin
-        return Info_Package.Create (Java_Object'Class (This)'Tag, NullAudioFormat_Package.NULL_AUDIO_FORMAT);
+        return DataLine_Info_Package.Create (Java_Object'Class (This)'Tag, NullAudioFormat_Package.NULL_AUDIO_FORMAT);
    end getLineInfo;
 
    --  throws LineUnavailableException
@@ -184,14 +198,14 @@ package body org.allbinary.media.audio.NullClip_Package is
         return new Control_Access_Array'(0 .. (0) - 1 => null);
    end getControls;
 
-   function isControlSupported (This : in out NullClip; control_Param : access Type_Package.Type'Class) return Boolean is
-      control : constant Type_Access := Type_Access (control_Param);
+   function isControlSupported (This : in out NullClip; control_Param : access Control_Type_Package.Control_Type'Class) return Boolean is
+      control : constant Control_Type_Access := Control_Type_Access (control_Param);
    begin
         return False;
    end isControlSupported;
 
-   function getControl (This : in out NullClip; control_Param : access Type_Package.Type'Class) return Control_Access is
-      control : constant Type_Access := Type_Access (control_Param);
+   function getControl (This : in out NullClip; control_Param : access Control_Type_Package.Control_Type'Class) return Control_Access is
+      control : constant Control_Type_Access := Control_Type_Access (control_Param);
    begin
         return Control_Access (NullClip_Package.NULL_CONTROL);
    end getControl;
@@ -208,14 +222,14 @@ package body org.allbinary.media.audio.NullClip_Package is
         null;
    end removeLineListener;
 
-   procedure isControlSupported (This : in out NullClip; control_Param : access Type_Package.Type'Class) is
+   procedure isControlSupported (This : in out NullClip; control_Param : access Control_Type_Package.Control_Type'Class) is
       Java_Result : constant Boolean := NullClip'Class (This).isControlSupported (control_Param => control_Param);
       pragma Unreferenced (Java_Result);
    begin
       null;
    end isControlSupported;
 
-   procedure getControl (This : in out NullClip; control_Param : access Type_Package.Type'Class) is
+   procedure getControl (This : in out NullClip; control_Param : access Control_Type_Package.Control_Type'Class) is
       Java_Result : constant Control_Access := NullClip'Class (This).getControl (control_Param => control_Param);
       pragma Unreferenced (Java_Result);
    begin
@@ -223,8 +237,11 @@ package body org.allbinary.media.audio.NullClip_Package is
    end getControl;
 
 begin
-   null;
-   NULL_CONTROL := NullJ2SEControl_Package.Create (BooleanControl_Package.Type_Id.MUTE);
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.media.audio.NullClip_Package");
+   NULL_CONTROL := NullJ2SEControl_Package.Create (BooleanControl_Type_Package.MUTE);
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.media.audio.NullClip_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.media.audio.NullClip_Package;
 

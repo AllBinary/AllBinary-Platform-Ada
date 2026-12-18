@@ -41,7 +41,6 @@ with Ada.Numerics.Long_Elementary_Functions;
 with Ada.Tags;
 with Ada.Text_IO;
 with AllBinary_Java; use AllBinary_Java;
---  with java.io.BufferedInputStream_Package; use java.io.BufferedInputStream_Package;
 --  with java.io.IOException_Package; use java.io.IOException_Package;
 with java.io.InputStream_Package; use java.io.InputStream_Package;
 limited with javax.microedition.media.Player_Package;
@@ -54,15 +53,15 @@ package org.allbinary.media.audio.AllBinaryMediaManager_Package is
    package InputStream_Package renames Standard.java.io.InputStream_Package;
    package Player_Package renames Standard.javax.microedition.media.Player_Package;
    package Reference_Types is
-   subtype Player_Access is javax.microedition.media.Player_Package_References.Player_Access;
+   subtype Player_Access is Standard.javax.microedition.media.Player_Package_References.Player_Access;
    use type Player_Access;
-   subtype Player_Access_Array is javax.microedition.media.Player_Package_References.Player_Access_Array;
+   subtype Player_Access_Array is Standard.javax.microedition.media.Player_Package_References.Player_Access_Array;
    use type Player_Access_Array;
-   subtype Player_Access_Array_Access is javax.microedition.media.Player_Package_References.Player_Access_Array_Access;
+   subtype Player_Access_Array_Access is Standard.javax.microedition.media.Player_Package_References.Player_Access_Array_Access;
    use type Player_Access_Array_Access;
-   subtype Player_Access_Array_Access_Array is javax.microedition.media.Player_Package_References.Player_Access_Array_Access_Array;
+   subtype Player_Access_Array_Access_Array is Standard.javax.microedition.media.Player_Package_References.Player_Access_Array_Access_Array;
    use type Player_Access_Array_Access_Array;
-   subtype Player_Access_Array_Access_Array_Access is javax.microedition.media.Player_Package_References.Player_Access_Array_Access_Array_Access;
+   subtype Player_Access_Array_Access_Array_Access is Standard.javax.microedition.media.Player_Package_References.Player_Access_Array_Access_Array_Access;
    use type Player_Access_Array_Access_Array_Access;
    subtype SoundsFactoryInterface_Access is org.allbinary.media.audio.SoundsFactoryInterface_Package_References.SoundsFactoryInterface_Access;
    use type SoundsFactoryInterface_Access;

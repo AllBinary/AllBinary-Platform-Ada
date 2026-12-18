@@ -44,12 +44,10 @@ with AllBinary_Java; use AllBinary_Java;
 with java.io.InputStream_Package; use java.io.InputStream_Package;
 limited with javax.microedition.khronos.opengles.GL10_Package;
 with javax.microedition.khronos.opengles.GL10_Package_References;
-limited with javax.microedition.lcdui.Image_Package;
-with javax.microedition.lcdui.Image_Package_References;
+with javax.microedition.lcdui.Image_Package; use javax.microedition.lcdui.Image_Package;
 limited with org.allbinary.graphics.opengles.renderer.AllBinaryRendererBase3_Package;
 with org.allbinary.graphics.opengles.renderer.AllBinaryRendererBase3_Package_References;
-limited with org.allbinary.util.BasicArrayList_Package;
-with org.allbinary.util.BasicArrayList_Package_References;
+with org.allbinary.util.BasicArrayList_Package; use org.allbinary.util.BasicArrayList_Package;
 with org.allbinary.image.ImageCache_Package; use org.allbinary.image.ImageCache_Package;
 limited with org.allbinary.image.PreResourceImageUtil_Package;
 with org.allbinary.image.PreResourceImageUtil_Package_References;
@@ -67,26 +65,16 @@ package org.allbinary.image.opengles.OpenGLImageCache_Package is
    package PreResourceImageUtil_Package renames Standard.org.allbinary.image.PreResourceImageUtil_Package;
    package SynchObject_Package renames Standard.org.allbinary.thread.SynchObject_Package;
    package Reference_Types is
-   subtype GL10_Access is javax.microedition.khronos.opengles.GL10_Package_References.GL10_Access;
+   subtype GL10_Access is Standard.javax.microedition.khronos.opengles.GL10_Package_References.GL10_Access;
    use type GL10_Access;
-   subtype GL10_Access_Array is javax.microedition.khronos.opengles.GL10_Package_References.GL10_Access_Array;
+   subtype GL10_Access_Array is Standard.javax.microedition.khronos.opengles.GL10_Package_References.GL10_Access_Array;
    use type GL10_Access_Array;
-   subtype GL10_Access_Array_Access is javax.microedition.khronos.opengles.GL10_Package_References.GL10_Access_Array_Access;
+   subtype GL10_Access_Array_Access is Standard.javax.microedition.khronos.opengles.GL10_Package_References.GL10_Access_Array_Access;
    use type GL10_Access_Array_Access;
-   subtype GL10_Access_Array_Access_Array is javax.microedition.khronos.opengles.GL10_Package_References.GL10_Access_Array_Access_Array;
+   subtype GL10_Access_Array_Access_Array is Standard.javax.microedition.khronos.opengles.GL10_Package_References.GL10_Access_Array_Access_Array;
    use type GL10_Access_Array_Access_Array;
-   subtype GL10_Access_Array_Access_Array_Access is javax.microedition.khronos.opengles.GL10_Package_References.GL10_Access_Array_Access_Array_Access;
+   subtype GL10_Access_Array_Access_Array_Access is Standard.javax.microedition.khronos.opengles.GL10_Package_References.GL10_Access_Array_Access_Array_Access;
    use type GL10_Access_Array_Access_Array_Access;
-   subtype Image_Access is javax.microedition.lcdui.Image_Package_References.Image_Access;
-   use type Image_Access;
-   subtype Image_Access_Array is javax.microedition.lcdui.Image_Package_References.Image_Access_Array;
-   use type Image_Access_Array;
-   subtype Image_Access_Array_Access is javax.microedition.lcdui.Image_Package_References.Image_Access_Array_Access;
-   use type Image_Access_Array_Access;
-   subtype Image_Access_Array_Access_Array is javax.microedition.lcdui.Image_Package_References.Image_Access_Array_Access_Array;
-   use type Image_Access_Array_Access_Array;
-   subtype Image_Access_Array_Access_Array_Access is javax.microedition.lcdui.Image_Package_References.Image_Access_Array_Access_Array_Access;
-   use type Image_Access_Array_Access_Array_Access;
    subtype AllBinaryRendererBase3_Access is org.allbinary.graphics.opengles.renderer.AllBinaryRendererBase3_Package_References.AllBinaryRendererBase3_Access;
    use type AllBinaryRendererBase3_Access;
    subtype AllBinaryRendererBase3_Access_Array is org.allbinary.graphics.opengles.renderer.AllBinaryRendererBase3_Package_References.AllBinaryRendererBase3_Access_Array;
@@ -97,16 +85,6 @@ package org.allbinary.image.opengles.OpenGLImageCache_Package is
    use type AllBinaryRendererBase3_Access_Array_Access_Array;
    subtype AllBinaryRendererBase3_Access_Array_Access_Array_Access is org.allbinary.graphics.opengles.renderer.AllBinaryRendererBase3_Package_References.AllBinaryRendererBase3_Access_Array_Access_Array_Access;
    use type AllBinaryRendererBase3_Access_Array_Access_Array_Access;
-   subtype BasicArrayList_Access is org.allbinary.util.BasicArrayList_Package_References.BasicArrayList_Access;
-   use type BasicArrayList_Access;
-   subtype BasicArrayList_Access_Array is org.allbinary.util.BasicArrayList_Package_References.BasicArrayList_Access_Array;
-   use type BasicArrayList_Access_Array;
-   subtype BasicArrayList_Access_Array_Access is org.allbinary.util.BasicArrayList_Package_References.BasicArrayList_Access_Array_Access;
-   use type BasicArrayList_Access_Array_Access;
-   subtype BasicArrayList_Access_Array_Access_Array is org.allbinary.util.BasicArrayList_Package_References.BasicArrayList_Access_Array_Access_Array;
-   use type BasicArrayList_Access_Array_Access_Array;
-   subtype BasicArrayList_Access_Array_Access_Array_Access is org.allbinary.util.BasicArrayList_Package_References.BasicArrayList_Access_Array_Access_Array_Access;
-   use type BasicArrayList_Access_Array_Access_Array_Access;
    subtype PreResourceImageUtil_Access is org.allbinary.image.PreResourceImageUtil_Package_References.PreResourceImageUtil_Access;
    use type PreResourceImageUtil_Access;
    subtype PreResourceImageUtil_Access_Array is org.allbinary.image.PreResourceImageUtil_Package_References.PreResourceImageUtil_Access_Array;
@@ -146,7 +124,7 @@ package org.allbinary.image.opengles.OpenGLImageCache_Package is
    function Java_Box (Value : OpenGLImageCache_Access_Array_Access_Array_Access) return Java_Object_Access renames org.allbinary.image.opengles.OpenGLImageCache_Package_References.Java_Box;
    function Java_Unbox_OpenGLImageCache_Access_Array_Access_Array (Value : access Java_Object'Class) return OpenGLImageCache_Access_Array_Access_Array_Access renames org.allbinary.image.opengles.OpenGLImageCache_Package_References.Java_Unbox_OpenGLImageCache_Access_Array_Access_Array;
 
-   type OpenGLImageCache is new ImageCache with record
+   type OpenGLImageCache is new ImageCache_Package.ImageCache with record
       imageCache : ImageCache_Access;
       preResourceImageUtil : PreResourceImageUtil_Access;
       gl : GL10_Access;

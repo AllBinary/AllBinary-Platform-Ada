@@ -13,9 +13,12 @@
 --  Generated Code Do Not Modify
 
 
+with javax.sound.sampled.AudioFormat_Package; use javax.sound.sampled.AudioFormat_Package;
+with javax.sound.sampled.AudioFormat_Encoding_Package; use javax.sound.sampled.AudioFormat_Encoding_Package;
 
 package body org.allbinary.media.audio.NullAudioFormat_Package is
 
+   package AudioFormat_Encoding_Package renames Standard.javax.sound.sampled.AudioFormat_Encoding_Package;
    procedure Initialize_Fields (This : in out NullAudioFormat'Class) is
    begin
       null;
@@ -35,8 +38,11 @@ package body org.allbinary.media.audio.NullAudioFormat_Package is
 
 
 begin
-   null;
-   NULL_AUDIO_FORMAT := AudioFormat_Package.Create (AudioFormat_Package.Encoding.PCM_UNSIGNED, 0.0, 0, 0, 0, 0.0, False);
+   AllBinary_Java.Java_Static_Initializer_Run ("org.allbinary.media.audio.NullAudioFormat_Package");
+   NULL_AUDIO_FORMAT := AudioFormat_Package.Create (AudioFormat_Encoding_Package.PCM_UNSIGNED, 0.0, 0, 0, 0, 0.0, False);
+exception
+   when Java_Static_Initializer_Error : others =>
+      AllBinary_Java.Java_Static_Initializer_Failed ("org.allbinary.media.audio.NullAudioFormat_Package", Java_Static_Initializer_Error);
 
 end org.allbinary.media.audio.NullAudioFormat_Package;
 

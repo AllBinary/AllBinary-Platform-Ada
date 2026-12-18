@@ -41,10 +41,11 @@ with Ada.Numerics.Long_Elementary_Functions;
 with Ada.Tags;
 with Ada.Text_IO;
 with AllBinary_Java; use AllBinary_Java;
---  with javax.sound.sampled.AudioFormat_Package; use javax.sound.sampled.AudioFormat_Package;
+with javax.sound.sampled.AudioFormat_Package; use javax.sound.sampled.AudioFormat_Package;
 
 package org.allbinary.media.audio.NullAudioFormat_Package is
 
+   package AudioFormat_Package renames Standard.javax.sound.sampled.AudioFormat_Package;
    package Reference_Types is
    end Reference_Types;
    use Reference_Types;
